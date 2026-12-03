@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPKLU Graph API — Demo Tester</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: 380px 1fr; height: 100vh; color: #1f2933; }
+  aside { overflow-y: auto; border-right: 1px solid #d9dee5; background: #f7f8fa; }
+  header { padding: 12px 14px; background: #1f4e79; color: #fff; }
+  header h1 { margin: 0; font-size: 16px; }
+  #status { font-size: 12px; opacity: .9; margin-top: 4px; }
+  .tabs { display: flex; border-bottom: 1px solid #d9dee5; background: #fff; }
+  .tabs button { flex: 1; border: 0; background: none; padding: 10px 4px; cursor: pointer; font-weight: 600; color: #52606d; }
+  .tabs button.active { color: #1f4e79; box-shadow: inset 0 -3px #1f4e79; }
+  section { padding: 12px 14px; display: none; }
+  section.active { display: block; }
+  label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #52606d; }
+  input, select { width: 100%; padding: 7px 8px; border: 1px solid #c3cad3; border-radius: 6px; font: inherit; }
+  .row { display: flex; gap: 6px; }
+  .row > * { flex: 1; }
+  .btn { margin-top: 10px; padding: 8px 10px; border: 0; border-radius: 6px; background: #1f4e79; color: #fff; font-weight: 600; cursor: pointer; width: 100%; }
+  .btn.secondary { background: #e4e7eb; color: #1f2933; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .chip { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #e4e7eb; cursor: pointer; border: 0; }
+  .card { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 10px; margin-top: 10px; }
+  .big { font-size: 20px; font-weight: 700; }
+  ol.path { padding-left: 20px; margin: 6px 0 0; }
+  ol.path li { margin: 3px 0; }
+  .muted { color: #7b8794; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  th, td { text-align: left; padding: 4px; border-bottom: 1px solid #e4e7eb; }
+  td.num, th.num { text-align: right; }
+  tr.click { cursor: pointer; }
+  tr.click:hover { background: #f0f4f8; }
+  pre { background: #1f2933; color: #e4e7eb; padding: 8px; border-radius: 6px; font-size: 11px; max-height: 260px; overflow: auto; white-space: pre-wrap; }
+  .err { color: #b42318; font-weight: 600; }
+  #map { height: 100vh; }
+  .legend { background: #fff; padding: 6px 8px; border-radius: 6px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>SPKLU Graph API — Demo Tester</h1>
+    <div id="status">Menghubungi backend…</div>
+  </header>
+  <div class="tabs">
+    <button data-tab="route" class="active">Rute</button>
+    <button data-tab="critical">Titik Rawan</button>
+    <button data-tab="comp">Komponen</button>
+    <button data-tab="raw">JSON</button>
+  </div>
+
+  <!-- RUTE -->
+  <section id="tab-route" class="active">
+    <label>Asal</label>
+    <input id="fromSearch" list="stationList" placeholder="ketik nama SPKLU / kota…">
+    <label>Tujuan</label>
+    <input id="toSearch" list="stationList" placeholder="ketik nama SPKLU / kota…">
+    <datalist id="stationList"></datalist>
+    <div class="chips" id="presets"></div>
+    <div class="row">
+      <div><label>Range mobil (km)</label><input id="range" type="number" value="300" min="50" max="480" step="10"></div>
+      <div><label>Metode</label>
+        <select id="method"><option value="auto">auto (GDS)</option><option value="cypher">cypher (Q3)</option></select></div>
+    </div>
+    <button class="btn" id="btnFewest">Rute paling sedikit berhenti</button>
+    <div class="row">
+      <button class="btn secondary" id="btnCompare">Bandingkan vs Dijkstra</button>
+      <button class="btn secondary" id="btnSweep">Sweep range (RQ2)</button>
+    </div>
+    <div id="routeOut"></div>
+  </section>
+
+  <!-- TITIK RAWAN -->
+  <section id="tab-critical">
+    <div class="row">
+      <div><label>Range mobil (km)</label><input id="critRange" type="number" value="250" min="50" max="480" step="10"></div>
+      <div><label>Scope</label><select id="critScope"><option value="main">jaringan utama</option><option value="all">semua komponen</option></select></div>
+    </div>
+    <button class="btn" id="btnCritical">Cari titik rawan</button>
+    <div class="row">
+      <button class="btn secondary" id="btnBetween">Top betweenness</button>
+      <button class="btn secondary" id="btnCritSweep">Tabel 2 (sweep)</button>
+    </div>
+    <p class="muted">Klik baris / marker di peta → "Tutup SPKLU ini" untuk uji hapus.</p>
+    <div id="critOut"></div>
+  </section>
+
+  <!-- KOMPONEN -->
+  <section id="tab-comp">
+    <label>Range mobil (km)</label>
+    <input id="compRange" type="number" value="250" min="50" max="480" step="10">
+    <button class="btn" id="btnComp">Warnai komponen terhubung</button>
+    <div id="compOut"></div>
+  </section>
+
+  <!-- RAW -->
+  <section id="tab-raw">
+    <p class="muted">Request & respons terakhir dari backend:</p>
+    <div id="lastUrl" class="muted"></div>
+    <pre id="lastJson">-</pre>
+    <p class="muted">Dokumentasi lengkap: <a href="/docs" target="_blank">/docs (Swagger)</a></p>
+  </section>
+</aside>
+<div id="map"></div>
+
+<script>
+const API = (new URLSearchParams(location.search).get('api')) || (location.origin + '/api');
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n == null ? '-' : Number(n).toLocaleString('id-ID');
+
+async function api(path, params = {}) {
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) (Array.isArray(v) ? v : [v]).forEach(x => qs.append(k, x));
+  const url = `${API}${path}${qs.toString() ? '?' + qs : ''}`;
+  $('lastUrl').textContent = 'GET ' + url;
+  const res = await fetch(url);
+  const body = await res.json();
+  $('lastJson').textContent = JSON.stringify(body, null, 2).slice(0, 20000);
+  if (!res.ok) throw new Error(body.detail ? JSON.stringify(body.detail) : res.statusText);
+  return body;
+}
+function showErr(el, e) { $(el).innerHTML = `<div class="card err">${e.message}</div>`; }
+
+// ---------- peta ----------
+const map = L.map('map', { preferCanvas: true }).setView([-2.5, 117], 5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+const baseLayer = L.layerGroup().addTo(map);
+const overlay = L.layerGroup().addTo(map);
+let stations = [], byId = {}, markers = {};
+const kwColor = (kw) => kw >= 100 ? '#7b2cbf' : kw >= 50 ? '#2b8a3e' : '#e8590c';
+
+const legend = L.control({ position: 'bottomright' });
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.addTo(map);
+function setLegend(html) { $('legend').innerHTML = html; }
+const defaultLegend = `<span class="dot" style="background:#e8590c"></span>25–49 kW
+  <span class="dot" style="background:#2b8a3e"></span>50–99 kW <span class="dot" style="background:#7b2cbf"></span>≥100 kW`;
+
+function stationLabel(s) { return `${s.name} — ${s.regency} [#${s.site_id}]`; }
+function popupHtml(s) {
+  return `<b>${s.name}</b><br>${s.regency}, ${s.province}<br>${s.kw} kW · site_id ${s.site_id}<br>
+    <button onclick="setFrom(${s.site_id})">Jadi asal</button>
+    <button onclick="setTo(${s.site_id})">Jadi tujuan</button>
+    <button onclick="removal(${s.site_id})">Tutup SPKLU ini</button>`;
+}
+function resetBase() {
+  overlay.clearLayers();
+  stations.forEach(s => markers[s.site_id].setStyle({ color: kwColor(s.kw), fillColor: kwColor(s.kw), radius: 4, fillOpacity: .7 }));
+  setLegend(defaultLegend);
+}
+
+async function init() {
+  try {
+    const h = await api('/health');
+    $('status').textContent = h.status === 'ok'
+      ? `Neo4j OK · ${fmt(h.nodes)} node · ${fmt(h.relationships)} REACHABLE · engine: ${h.analytics_engine}${h.gds_version ? ' (GDS ' + h.gds_version + ')' : ''}`
+      : `Neo4j error: ${h.detail}`;
+    const data = await api('/stations');
+    stations = data.stations;
+    stations.forEach(s => {
+      byId[s.site_id] = s;
+      markers[s.site_id] = L.circleMarker([s.lat, s.lon], { radius: 4, weight: 1, color: kwColor(s.kw), fillColor: kwColor(s.kw), fillOpacity: .7 })
+        .bindPopup(() => popupHtml(s)).addTo(baseLayer);
+    });
+    $('stationList').innerHTML = stations.map(s => `<option value="${stationLabel(s).replace(/"/g, '&quot;')}">`).join('');
+    const c = await api('/cities');
+    $('presets').innerHTML = c.cities.map(x =>
+      `<button class="chip" data-id="${x.site_id}" title="${x.name}">${x.label}</button>`).join('') +
+      `<span class="muted" style="margin-left:4px">klik = asal, shift+klik = tujuan</span>`;
+    document.querySelectorAll('#presets .chip').forEach(b => b.onclick = (e) => (e.shiftKey ? setTo : setFrom)(+b.dataset.id));
+    setFrom(607); setTo(233);
+    setLegend(defaultLegend);
+  } catch (e) { $('status').innerHTML = `<span style="color:#ffd8d8">Backend tidak bisa dihubungi: ${e.message}</span>`; }
+}
+
+function parseId(inputId) {
+  const m = $(inputId).value.match(/#(\d+)\]$/);
+  if (!m) throw new Error('Pilih SPKLU dari daftar saran (format "... [#id]")');
+  return +m[1];
+}
+window.setFrom = (id) => { $('fromSearch').value = stationLabel(byId[id]); };
+window.setTo = (id) => { $('toSearch').value = stationLabel(byId[id]); };
+
+// ---------- rute ----------
+function drawRoute(route, color = '#1f4e79', dash = null) {
+  if (!route.found) return;
+  const pts = route.path.map(p => [p.lat, p.lon]);
+  L.polyline(pts, { color, weight: 4, dashArray: dash }).addTo(overlay);
+  route.path.forEach(p => L.circleMarker([p.lat, p.lon], {
+    radius: p.role === 'stop' ? 6 : 8, color: '#fff', weight: 2,
+    fillColor: p.role === 'stop' ? '#f59f00' : color, fillOpacity: 1
+  }).bindPopup(() => popupHtml(byId[p.site_id])).addTo(overlay));
+}
+function routeCard(r, title) {
+  if (!r.found) return `<div class="card"><b>${title}</b><div class="err">${r.message}</div></div>`;
+  return `<div class="card"><b>${title}</b> <span class="muted">(${r.engine})</span>
+    <div class="big">${r.stops}× berhenti · ${fmt(r.total_km)} km</div>
+    <div class="muted">range ${r.range_km} km → lompatan maks ${r.max_hop_km} km</div>
+    <ol class="path" start="0">${r.path.map(p =>
+      `<li>${p.name} <span class="muted">${p.leg_km ? '+' + p.leg_km + ' km' : ''}</span></li>`).join('')}</ol></div>`;
+}
+function routeParams() { return { from: parseId('fromSearch'), to: parseId('toSearch'), range_km: +$('range').value }; }
+
+$('btnFewest').onclick = async () => {
+  try {
+    resetBase();
+    const r = await api('/routes/fewest-stops', { ...routeParams(), method: $('method').value });
+    drawRoute(r);
+    if (r.found) map.fitBounds(r.path.map(p => [p.lat, p.lon]), { padding: [40, 40] });
+    $('routeOut').innerHTML = routeCard(r, 'Paling sedikit berhenti');
+  } catch (e) { showErr('routeOut', e); }
+};
+$('btnCompare').onclick = async () => {
+  try {
+    resetBase();
+    const r = await api('/routes/compare', routeParams());
+    drawRoute(r.shortest_distance, '#c2255c', '6 6');
+    drawRoute(r.fewest_stops, '#1f4e79');
+    if (r.fewest_stops.found) map.fitBounds(r.fewest_stops.path.map(p => [p.lat, p.lon]), { padding: [40, 40] });
+    setLegend(`<span class="dot" style="background:#1f4e79"></span>paling sedikit berhenti<br>
+      <span class="dot" style="background:#c2255c"></span>jarak terpendek (Dijkstra)`);
+    const d = r.difference;
+    $('routeOut').innerHTML = (d ? `<div class="card">Rute paling sedikit berhenti <b>+${d.extra_km_for_fewest_stops} km</b>
+      tetapi hemat <b>${d.stops_saved}×</b> berhenti.</div>` : '') +
+      routeCard(r.fewest_stops, 'Paling sedikit berhenti') + routeCard(r.shortest_distance, 'Jarak terpendek (Dijkstra)');
+  } catch (e) { showErr('routeOut', e); }
+};
+$('btnSweep').onclick = async () => {
+  try {
+    const p = routeParams();
+    const r = await api('/routes/range-sweep', { from: p.from, to: p.to });
+    $('routeOut').innerHTML = `<div class="card"><b>Range vs jumlah berhenti</b>
+      <div class="muted">Range minimum yang bisa ditempuh: <b>${r.min_feasible_range_km ?? 'tidak ada'} km</b></div>
+      <table><tr><th>Range</th><th class="num">Berhenti</th><th class="num">Total km</th></tr>
+      ${r.results.map(x => `<tr class="click" onclick="$('range').value=${x.range_km};$('btnFewest').click()">
+        <td>${x.range_km} km</td><td class="num">${x.found ? x.stops + '×' : 'tidak bisa'}</td>
+        <td class="num">${fmt(x.total_km)}</td></tr>`).join('')}</table>
+      <div class="muted">klik baris untuk menggambar rutenya</div></div>`;
+  } catch (e) { showErr('routeOut', e); }
+};
+
+// ---------- titik rawan ----------
+window.removal = async (siteId, range) => {
+  range = range || +$('critRange').value;
+  try {
+    resetBase();
+    document.querySelector('[data-tab=critical]').click();
+    const r = await api('/analysis/removal-impact', { site_id: siteId, range_km: range });
+    const cut = new Set(r.disconnected_stations.map(s => s.site_id));
+    stations.forEach(s => markers[s.site_id].setStyle(cut.has(s.site_id)
+      ? { color: '#e8590c', fillColor: '#e8590c', radius: 5, fillOpacity: .9 }
+      : { color: '#9aa5b1', fillColor: '#9aa5b1', radius: 3, fillOpacity: .4 }));
+    const rm = r.removed;
+    L.marker([rm.lat, rm.lon], { icon: L.divIcon({ html: '<b style="color:#d00;font-size:22px">✕</b>', className: '', iconSize: [20, 20], iconAnchor: [8, 14] }) }).addTo(overlay);
+    setLegend(`<span class="dot" style="background:#e8590c"></span>terputus · <b style="color:#d00">✕</b> SPKLU ditutup`);
+    map.fitBounds([[rm.lat, rm.lon], ...r.disconnected_stations.map(s => [s.lat, s.lon])], { padding: [40, 40], maxZoom: 8 });
+    $('critOut').innerHTML = `<div class="card"><b>Uji hapus: ${rm.name}</b> <span class="muted">(range ${r.range_km} km)</span>
+      <div class="big">${r.disconnected_count} SPKLU terputus</div>
+      <div class="muted">Komponen terbesar: ${r.largest_component_before} → ${r.largest_component_after}</div>
+      <table>${Object.entries(r.affected_provinces).map(([p, n]) => `<tr><td>${p}</td><td class="num">${n}</td></tr>`).join('')}</table></div>`;
+  } catch (e) { showErr('critOut', e); }
+};
+$('btnCritical').onclick = async () => {
+  try {
+    resetBase();
+    $('critOut').innerHTML = '<div class="card muted">Menghitung (uji hapus tiap kandidat)…</div>';
+    const range = +$('critRange').value;
+    const r = await api('/analysis/critical-points', { range_km: range, scope: $('critScope').value });
+    r.critical_points.forEach(c => markers[c.site_id].setStyle({ color: '#d00', fillColor: '#d00', radius: 9, fillOpacity: .9 }));
+    $('critOut').innerHTML = `<div class="card"><b>Titik rawan · range ${range} km</b>
+      <div class="muted">${r.method}; ${r.candidates_tested} kandidat diuji; komponen terbesar ${r.largest_component}</div>
+      ${r.critical_points.length ? `<table><tr><th>SPKLU</th><th class="num">Terputus</th></tr>
+      ${r.critical_points.map(c => `<tr class="click" onclick="removal(${c.site_id}, ${range})"><td>${c.name}<br><span class="muted">${c.province}</span></td>
+      <td class="num">${c.disconnected_count}</td></tr>`).join('')}</table>` : '<div>Tidak ada titik rawan.</div>'}</div>`;
+  } catch (e) { showErr('critOut', e); }
+};
+$('btnBetween').onclick = async () => {
+  try {
+    resetBase();
+    const range = +$('critRange').value;
+    const r = await api('/analysis/betweenness', { range_km: range, limit: 10 });
+    const max = r.top[0]?.score_normalized || 1;
+    r.top.forEach(t => markers[t.site_id].setStyle({ color: '#c92a2a', fillColor: '#c92a2a', radius: 4 + 10 * t.score_normalized / max, fillOpacity: .8 }));
+    $('critOut').innerHTML = `<div class="card"><b>Top betweenness · range ${range} km</b> <span class="muted">(${r.engine})</span>
+      <table><tr><th>#</th><th>SPKLU</th><th class="num">Skor (0–1)</th></tr>
+      ${r.top.map(t => `<tr class="click" onclick="removal(${t.site_id}, ${range})"><td>${t.rank}</td><td>${t.name}</td>
+      <td class="num">${t.score_normalized.toFixed(3)}</td></tr>`).join('')}</table></div>`;
+  } catch (e) { showErr('critOut', e); }
+};
+$('btnCritSweep').onclick = async () => {
+  try {
+    $('critOut').innerHTML = '<div class="card muted">Menghitung semua range… (bisa ±20 detik pertama kali)</div>';
+    const r = await api('/analysis/critical-points/sweep', { scope: $('critScope').value });
+    $('critOut').innerHTML = `<div class="card"><b>Titik rawan per range (Tabel 2)</b>
+      <table><tr><th>Range</th><th class="num">Komp. terbesar</th><th>Titik rawan (terputus)</th></tr>
+      ${r.results.map(x => `<tr><td>${x.range_km}</td><td class="num">${x.largest_component}</td>
+      <td>${x.critical_points.map(c => `<a href="#" onclick="removal(${c.site_id}, ${x.range_km});return false">${c.name.replace('SPKLU PLN ', '')}</a> (${c.disconnected_count})`).join(', ') || 'Tidak ada'}</td></tr>`).join('')}
+      </table></div>`;
+  } catch (e) { showErr('critOut', e); }
+};
+
+// ---------- komponen ----------
+const palette = ['#1f4e79', '#e8590c', '#2b8a3e', '#7b2cbf', '#c2255c', '#0b7285', '#f59f00', '#5c940d', '#862e9c', '#495057'];
+$('btnComp').onclick = async () => {
+  try {
+    resetBase();
+    const range = +$('compRange').value;
+    const r = await api('/analysis/components', { range_km: range, top: 10, include_station_map: true });
+    stations.forEach(s => {
+      const c = r.station_component[s.site_id];
+      const col = c < palette.length ? palette[c] : '#adb5bd';
+      markers[s.site_id].setStyle({ color: col, fillColor: col, radius: c === 0 ? 4 : 5, fillOpacity: .85 });
+    });
+    setLegend(r.components.slice(0, 6).map(c => `<span class="dot" style="background:${palette[c.component]}"></span>${c.size} SPKLU`).join('<br>'));
+    $('compOut').innerHTML = `<div class="card"><b>Range ${range} km</b> <span class="muted">(${r.engine})</span>
+      <div class="big">${r.component_count} komponen</div>
+      <div class="muted">terbesar ${r.largest_component} SPKLU · terisolasi ${r.isolated_stations}</div>
+      <table><tr><th></th><th class="num">Ukuran</th><th>Provinsi utama</th></tr>
+      ${r.components.map(c => `<tr><td><span class="dot" style="background:${palette[c.component] || '#adb5bd'}"></span></td>
+      <td class="num">${c.size}</td><td>${c.provinces.slice(0, 3).join(', ')}</td></tr>`).join('')}</table></div>`;
+  } catch (e) { showErr('compOut', e); }
+};
+
+// ---------- tabs ----------
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('aside section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab));
+});
+
+init();
+</script>
+</body>
+</html>

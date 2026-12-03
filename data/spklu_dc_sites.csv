@@ -1,0 +1,862 @@
+site_id,name,lat,lon,prov,reg,kw,n_stations
+0,SPKLU HOTEL BORNEO PONTIANAK,-0.023536,109.329249,Kalimantan Barat,Kota Pontianak,25.0,1
+1,SPKLU PLN UP3 PONTIANAK,-0.039953,109.336038,Kalimantan Barat,Kota Pontianak,100.0,1
+2,SPKLU PLN ULP KAKAP,-0.055784,109.193338,Kalimantan Barat,Kabupaten Kubu Raya,74.0,1
+3,SPKLU PLN UID KALBAR,-0.07447,109.38035,Kalimantan Barat,Kota Pontianak,50.0,1
+4,SPKLU GAIA MALL,-0.077664,109.367138,Kalimantan Barat,Kota Pontianak,60.0,1
+5,SPKLU (ARISTA POWER) BYD PONTIANAK,-0.090327,109.37156,Kalimantan Barat,Kota Pontianak,60.0,1
+6,SPKLU PLN ULP PARIGI (KASIMBAR),-0.133552,120.034701,Sulawesi Tengah,Kabupaten Parigi Moutong,60.0,1
+7,SPKLU PLN UP3 PAYAKUMBUH,-0.224679,100.631331,Sumatera Barat,Kota Payakumbuh,50.0,1
+8,SPKLU PLN ULP RASAU JAYA,-0.242492,109.375772,Kalimantan Barat,Kabupaten Kubu Raya,74.0,1
+9,SPKLU PLN ULP AIR MOLEK,-0.373789,102.289647,Riau,Kabupaten Indragiri Hulu,30.0,1
+10,SPKLU PLN UP3 RENGAT,-0.391777,102.436557,Riau,Kabupaten Indragiri Hulu,100.0,1
+11,SPKLU PLN ULP TENGGARONG,-0.422588,116.992161,Kalimantan Timur,Kabupaten Kutai Kartanegara,60.0,1
+12,SPKLU PLN KTR WALI KOTA PADANG PANJANG,-0.462039,100.390381,Sumatera Barat,Kota Padang Panjang,50.0,1
+13,SPKLU ESDM PROV KALTIM,-0.487513,117.121446,Kalimantan Timur,Kota Samarinda,30.0,1
+14,SPKLU PLN UP3 Samarinda,-0.5010567,117.1375655,Kalimantan Timur,Kota Samarinda,100.0,1
+15,SPKLU PLN BIGMALL,-0.526106,117.114756,Kalimantan Timur,Kota Samarinda,50.0,1
+16,SPKLU PLN ULP TALUK KUANTAN,-0.531555,101.570446,Riau,Kabupaten Kuantan Singingi,50.0,1
+17,SPKLU POSKO YANTEK BELILAS,-0.536973,102.415942,Riau,Kabupaten Indragiri Hulu,30.0,1
+18,SPKLU PLN ULP DONGGALA,-0.671892,119.746684,Sulawesi Tengah,Kabupaten Donggala,25.0,1
+19,SPKLU PLN UP3 SOLOK,-0.799826,100.65282,Sumatera Barat,Kota Solok,25.0,1
+20,SPKLU PLN ULP PARIGI,-0.815811,120.173141,Sulawesi Tengah,Kabupaten Parigi Moutong,74.0,1
+21,SPKLU PLN RS SITI RAHMAH,-0.870445,100.382191,Sumatera Barat,Kota Padang,50.0,1
+22,SPKLU PLN ULP PRAFI,-0.876474,133.832727,Papua Barat,Kabupaten Manokwari,25.0,1
+23,SPKLU PLN UP3 SORONG,-0.879005,131.262228,Papua Barat,Kota Sorong,60.0,1
+24,SPKLU Hangout Avenue Sorong,-0.886765,131.321457,Papua Barat,Kota Sorong,25.0,1
+25,SPKLU KOPIKIR SENDIRI CAFE,-0.890555,134.042267,Papua Barat,Kabupaten Manokwari,40.0,1
+26,KANTOR GUBERNUR SULAWESI TENGAH,-0.891122,119.871665,Sulawesi Tengah,Kabupaten Palu,30.0,1
+27,SPKLU PLN UP3 PALU,-0.901621,119.878848,Sulawesi Tengah,Kabupaten Palu,60.0,1
+28,SPKLU PLN UP3 NUSANTARA 5,-0.912908,116.816629,Kalimantan Timur,Kabupaten Penajam Paser Utara,25.0,1
+29,SPKLU UNAND,-0.917604,100.457768,Sumatera Barat,Kota Padang,50.0,1
+30,SPKLU PLN UIW SUMBAR,-0.945739,100.371939,Sumatera Barat,Kota Padang,60.0,1
+31,SPKLU PLN IKN 1,-0.971543,116.712272,Kalimantan Timur,Kabupaten Penajam Paser Utara,25.0,1
+32,SPKLU PLN ULP SANDAI,-1.198922,110.541038,Kalimantan Barat,Kabupaten Ketapang,50.0,1
+33,SPKLU PLN MK CAR WASH,-1.205442,101.731519,Sumatera Barat,Kabupaten Dharmasraya,50.0,1
+34,(VOLTRON) BYD Haka Auto Balikpapan,-1.241818,116.877049,Kalimantan Timur,Kota Balikpapan,60.0,1
+35,SPKLU PLN ULP SUKADANA,-1.244273,109.951015,Kalimantan Barat,Kabupaten Ketapang,30.0,1
+36,SPKLU MOBILE KALTIMRA,-1.244645,116.872224,Kalimantan Timur,Kota Balikpapan,200.0,1
+37,SPKLU PLN UIW Kaltimra,-1.244699,116.872345,Kalimantan Timur,Kota Balikpapan,200.0,1
+38,SPKLU PLN KANTOR UPTD PENGUJIAN KIR,-1.252678,116.92929,Kalimantan Timur,Kota Balikpapan,25.0,1
+39,SPKLU PLN Nusa Daya,-1.265102,116.87756,Kalimantan Timur,Kota Balikpapan,60.0,1
+40,SPKLU PLN Mall Balikpapan Super Block,-1.273806,116.857281,Kalimantan Timur,Kota Balikpapan,100.0,1
+41,SPKLU PLN UP3 BALIKPAPAN,-1.276506,116.833795,Kalimantan Timur,Kota Balikpapan,100.0,1
+42,SPKLU PLN PEMKOT BALIKPAPAN,-1.276917,116.828522,Kalimantan Timur,Kota Balikpapan,50.0,1
+43,SPKLU EVC Plaza Balikpapan,-1.278474,116.840217,Kalimantan Timur,Kota Balikpapan,25.0,1
+44,SPKLU PLN TAMAN MONPERA,-1.278753,116.821754,Kalimantan Timur,Kota Balikpapan,50.0,1
+45,SPKLU PLN KANTOR BUPATI PESSEL,-1.348096,100.577829,Sumatera Barat,Kabupaten Pesisir Selatan,50.0,1
+46,SPKLU PLN ULP POSO,-1.384888,120.758994,Sulawesi Tengah,Kabupaten Poso,74.0,1
+47,SPKLU PLN UP3 MUARA BUNGO,-1.486105,102.118216,Jambi,Kabupaten Bungo,120.0,1
+48,SPKLU PLN UPDK JAMBI,-1.588207,103.623097,Jambi,Kota Jambi,180.0,1
+49,SPKLU WTC RheCharge 1,-1.589282,103.615337,Jambi,Kota Jambi,40.0,1
+50,SPKLU PLN UP3 JAMBI,-1.6073978,103.592552,Jambi,Kota Jambi,180.0,1
+51,SPKLU RS MAMAMI,-10.15355,123.60909,Nusa Tenggara Timur,Kota Kupang,25.0,1
+52,SPKLU TAMAN NOSTALGIA,-10.157222,123.618827,Nusa Tenggara Timur,Kota Kupang,25.0,1
+53,SPKLU UMERA KOFIE,-10.17067,123.60952,Nusa Tenggara Timur,Kota Kupang,50.0,1
+54,SPKLU PARADOX KUPANG,-10.173431,123.61392,Nusa Tenggara Timur,Kabupaten Kupang,25.0,1
+55,SPKLU PLN ULP MENTOK,-2.0602224,105.1669046,Kepulauan Bangka Belitung,Kabupaten Bangka Barat,100.0,1
+56,SPKLU PLN POSKO BANGKO,-2.074118,102.292144,Jambi,Kabupaten Merangin,30.0,1
+57,SPKLU PLN UPK Bangka Belitung,-2.077026,106.149897,Kepulauan Bangka Belitung,Kabupaten Bangka,25.0,1
+58,SPKLU PLN UP3 BANGKA,-2.099933,106.111792,Kepulauan Bangka Belitung,Kota Pangkal Pinang,100.0,1
+59,SPKLU PLN UIW Bangka Belitung,-2.15902,106.129618,Kepulauan Bangka Belitung,Kabupaten Bangka Tengah,50.0,1
+60,SPKLU Mall Pelayanan Publik Kab. Tabalong,-2.172909,115.418153,Kalimantan Selatan,Kabupaten Tabalong,100.0,1
+61,SPKLU PLN UP3 PALANGKA RAYA,-2.207808,113.922781,Kalimantan Tengah,Kota Palangka Raya,50.0,1
+62,SPKLU PLN ULP SAMPIT,-2.537038,112.945315,Kalimantan Tengah,Kabupaten Kotawaringin Timur,30.0,1
+63,SPKLU PLN UIW Papua & Papua Barat,-2.542911,140.702726,Papua,Kota Jayapura,50.0,1
+64,SPKLU PLN UP3 BARABAI,-2.577067,115.389475,Kalimantan Selatan,Kabupaten Hulu Sungai Tengah,30.0,1
+65,SPKLU SAGA MALL ABEPURA,-2.610585,140.665419,Papua,Kota Jayapura,25.0,1
+66,SPKLU PLN UP3 MAMUJU,-2.676981,118.89516,Sulawesi Barat,Kabupaten Mamuju,50.0,1
+67,SPKLU PLN ULP PANGKALAN BUN,-2.678609,111.632982,Kalimantan Tengah,Kabupaten Kotawaringin Barat,30.0,1
+68,SPKLU UP3 BELITUNG,-2.7426409,107.6615964,Kepulauan Bangka Belitung,Kabupaten Bangka Tengah,50.0,1
+69,SPKLU BANDARA SMB II PALEMBANG,-2.894585,104.704701,Sumatera Selatan,Kota Palembang,50.0,1
+70,(INDOMOBIL) KIA Palembang,-2.907348,104.725701,Sumatera Selatan,Kota Palembang,74.0,1
+71,SPKLU PLN UIP SBS,-2.950837,104.784853,Sumatera Selatan,Kota Palembang,180.0,1
+72,SPKLU BYD ARISTA PALEMBANG,-2.968342,104.733898,Sumatera Selatan,Kota Palembang,120.0,1
+73,SPKLU PLN UIW S2JB Rivai,-2.979122,104.748281,Sumatera Selatan,Kota Palembang,180.0,1
+74,SPKLU PLN S2JB Demang,-2.9826,104.724377,Sumatera Selatan,Kota Palembang,100.0,1
+75,SPKLU PLN ULP PALOPO KOTA,-2.995912,120.188743,Sulawesi Selatan,Kabupaten Palopo,50.0,1
+76,SPKLU PLN ULP TOBOALI,-3.00428,106.47217,Kepulauan Bangka Belitung,Kabupaten Bangka Selatan,50.0,1
+77,SPKLU PLN ULP AMPERA,-3.009263,104.776416,Sumatera Selatan,Kota Palembang,25.0,1
+78,SPKLU OPI MALL,-3.035155,104.791649,Sumatera Selatan,Kota Palembang,30.0,1
+79,SPKLU REST AREA  KM 360 KERAMASAN,-3.090394,104.801784,Sumatera Selatan,Kabupaten Ogan Ilir,60.0,1
+80,SPKLU PLN ULP LUBUK LINGGAU,-3.277164,102.897732,Sumatera Selatan,Kota Lubuk Linggau,60.0,1
+81,SPKLU PLN UP3 BANJARMASIN,-3.32151,114.592008,Kalimantan Selatan,Kota Banjarmasin,100.0,1
+82,SPKLU DUTA MALL BANJARMASIN,-3.322849,114.603136,Kalimantan Selatan,Kota Banjarmasin,47.0,1
+83,SPKLU PLN ULP AHMAD YANI,-3.337407,114.618506,Kalimantan Selatan,Kota Banjarmasin,30.0,1
+84,SPKLU PLN ULP NABIRE KOTA,-3.362246,135.501205,Papua,Kabupaten Nabire,25.0,1
+85,SPKLU PLN ULP POLEWALI,-3.432833,119.346971,Sulawesi Barat,Kabupaten Polewali Mandar,25.0,1
+86,SPKLU Bandara Syamsudin Noor,-3.435883,114.7588,Kalimantan Selatan,Kota Banjarbaru,50.0,1
+87,SPKLU PLN UIW Kalimantan Selatan dan Kalimantan Tengah,-3.438765,114.825124,Kalimantan Selatan,Kota Banjarbaru,50.0,1
+88,SPKLU REST AREA 56B TOL Palembang - Prabumulih,-3.439153,104.459905,Sumatera Selatan,Kabupaten Ogan Komering Ilir,50.0,1
+89,SPKLU REST AREA 56A TOL Palembang - Prabumulih,-3.439959,104.461292,Sumatera Selatan,Kabupaten Ogan Komering Ilir,50.0,1
+90,SPKLU PLN ULP BATULICIN,-3.462922,115.996954,Kalimantan Selatan,Kabupaten Tanah Bumbu,30.0,1
+91,SPKLU REST AREA KM 311 PALEMBANG,-3.474862,104.924047,Sumatera Selatan,Kabupaten Ogan Komering Ilir,30.0,1
+92,KANTOR GUBERNUR KALIMANTAN SELATAN,-3.484341,114.833861,Kalimantan Selatan,Kota Banjarbaru,50.0,1
+93,SPKLU REST AREA KM 306 PALEMBANG,-3.511333,104.94201,Sumatera Selatan,Kabupaten Ogan Komering Ilir,100.0,1
+94,SPKLU Mall ACC,-3.632379,128.249235,Maluku,Kota Ambon,74.0,1
+95,SPKLU PLN ULP MUARA ENIM,-3.667498,103.77275,Sumatera Selatan,Kabupaten Muara Enim,100.0,1
+96,SPKLU PLN ULP Ambon Kota,-3.695954,128.182513,Maluku,Kota Ambon,60.0,1
+97,Rest Area KM 277 Terpeka,-3.746844,105.053266,Sumatera Selatan,Kabupaten Ogan Komering Ilir,60.0,1
+98,SPKLU PLN GH LAHAT,-3.777803,103.552595,Sumatera Selatan,Kabupaten Lahat,50.0,1
+99,SPKLU PLN ULP TELUK SEGARA,-3.791566,102.249916,Bengkulu,Kota Bengkulu,60.0,1
+100,Rest Area KM 269 Terpeka,-3.811207,105.094379,Sumatera Selatan,Kabupaten Ogan Komering Ilir,60.0,1
+101,SPKLU PLN UP3 PARE PARE,-4.010364,119.62315,Sulawesi Selatan,Kabupaten Pare Pare,50.0,1
+102,SPKLU LAGOTA CAFE,-4.01115,119.634633,Sulawesi Selatan,Kabupaten Pare Pare,30.0,1
+103,SPKLU PLN ULP Wua Wua,-4.022784,122.502875,Sulawesi Tenggara,Kabupaten Kendari,30.0,1
+104,SPKLU PLN ULP KOLAKA,-4.052771,121.591946,Sulawesi Tenggara,Kabupaten Kolaka,50.0,1
+105,SPKLU Rest Area KM 234 A Bakauheni - Kayu Agung,-4.081748,105.159079,Lampung,Kabupaten Mesuji,50.0,1
+106,SPKLU Rest Area KM 215 B Tol Terpeka,-4.249204,105.138467,Lampung,Kabupaten Tulang Bawang,180.0,1
+107,SPKLU Rest Area KM 208 A Tol Terpeka,-4.297011,105.160076,Lampung,Kabupaten Tulang Bawang,180.0,1
+108,SPKLU PLN UP3 WATAMPONE,-4.555216,120.331745,Sulawesi Selatan,Kabupaten Bone,50.0,1
+109,SPKLU Rest Area KM 172-B Tulang Bawang Barat,-4.603868,105.182079,Lampung,Kabupaten Tulang Bawang Barat,180.0,1
+110,SPKLU Rest Area 163-A Lampung Tengah,-4.681751,105.191994,Lampung,Kabupaten Lampung Tengah,60.0,1
+111,SPKLU KANTOR UP3 KOTABUMI,-4.839923,104.879388,Lampung,Kabupaten Lampung Utara,25.0,1
+112,SPKLU REST AREA KM 116 B LAMPUNG TENGAH,-5.090063,105.213366,Lampung,Kabupaten Lampung Tengah,180.0,1
+113,SPKLU REST AREA KM 116 A LAMPUNG TENGAH,-5.091106,105.210685,Lampung,Kabupaten Lampung Tengah,180.0,1
+114,SPKLU KANTOR UP3 METRO,-5.129694,105.307056,Lampung,Kota Metro,50.0,1
+115,(VOLTRON) BYD Haka Auto Karebosi,-5.132726,119.409096,Sulawesi Selatan,Kota Makassar,60.0,1
+116,KANTOR GUBERNUR SULAWESI SELATAN,-5.138118,119.4524618,Sulawesi Selatan,Kota Makassar,25.0,1
+117,SPKLU PLN ULP Mattoanging,-5.148474,119.415818,Sulawesi Selatan,Kota Makassar,200.0,1
+118,SPKLU TRANS STUDIO MALL MAKASSAR,-5.158256,119.394228,Sulawesi Selatan,Kota Makassar,50.0,1
+119,SPKLU PLN UP3 Makassar Selatan,-5.164298,119.445365,Sulawesi Selatan,Kota Makassar,120.0,1
+120,SPKLU UID SULSELRABAR,-5.166564,119.447964,Sulawesi Selatan,Kota Makassar,100.0,1
+121,SPKLU PLN ULP SUNGGUMINASA,-5.198477,119.449538,Sulawesi Selatan,Kabupaten Gowa,60.0,1
+122,SPKLU PLN ULP MALINO,-5.247906,119.855158,Sulawesi Selatan,Kota Makassar,50.0,1
+123,"SPKLU REST AREA KM-87B NATAR, LAMPUNG SELATAN",-5.317909,105.265004,Lampung,Kabupaten Lampung Selatan,100.0,1
+124,SPKLU Rest Area KM 87 A Tol Bakauheni-Terbanggi Besar,-5.319607,105.26641,Lampung,Kabupaten Lampung Selatan,50.0,1
+125,SPKLU BYD ARISTA LAMPUNG,-5.351312,105.218204,Lampung,Kabupaten Lampung Selatan,60.0,1
+126,SPKLU PLN UID LAMPUNG,-5.364732,105.227613,Lampung,Kota Bandar Lampung,100.0,1
+127,SPKLU MALL BOEMI KEDATON,-5.381723,105.2598394,Lampung,Kota Bandar Lampung,25.0,1
+128,SPKLU Mall Transmart Carrefour Bandar Lampung,-5.382902,105.282145,Lampung,Kota Bandar Lampung,25.0,1
+129,SPKLU Els Coffee Roastery Lampung,-5.393384,105.288794,Lampung,Kota Bandar Lampung,100.0,1
+130,SPKLU PLN UP3 TANJUNG KARANG,-5.424121,105.258242,Lampung,Kota Bandar Lampung,50.0,1
+131,SPKLU REST AREA KM 49 B Tol Bakauheni-Terbanggi Besar,-5.51595,105.521203,Lampung,Kabupaten Lampung Selatan,50.0,1
+132,SPKLU REST AREA KM 49-A LAMPUNG,-5.518308,105.520859,Lampung,Kabupaten Lampung Selatan,100.0,1
+133,SPKLU PLN UP3 BULUKUMBA,-5.54795,120.19006,Sulawesi Selatan,Kabupaten Bulukumba,50.0,1
+134,SPKLU Rest Area KM 20 B TRANS-SUMATERA,-5.725474,105.66896,Lampung,Kabupaten Lampung Selatan,100.0,1
+135,SPKLU Rest Area KM 20 A Tol Bakauheni-Terbanggi Besar,-5.726469,105.668355,Lampung,Kabupaten Lampung Selatan,50.0,1
+136,SPKLU PELABUHAN MERAK,-5.935689,105.99986,Banten,Kota Cilegon,100.0,1
+137,SPKLU KANTOR KEJAKSAAN NEGERI CILEGON,-6.00856,106.057576,Banten,Kota Cilegon,120.0,1
+138,SPKLU UCI BENY ULP CILEGON,-6.019687,106.058302,Banten,Kota Cilegon,120.0,1
+139,SPKLU KOTA BELANDA PIK 2,-6.04466,106.69249,Banten,Kabupaten Tangerang,100.0,1
+140,(VOLTRON) IDD - Indonesia Design District,-6.049122,106.702714,Banten,Kabupaten Tangerang,100.0,1
+141,SPKLU HVT CENTRE POINT PIK 2,-6.049505,106.694665,Banten,Kabupaten Tangerang,100.0,1
+142,SPKLU IDD PIK 2,-6.049706,106.704987,Banten,Kabupaten Tangerang,25.0,1
+143,SPKLU UCI BENY Angke Heritage PIK 2,-6.050668,106.701146,Banten,Kabupaten Tangerang,120.0,1
+144,SPKLU Mobile Anyer,-6.055235,105.913891,Banten,Kota Cilegon,25.0,1
+145,SPKLU ALOHA PIK 2,-6.072852,106.715129,Banten,Kabupaten Tangerang,100.0,1
+146,SPKLU Center Daya+ Aloha PIK 2,-6.072853,106.715575,Banten,Kabupaten Tangerang,120.0,1
+147,SPKLU HVT ALOHA PIK 2,-6.073033,106.715168,Banten,Kabupaten Tangerang,200.0,2
+148,(VOLTRON) ASG PIK 2 Central Market,-6.0907379,106.7459351,Banten,Kota Tangerang,100.0,1
+149,(VOLTRON) Central Market PIK,-6.09093,106.745656,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+150,SPKLU BANDARA CITY MALL,-6.091555,106.692204,Banten,Kabupaten Tangerang,25.0,1
+151,SPKLU EVCITY Apartemen Pantai Mutiara,-6.0980821,106.7919557,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+152,SPKLU Perum Akasia FC,-6.106447,106.748209,DKI Jakarta,Kota Administrasi Jakarta Utara,50.0,1
+153,SPKLU (ARISTA POWER) BYD SERANG,-6.10649,106.13857,Banten,Kota Serang,60.0,1
+154,(VOLTRON) Aletra Pluit,-6.115355,106.78607,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+155,SPKLU HVT PLN UP3 BANTEN UTARA,-6.11571,106.15285,Banten,Kota Serang,120.0,1
+156,(iGreen+) 107 Soekarno-Hatta,-6.116787,106.682876,Banten,Kota Tangerang,120.0,1
+157,SPKLU Utomo Charge+ CGK Hub,-6.116875,106.683909,Banten,Kota Tangerang,120.0,1
+158,SPKLU UCI BENY JAECOO ARTA PLUIT,-6.117819,106.793779,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+159,SPKLU UCI WALIKOTA  JAKARTA  UTARA,-6.120085,106.892946,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+160,SPKLU NISCALA PLN TANJUNG PRIOK,-6.121191,106.893027,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+161,(STARVO) Starbucks Elang Laut PIK,-6.12417,106.739902,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+162,SPKLU PT Indomobil Trada Nasional,-6.124463,106.75481,DKI Jakarta,Kota Administrasi Jakarta Utara,25.0,1
+163,SPKLU (ARISTA POWER) BYD ARISTA PLUIT,-6.124845,106.791717,DKI Jakarta,Kota Administrasi Jakarta Utara,180.0,1
+164,SPKLU DAYA+ UNIKA ATMAJAYA,-6.124933,106.794057,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+165,(TERRA CHARGE) Denza Pluit Sales Center,-6.126135,106.788194,DKI Jakarta,Kota Administrasi Jakarta Utara,30.0,1
+166,SPKLU Utomo Charge+ Arena Pekan Raya Jakarta,-6.128901,106.846039,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+167,SPKLU Rest Area KM 68 B Tol Merak - Tangerang,-6.131036,106.204195,Banten,Kota Serang,30.0,1
+168,SPKLU UJB Rest Area KM 68 B Tol Merak - Tangerang,-6.131488,106.204607,Banten,Kota Serang,60.0,1
+169,SPKLU REST AREA 68A,-6.133348,106.205127,Banten,Kota Serang,100.0,1
+170,SPKLU KOTA SUTERA,-6.134379,106.538079,Banten,Kabupaten Tangerang,74.0,1
+171,(STARVO) WTC Mangga Dua,-6.134603,106.831093,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+172,SPKLU NISCALA PLN UP3 BANDENGAN,-6.136481,106.797052,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+173,(STARVO) Maybank Wisma Eka Jiwa Mg. Dua,-6.137141,106.822214,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+174,SPKLU HVT HARCO MANGGA DUA,-6.1375556,106.8290278,DKI Jakarta,Kota Administrasi Jakarta Utara,50.0,1
+175,SPKLU UJB RUKO SUNTER,-6.137691,106.871947,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+176,(VOLTRON) Food Centrum,-6.1407093,106.8552678,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+177,SPKLU (ARISTA POWER) BYD SUNTER,-6.143592,106.880725,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+178,SPKLU Apartemen Aeropolis,-6.144116,106.631498,Banten,Kota Tangerang,25.0,1
+179,SPKLU KBN CAKUNG,-6.144193,106.936152,DKI Jakarta,Kota Administrasi Jakarta Utara,50.0,1
+180,SPKLU ARTHAMAS LTC GLODOK,-6.14535,106.817153,DKI Jakarta,Kota Administrasi Jakarta Barat,120.0,1
+181,SPKLU HVT SOTHERN LAKE RESIDENCE,-6.145383,106.877169,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+182,(VOLTRON) McD Kelapa Gading,-6.146811,106.896482,DKI Jakarta,Kota Administrasi Jakarta Utara,50.0,1
+183,SPKLU KFC Artha Gading,-6.147082,106.897397,DKI Jakarta,Kota Administrasi Jakarta Utara,25.0,1
+184,SPKLU UJB MALL ARTHA GADING,-6.147281,106.891746,DKI Jakarta,Kota Administrasi Jakarta Utara,160.0,1
+185,SPKLU CALMING CARE INDONESIA,-6.150019,106.844345,DKI Jakarta,Kota Administrasi Jakarta Utara,180.0,1
+186,SPKLU Utomo Charge+ Pekan Raya Jakarta,-6.150685,106.841969,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+187,SPKLU Utomo Charge+ Paladian,-6.151644,106.896071,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+188,(HVT) SEASON CITY,-6.152246,106.795349,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+189,Wisma SSK - Daan Mogot,-6.152354,106.753914,DKI Jakarta,Kota Administrasi Jakarta Barat,60.0,1
+190,(HVT) Apartment Sherwood,-6.152937,106.906938,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+191,SPKLU UJB BALAI SAMUDERA,-6.153959,106.890429,DKI Jakarta,Kota Administrasi Jakarta Utara,180.0,1
+192,(VOLTRON) MKG Kemayoran,-6.1545239,106.8492481,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+193,(VOLTRON) Mega Glodok Kemayoran,-6.154631,106.848937,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+194,SPKLU NAM HOTEL KEMAYORAN,-6.154959,106.846824,DKI Jakarta,Kota Administrasi Jakarta Utara,180.0,1
+195,SPKLU Amuya Cafe Kemayoran FC,-6.154989,106.840329,DKI Jakarta,Kota Administrasi Jakarta Pusat,50.0,2
+196,SPKLU (ARISTA POWER) DAAN MOGOT,-6.156304,106.755989,DKI Jakarta,Kota Administrasi Jakarta Barat,180.0,1
+197,(VOLTRON) Menara Mandiri Wijaya Kusuma,-6.158813,106.769265,DKI Jakarta,Kota Administrasi Jakarta Barat,100.0,1
+198,SPKLU POOL DAMRI KEMAYORAN,-6.1597366,106.8483442,DKI Jakarta,Kota Administrasi Jakarta Pusat,180.0,1
+199,(HVT) GADING MEDITERANIA,-6.159758,106.8926,DKI Jakarta,Kota Administrasi Jakarta Utara,60.0,1
+200,(INDOMOBIL) KIA Sedayu Klp Gading,-6.16192,106.929678,DKI Jakarta,Kota Administrasi Jakarta Utara,74.0,1
+201,(VOLTRON) BYD Haka Auto Kebon Jeruk,-6.162029,106.763436,DKI Jakarta,Kota Administrasi Jakarta Barat,60.0,1
+202,SPKLU (ARISTA POWER) BYD SAMANHUDI,-6.162561,106.8304,DKI Jakarta,Kota Administrasi Jakarta Pusat,120.0,1
+203,SPKLU Villa Gading Indah,-6.163592,106.895652,DKI Jakarta,Kota Administrasi Jakarta Utara,50.0,1
+204,SPKLU VLOCITY ARENA,-6.16378,106.776906,DKI Jakarta,Kota Administrasi Jakarta Barat,120.0,1
+205,SPKLU (ARISTA POWER) BYD KELAPA GADING,-6.164518,106.929155,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+206,SPKLU HVT OLD SHANGHAI,-6.164968,106.923975,DKI Jakarta,Kota Administrasi Jakarta Timur,120.0,1
+207,(INDOMOBIL) Nissan Roxy,-6.165847,106.809121,DKI Jakarta,Kota Administrasi Jakarta Pusat,74.0,1
+208,SPKLU EVCITY Grand Waterfront Agung Sedayu,-6.166306,106.923139,DKI Jakarta,Kota Administrasi Jakarta Timur,120.0,1
+209,SPKLU BTN Tower,-6.167242,106.820179,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+210,SPKLU Istana Negara,-6.167915,106.8239502,DKI Jakarta,Kota Administrasi Jakarta Pusat,180.0,1
+211,SPKLU IT PLN,-6.168249,106.726442,DKI Jakarta,Kota Administrasi Jakarta Barat,25.0,1
+212,SPKLU UCI BENY WISMA GADING PERMAI,-6.168264,106.901649,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+213,SPKLU MABES AD,-6.16839,106.828688,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+214,SPKLU TRANSMART CEMPAKA PUTIH,-6.168573,106.877456,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+215,(HVT) ISTIQLAL GLOBAL FUND,-6.168914,106.831326,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+216,SPKLU HVT GADING FESTIVAL,-6.169028,106.92517,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+217,SPKLU PT Asuransi Ramayana Tbk (Claim Center),-6.169126,106.818888,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+218,SPKLU UCI BENY Grand Tropic,-6.171547,106.787764,DKI Jakarta,Kota Administrasi Jakarta Barat,120.0,1
+219,SPKLU PLN UP3 CENGKARENG,-6.171794,106.724524,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,1
+220,SPKLU AEON JGC,-6.171932,106.952178,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+221,SPKLU Kawasan Pusat Pemerintahan Provinsi Banten (KP3B),-6.173737,106.159939,Banten,Kota Serang,60.0,1
+222,SPKLU ULP CIKANDE,-6.173976,106.337506,Banten,Kota Serang,25.0,1
+223,(HVT) Mediterania Garden 2,-6.174108,106.788846,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,1
+224,SPKLU Duta Indah Residence,-6.174382,106.593534,Banten,Kota Tangerang,74.0,1
+225,SPKLU UCI BENY LEPAS MAS KLP GADING,-6.174822,106.896536,DKI Jakarta,Kota Administrasi Jakarta Utara,120.0,1
+226,SPKLU HVT PLN ULP CIKANDE,-6.175059,106.3375976,Banten,Kabupaten Serang,120.0,1
+227,SPKLU Utomo Charge+ Arandra Residence,-6.176409,106.865844,DKI Jakarta,Kota Administrasi Jakarta Pusat,74.0,2
+228,(HVT) GRAND MADISON,-6.17652,106.787282,DKI Jakarta,Kota Administrasi Jakarta Barat,60.0,1
+229,(HVT) MADISON PARK,-6.178605,106.788892,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+230,(HVT) Mediterania Garden 1,-6.17877,106.790152,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,2
+231,(VOLTRON) Indosat Ooredoo KPPTI Jakarta Pusat,-6.180139,106.822147,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+232,SPKLU Mobile EV Charger PLN UP3 Menteng,-6.180311,106.832787,DKI Jakarta,Kota Administrasi Jakarta Pusat,200.0,1
+233,SPKLU HVT PLN UID JAKARTA RAYA,-6.18039,106.833191,DKI Jakarta,Kota Administrasi Jakarta Pusat,200.0,4
+234,SPKLU Pasar 8 Suvarna Sutera,-6.180683,106.493523,Banten,Kabupaten Tangerang,25.0,1
+235,SPKLU EVCITY KEMENTRIAN PERDAGANGAN,-6.181202,106.832936,DKI Jakarta,Kota Administrasi Jakarta Pusat,120.0,1
+236,SPKLU DAYA+ PLN UP3 CEMPAKA PUTIH,-6.181423,106.87529,DKI Jakarta,Kota Administrasi Jakarta Pusat,180.0,1
+237,SPKLU Gedung Kementrian BUMN,-6.181497,106.825462,DKI Jakarta,Kota Administrasi Jakarta Pusat,50.0,1
+238,SPKLU Setwapres,-6.181614,106.829395,DKI Jakarta,Kota Administrasi Jakarta Pusat,50.0,1
+239,SPKLU MENARA DANAREKSA,-6.182002,106.824583,DKI Jakarta,Kota Administrasi Jakarta Pusat,200.0,1
+240,SPKLU EVCITY PLN UID BANTEN,-6.184244,106.642654,Banten,Kota Tangerang,120.0,1
+241,SPKLU DAYA+ UID BANTEN,-6.184265,106.64269,Banten,Kota Tangerang,120.0,1
+242,SPKLU Flavor Bliss Suvarna Sutera,-6.184297,106.51125,Banten,Kabupaten Tangerang,25.0,1
+243,SPKLU Utomo Charge+ BIPO Cimone Tangerang,-6.184992,106.611781,Banten,Kota Tangerang,120.0,1
+244,(INDOMOBIL) Nissan Puri Indah,-6.185317,106.734157,DKI Jakarta,Kota Administrasi Jakarta Barat,74.0,1
+245,SPKLU UJB Rest Area KM 45B Merak - Jakarta,-6.185688,106.408666,Banten,Kabupaten Tangerang,160.0,2
+246,SPKLU Rest Area KM 45 Tol Merak - Tangerang,-6.186532,106.408486,Banten,Kabupaten Tangerang,25.0,1
+247,(VOLTRON) Gedung Jaya,-6.186571,106.822708,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+248,SPKLU PLN Enjiniring,-6.186997,106.808331,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,1
+249,SPKLU UJB HOTEL TAMARIN,-6.187347,106.827066,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+250,(VOLTRON) McD Puri Kembangan,-6.1877613,106.7373812,DKI Jakarta,Kota Administrasi Jakarta Barat,60.0,1
+251,SPKLU HVT LAVELA,-6.18868,106.70105,Banten,Kota Tangerang,200.0,1
+252,SPKLU LIPPO MALL PARKIR P3 R-39,-6.188796,106.739123,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,1
+253,(VOLTRON) LTI Rental Mobil - Head Office,-6.189497,106.666909,Banten,Kota Tangerang,120.0,1
+254,(VOLTRON) The St. Moritz Apartment (Presidential Tower),-6.191003,106.738794,DKI Jakarta,Kota Administrasi Jakarta Barat,120.0,1
+255,SPKLU BPKP (Badan Pengawasan Keuangan dan Pembangunan),-6.19227,106.870552,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+256,SPKLU HVT TANGCITY,-6.193099,106.633693,Banten,Kota Tangerang,200.0,1
+257,SPKLU Tangcity,-6.193182,106.633549,Banten,Kota Tangerang,25.0,1
+258,SPKLU REST AREA 43 MERAK,-6.193505,106.424933,Banten,Kabupaten Tangerang,100.0,1
+259,SPKLU EVCITY PLN UPDL JAKARTA,-6.194035,106.796775,DKI Jakarta,Kota Administrasi Jakarta Barat,120.0,1
+260,(VOLTRON) MCD Salemba,-6.1947424,106.8510312,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+261,SPKLU (ARISTA POWER) BYD CIKOKOL,-6.195356,106.63736,Banten,Kota Tangerang,120.0,1
+262,(HVT) APARTMENT THAMRIN EXECUTIVE,-6.195926,106.8165,DKI Jakarta,Kota Administrasi Jakarta Pusat,50.0,1
+263,(VOLTRON) SPBU COCO Cikini 31.103.03 Pertamina,-6.195944,106.840689,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+264,SPKLU JAKARTA GOLF CLUB,-6.197053,106.875557,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+265,SPKLU ROYAL RESIDENCE,-6.197794,106.960453,DKI Jakarta,Kota Administrasi Jakarta Timur,180.0,1
+266,SPKLU Belmont Residence,-6.200177,106.762603,DKI Jakarta,Kota Administrasi Jakarta Barat,50.0,1
+267,SPKLU Eco Business Park,-6.201691,106.622198,Banten,Kota Tangerang,74.0,1
+268,(VOLTRON) Equity Tower UFC,-6.2018124,106.8003997,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+269,SPKLU MALL SAMANEA,-6.201898,106.518791,Banten,Kabupaten Tangerang,50.0,1
+270,(VOLTRON) Dipo Tower,-6.2024301,106.8012726,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+271,SPKLU GRHA BNI,-6.2032497,106.8209394,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+272,SPKLU East Park Apartement,-6.203468,106.925945,DKI Jakarta,Kota Administrasi Jakarta Timur,100.0,1
+273,(iGreen+) The Landmark Center,-6.203893,106.823876,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+274,SPKLU MENARA BNI,-6.204253,106.802061,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+275,SPKLU BPK RI,-6.2051,106.802244,DKI Jakarta,Kota Administrasi Jakarta Pusat,50.0,1
+276,SPKLU JIEP Gedung Graha Daya Guna,-6.206415,106.919643,DKI Jakarta,Kota Administrasi Jakarta Timur,100.0,1
+277,SPKLU KLHK FC (Kementrian Lingkungan Hidup dan Kehutanan),-6.20669,106.800171,DKI Jakarta,Kota Administrasi Jakarta Pusat,47.0,1
+278,"SPKLU TENGAH, PEOPLE & PLACE PALMERAH",-6.207159,106.783066,DKI Jakarta,Kota Administrasi Jakarta Barat,60.0,1
+279,SPKLU Utomo Charge+ Kompas Gramedia Palmerah Barat,-6.207939,106.794751,DKI Jakarta,Kota Administrasi Jakarta Pusat,74.0,2
+280,SPKLU SPBU KELAPA DUA,-6.208559,106.77003,DKI Jakarta,Kota Administrasi Jakarta Barat,25.0,1
+281,SPKLU West Hub,-6.208873,106.77105,DKI Jakarta,Kota Administrasi Jakarta Barat,100.0,1
+282,(VOLTRON) DPR RI,-6.209059,106.799655,DKI Jakarta,Kota Administrasi Jakarta Pusat,74.0,1
+283,SPKLU MENARA 2 BANK BTN,-6.209697,106.830932,DKI Jakarta,Kota Administrasi Jakarta Selatan,47.0,1
+284,(HVT) SUDIRMAN PARK,-6.210373,106.819141,DKI Jakarta,Kota Administrasi Jakarta Pusat,120.0,1
+285,(STROOM PPI) MSIG Sinarmas Sudirman,-6.2104328,106.8222718,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+286,SPKLU Utomo Charge+ Urban Hub,-6.213025,106.795798,DKI Jakarta,Kota Administrasi Jakarta Pusat,120.0,1
+287,(VOLTRON) PNM Tower,-6.213394,106.835471,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+288,(STROOM PPI) ATRIA @SUDIRMAN,-6.2136866,106.8174658,Banten,Kabupaten Tangerang,40.0,1
+289,"SPKLU HVT Rest Area Pinang KM 13,5",-6.2137086,106.683098,Banten,Kota Tangerang,60.0,1
+290,SPKLU HVT Rest Area KM 14B,-6.213994,106.678617,Banten,Kota Tangerang,200.0,1
+291,(VOLTRON) Verde Two Apartment,-6.214009,106.834459,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+292,(TERRA CHARGE) World Trade Center DC,-6.2145678,106.819141,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+293,SPKLU ELEVATED PARKING UTARA GBK,-6.216354,106.807798,DKI Jakarta,Kota Administrasi Jakarta Pusat,60.0,1
+294,(VOLTRON) Lippo Kuningan,-6.2165448,106.8317389,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+295,SPKLU Brilian 1,-6.216833,106.813159,DKI Jakarta,Kota Administrasi Jakarta Pusat,25.0,1
+296,SPKLU UCI BENY UNIVERSITAS PERBANAS II,-6.217349,106.829592,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+297,(HVT) Graha Niaga,-6.21844,106.80623,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+298,SPKLU APARTEMEN TAMAN RASUNA,-6.218448,106.836116,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+299,SPKLU Utomo Charge+ Binus University at Bekasi,-6.219651,106.999818,Jawa Barat,Kota Bekasi,74.0,1
+300,SPKLU Utomo Charge+ Binus University at Alam Sutera,-6.219942,107.000278,Banten,Kota Tangerang,74.0,1
+301,SPKLU Utomo Charge+ Gama Tower,-6.220998,106.833162,DKI Jakarta,Kota Administrasi Jakarta Pusat,120.0,1
+302,SPKLU HVT ITC PERMATA HIJAU,-6.221064,106.783343,DKI Jakarta,Kota Administrasi Jakarta Selatan,200.0,1
+303,SPKLU (ARISTA POWER) NETA TEBET,-6.222462,106.847518,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+304,(VOLTRON) Pintu Satu Senayan,-6.2226959,106.8031553,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+305,(VOLTRON) Artotel Gelora Senayan Jakarta,-6.2228556,106.8033327,DKI Jakarta,Kota Administrasi Jakarta Pusat,100.0,1
+306,SPKLU Rukan Permata Senayan,-6.222977,106.790921,DKI Jakarta,Kota Administrasi Jakarta Selatan,25.0,1
+307,SPKLU (ARISTA POWER) BYD ARISTA SUMMARECON BEKASI,-6.223169,106.998075,Jawa Barat,Kota Bekasi,60.0,1
+308,Jasa Raharja Kanwil DKI Jakarta,-6.223796,106.868176,DKI Jakarta,Kota Administrasi Jakarta Timur,30.0,1
+309,SPKLU POLDA METRO JAYA,-6.223905,106.813912,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+310,(STARVO) Menara Mandiri Sudirman,-6.224009,106.807451,DKI Jakarta,Kota Administrasi Jakarta Selatan,30.0,1
+311,SPKLU EVCITY APARTEMEN PURI CASABLANCA,-6.224022,106.839052,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+312,SPKLU BBG Plaza Mandiri,-6.22458,106.814496,DKI Jakarta,Kota Administrasi Jakarta Selatan,25.0,1
+313,(INDOMOBIL) KIA Radin Inten,-6.224834,106.92299,DKI Jakarta,Kota Administrasi Jakarta Timur,74.0,1
+314,(VOLTRON) Plaza Mandiri,-6.224951,106.81453,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+315,(VOLTRON) Satrio Tower,-6.22515,106.829748,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+316,SPKLU Utomo Charge+ The Energy Building Medco Power,-6.225415,106.808727,DKI Jakarta,Kota Administrasi Jakarta Selatan,74.0,1
+317,SPKLU Supermall Karawaci,-6.225712,106.607328,Banten,Kabupaten Tangerang,25.0,1
+318,SPKLU Kantor DJK Kementrian ESDM,-6.225896,106.833599,DKI Jakarta,Kota Administrasi Jakarta Selatan,30.0,1
+319,(VOLTRON) Summarecon Mall Bekasi UFC,-6.2259462,107.0015485,Jawa Barat,Kabupaten Bekasi,100.0,1
+320,(VOLTRON) ESDM,-6.226031,106.833479,DKI Jakarta,Kota Administrasi Jakarta Selatan,74.0,1
+321,(VOLTRON) Gedung Bursa Efek Indonesia,-6.2260492,106.8089449,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+322,SPKLU Utomo Charge+ The Energy Building,-6.226275,106.806209,DKI Jakarta,Kota Administrasi Jakarta Selatan,55.0,1
+323,(STROOM PPI) SCBD Park,-6.2264793,106.809662,DKI Jakarta,Kota Administrasi Jakarta Selatan,40.0,1
+324,SPKLU SUMMIT MAS,-6.2267267,106.8035319,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+325,(STARVO) Electronic City SCBD,-6.226739,106.81097,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+326,(VOLTRON) Noble House,-6.2267776,106.8288946,Jawa Barat,Kota Bekasi,100.0,1
+327,(STROOM PPI) Menara Rajawali,-6.2271612,106.8264264,Banten,Kabupaten Tangerang,40.0,1
+328,SPKLU Utomo Charge+ Oakwood,-6.227688,106.825735,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,2
+329,SPKLU (ARISTA POWER) BYD TEBET,-6.228243,106.847137,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+330,SPKLU UCI BENY Downtown Lake Alam Sutera,-6.228532,106.651567,Banten,Kota Tangerang,120.0,1
+331,(VOLTRON) Marketing Galery Park Serpong,-6.228558,106.609171,Banten,Kabupaten Tangerang,74.0,1
+332,SPKLU Universitas Pelita Harapan,-6.229616,106.610202,Banten,Kabupaten Tangerang,120.0,1
+333,(STROOM PPI) Centennial Tower,-6.2300493,106.8207837,DKI Jakarta,Kota Administrasi Jakarta Selatan,40.0,1
+334,SPKLU BHAWATA,-6.231801,106.845596,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+335,SPKLU KLHK Panjaitan Ground,-6.232191,106.877188,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+336,(VOLTRON) CFX Tower,-6.234022,106.8243521,DKI Jakarta,Kota Administrasi Jakarta Pusat,30.0,2
+337,SPKLU HVT PLN UP3 KEBON JERUK,-6.23445,106.73852,Banten,Kota Tangerang,120.0,1
+338,SPKLU DAYA+ PLN UP3 KEBON JERUK,-6.234548,106.738352,Banten,Kota Tangerang,120.0,1
+339,SPKLU HVT Plaza SUA,-6.236208,106.844335,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+340,SPKLU EVCITY KEMENTERIAN PERINDUSTRIAN,-6.238055,106.831072,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+341,(STARVO) PT. KRAKATAU SARANA PROPERTI,-6.238514,106.831741,DKI Jakarta,Kota Administrasi Jakarta Selatan,30.0,1
+342,SPKLU Utomo Charge+ Denza Gatot Subroto,-6.238765,106.82941,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+343,SPKLU DAYA+ PLN ULP BEKASI KOTA 120kW,-6.239109,106.993489,Jawa Barat,Kota Bekasi,120.0,1
+344,SPKLU Mall Cipinang Indah,-6.239365,106.894348,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+345,SPKLU CENTER DAYA+ PLN UP3 BULUNGAN,-6.2394543,106.7976895,DKI Jakarta,Kota Administrasi Jakarta Selatan,180.0,2
+346,SPKLU CENTER EVCITY PLN UP3 BULUNGAN,-6.239515,106.797577,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+347,SPKLU HVT PLN PUSAT,-6.239839,106.803782,DKI Jakarta,Kota Administrasi Jakarta Selatan,200.0,4
+348,SPKLU Utomo Charge+ Depo Bangunan Serpong,-6.240105,106.649844,Banten,Kota Tangerang Selatan,74.0,1
+349,SPKLU MENARA BANK MEGA,-6.240778,106.830389,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+350,(VOLTRON) Pizza Hut Ristorante Gatot Subroto,-6.241452,106.839529,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+351,(HVT) WYNDHAM CASABLANCA JAKARTA,-6.241464,106.861198,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+352,SPKLU Utomo Charge+ Mobility Hub MT Haryono,-6.242356,106.857706,DKI Jakarta,Kota Administrasi Jakarta Selatan,480.0,1
+353,(INDOMOBIL) KIA MT. Haryono,-6.242383,106.86302,DKI Jakarta,Kota Administrasi Jakarta Timur,74.0,1
+354,SPKLU INDOMOBIL,-6.242442,106.864277,DKI Jakarta,Kota Administrasi Jakarta Timur,25.0,1
+355,SPKLU NISCALA PLN UP3 PONDOK KOPI,-6.242994,106.920621,DKI Jakarta,Kota Administrasi Jakarta Timur,120.0,1
+356,(HVT) WISMA KORINDO,-6.243758,106.844034,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+357,SPKLU NINDYA KARYA,-6.24406,106.86579,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+358,(VOLTRON) Living World Alam Sutera - West Lobby,-6.245134,106.652706,Banten,Kota Tangerang Selatan,360.0,1
+359,(VOLTRON) HK Tower Cawang,-6.245473,106.873586,DKI Jakarta,Kota Administrasi Jakarta Timur,100.0,1
+360,SPKLU (ARISTA POWER) BYD KALIMALANG,-6.247491,106.918628,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+361,SPKLU TRANSMART KALIMALANG,-6.248319,106.931849,DKI Jakarta,Kota Administrasi Jakarta Timur,100.0,1
+362,SPKLU Apartemen L'Avenue FC,-6.24866,106.843151,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+363,SPKLU Adira Sayang Bumiku,-6.251308,106.650837,Banten,Kota Tangerang Selatan,30.0,1
+364,SPKLU DAYA+ PLN UP3 BEKASI 120kW,-6.252847,107.010401,Jawa Barat,Kota Bekasi,120.0,2
+365,SPKLU EVCITY PLN UP3 LENTENG AGUNG,-6.254284,106.83529,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+366,SPKLU PLN PUSLITBANG,-6.2543774,106.8346948,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+367,SPKLU HVT THE MANSION AT KEMANG,-6.255045,106.810297,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+368,SPKLU GEDUNG GRAHA DIRGANTARA,-6.25609,106.882646,DKI Jakarta,Kota Administrasi Jakarta Timur,200.0,1
+369,SPKLU HVT MAMPANG BUSINESS PARK,-6.25645,106.82877,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+370,SPKLU LRT JATIBENING,-6.256466,106.927374,Jawa Barat,Kota Bekasi,47.0,1
+371,(HVT) KALIBATA CITY,-6.256483,106.852838,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+372,ZORA SPKLU SIGNATURE,-6.257521,106.613403,Banten,Kabupaten Tangerang,480.0,1
+373,(STROOM PPI) Essence Darmawangsa,-6.2578758,106.805633,DKI Jakarta,Kota Administrasi Jakarta Selatan,40.0,1
+374,SPKLU DHAF COFFEE & CAR WASH,-6.2584853,106.987473,Jawa Barat,Kota Bekasi,120.0,1
+375,SPKLU HVT Rest Area KM 6 Jakarta - Cikampek,-6.25868,106.928259,Jawa Barat,Kota Bekasi,200.0,1
+376,SPKLU Utomo Charge+ BIPO BYD Serpong,-6.259935,106.653316,Banten,Kota Tangerang Selatan,120.0,1
+377,SPKLU Mall Ciputra Tangerang,-6.26117,106.525188,Banten,Kabupaten Tangerang,60.0,1
+378,(STROOM PPI) Nifarro Park,-6.2633812,106.8434253,DKI Jakarta,Kota Administrasi Jakarta Selatan,40.0,1
+379,SPKLU (ARISTA POWER) BYD ARISTA PONDOK INDAH,-6.263599,106.788913,DKI Jakarta,Kota Administrasi Jakarta Selatan,180.0,1
+380,SPKLU UCI BENY CHERY TRIMEGAH BEKASI,-6.263917,106.995638,Jawa Barat,Kota Bekasi,120.0,1
+381,SPKLU Bandara Halim Perdana Kusuma,-6.264916,106.886288,DKI Jakarta,Kota Administrasi Jakarta Timur,200.0,1
+382,SPKLU KOMODOR 40,-6.26576,106.879259,DKI Jakarta,Kota Administrasi Jakarta Timur,25.0,1
+383,SPKLU Arthamas BiiFest,-6.267261,106.691157,Banten,Kota Tangerang Selatan,120.0,1
+384,SPKLU Kantor PT Marga Trans Nusantara,-6.267528,106.685845,Banten,Kota Tangerang Selatan,25.0,1
+385,SPKLU Utomo Charge+ BIPO Pasar Minggu,-6.267775,106.844929,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+386,SPKLU Badan Intelijen Negara (BIN),-6.268155,106.853777,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,1
+387,(VOLTRON) Aletra Kemang,-6.268965,106.815764,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+388,SPKLU REST AREA KM 19 A RUAS JAKARTA - CIKAMPEK,-6.2690562,107.036151,Jawa Barat,Kabupaten Bekasi,200.0,1
+389,SPKLU EVCITY RS POLRI,-6.269289,106.87115,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+390,SPKLU REST AREA KM 19 B RUAS JAKARTA - CIKAMPEK,-6.271176,107.039319,Jawa Barat,Kabupaten Bekasi,50.0,1
+391,(VOLTRON) BYD Haka Auto Warung Buncit,-6.27221,106.830821,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+392,SPKLU POLRESTA TANGERANG,-6.27245,106.482309,Banten,Kabupaten Tangerang,60.0,1
+393,SPKLU Arthamas JRP,-6.272837,106.699933,Banten,Kota Tangerang Selatan,120.0,1
+394,SPKLU Griya CIMB Niaga,-6.2733889,106.7235833,Banten,Kota Tangerang Selatan,25.0,1
+395,(VOLTRON) BYD Haka Auto Bintaro,-6.273687,106.70967,Banten,Kota Tangerang Selatan,60.0,1
+396,SPKLU DAYA+ PLN UP3 BINTARO,-6.274516,106.723157,Banten,Kota Tangerang Selatan,120.0,1
+397,(INDOMOBIL) KIA Bintaro,-6.274897,106.718212,Banten,Kota Tangerang Selatan,74.0,1
+398,(VOLTRON) McD Grand Wisata,-6.2752331,107.0425549,Jawa Barat,Kabupaten Bekasi,60.0,1
+399,SPKLU Gedung Graha Inti Fauzi UFC,-6.275734,106.829552,DKI Jakarta,Kota Administrasi Jakarta Selatan,100.0,2
+400,SPKLU NUSA ENERGI BSD,-6.27575,106.661417,Banten,Kota Tangerang Selatan,120.0,1
+401,SPKLU ALFAMIDI BOTANICA,-6.276037,106.695693,Banten,Kota Tangerang Selatan,50.0,1
+402,SPKLU Louie Café,-6.277248,106.772827,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+403,SPKLU EVCITY Louie Café,-6.277428,106.773178,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+404,SPKLU PLN TRANSPARK MALL BINTARO,-6.277807,106.719374,Banten,Kota Tangerang Selatan,50.0,1
+405,SPKLU HVT BINTARO TRADE CENTER,-6.278782,106.720612,Banten,Kota Tangerang Selatan,60.0,1
+406,SPKLU JOGLO KEMANG,-6.279911,106.815571,DKI Jakarta,Kota Administrasi Jakarta Selatan,25.0,1
+407,SPKLU EVCITY JOGLO KEMANG,-6.279917,106.815583,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+408,SPKLU (ARISTA POWER) DENZA ARISTA BSD CITY,-6.280326,106.636781,Banten,Kabupaten Tangerang,180.0,1
+409,(VOLTRON) MCD Bumi Serpong Damai,-6.2803566,106.6612497,Jawa Barat,Kota Bekasi,60.0,1
+410,(VOLTRON) McDonald's BSD City,-6.280495,106.661915,Banten,Kota Tangerang Selatan,60.0,1
+411,(VOLTRON) McDonald's Bintaro Sektor 9,-6.2808944,106.7137088,Banten,Kota Tangerang Selatan,60.0,1
+412,SPKLU (ARISTA POWER) BYD BSD CITY,-6.281455,106.636867,Banten,Kabupaten Tangerang,60.0,1
+413,(VOLTRON) McDonald's Ampera,-6.28293,106.819344,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+414,SPKLU PLN UP3 PONDOK GEDE,-6.2834311,106.9301966,Jawa Barat,Kota Bekasi,200.0,2
+415,(VOLTRON) Bintaro Xchange Mall 2,-6.284824,106.728133,Banten,Kota Tangerang Selatan,100.0,1
+416,SPKLU Pasar Kota Pondok Gede,-6.284875,106.915013,Jawa Barat,Kota Bekasi,200.0,1
+417,(VOLTRON) Bintaro Jaya Xchange Mall 2,-6.285776,106.729282,Banten,Kota Tangerang Selatan,100.0,1
+418,SPKLU Utomo Charge+ BCA Pondok Indah,-6.287222,106.779281,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,2
+419,SPKLU UCI BENY SUPPAWASH BSD,-6.288513,106.649964,Banten,Kabupaten Tangerang,120.0,1
+420,(HVT) GRAHA EL NUSA,-6.289562,106.809628,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+421,(INDOMOBIL) KIA Pondok Indah,-6.289806,106.781207,DKI Jakarta,Kota Administrasi Jakarta Selatan,74.0,1
+422,SPKLU RS HAJI JAKARTA,-6.290027,106.888574,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+423,(INDOMOBIL) Nissan TB Simatupang,-6.290497,106.783214,DKI Jakarta,Kota Administrasi Jakarta Selatan,74.0,1
+424,(STROOM PPI) Navapark Country Club,-6.290624,106.6530401,Banten,Kabupaten Tangerang,60.0,1
+425,SPKLU EVCITY KANTOR PLN UP3 SERPONG,-6.290783,106.664806,Banten,Kota Tangerang Selatan,120.0,1
+426,SPKLU Utomo Charge+ Beltway,-6.291356,106.817981,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+427,SPKLU PT POS FATMAWATI,-6.294193,106.794801,DKI Jakarta,Kota Administrasi Jakarta Selatan,25.0,1
+428,SPKLU RSU FATMAWATI Parkir IGD,-6.2945012,106.7958074,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+429,SPKLU HVT Rest Area Tol Serpong KM 7,-6.294992,106.714809,Banten,Kota Tangerang Selatan,60.0,1
+430,SPKLU Rest Area KM 7 Serpong,-6.295227,106.714503,Banten,Kota Tangerang Selatan,47.0,1
+431,SPKLU NAGA SWALAYAN,-6.295481,106.920332,Jawa Barat,Kota Bekasi,47.0,1
+432,SPKLU UCI BENY CHERY TRIMEGAH BSD,-6.296249,106.666991,Banten,Kota Tangerang Selatan,120.0,1
+433,SPKLU EV POWER Masjid Agung At-Tin,-6.29697,106.885589,DKI Jakarta,Kota Administrasi Jakarta Timur,200.0,1
+434,(STROOM PPI) ICE BSD Hall 1,-6.2982119,106.6374456,Banten,Kabupaten Tangerang,40.0,1
+435,(VOLTRON) McDonald's BSD Sunburst,-6.299227,106.664433,Banten,Kota Tangerang Selatan,60.0,1
+436,SPKLU TMII (Taman Mini Indonesia Indah),-6.300287,106.890014,DKI Jakarta,Kota Administrasi Jakarta Timur,60.0,1
+437,SPKLU PLN KANTOR BUPATI KARAWANG,-6.301599,107.304484,Jawa Barat,Kabupaten Karawang,30.0,1
+438,(STROOM PPI) ICE BSD Hall 10,-6.3032437,106.6362648,Banten,Kabupaten Tangerang,40.0,1
+439,(VOLTRON) McDonald's Simatupang Tanjung Barat,-6.303627,106.848072,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+440,(VOLTRON) McD TB Simatupang,-6.3037977,106.8481273,DKI Jakarta,Kota Administrasi Jakarta Selatan,60.0,1
+441,SPKLU SPBU BP AKR TB SIMATUPANG,-6.303968,106.843466,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+442,SPKLU BALAI PRAJURIT CILANDAK,-6.304168,106.813493,DKI Jakarta,Kota Administrasi Jakarta Selatan,120.0,1
+443,SPKLU AEON MALL TANJUNG BARAT,-6.307612,106.839764,DKI Jakarta,Kota Administrasi Jakarta Selatan,50.0,1
+444,SPKLU YAYASAN MENARA BHAKTI,-6.312396,106.914849,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+445,SPKLU DAYA+ UNIKA ATMAJAYA,-6.318393,106.6507,Banten,Kabupaten Tangerang,120.0,1
+446,SPKLU PP URBAN TOWN SERPONG,-6.318753,106.713213,Banten,Kota Tangerang Selatan,50.0,1
+447,SPKLU SPBU Cisauk,-6.321564,106.641062,Banten,Kabupaten Tangerang,25.0,1
+448,SPKLU MOBILE LRT CITY CIRACAS,-6.322493,106.885975,DKI Jakarta,Kota Administrasi Jakarta Timur,200.0,1
+449,SPKLU PLN SUMMARECON VILLAGGIO OUTLETS,-6.323376,107.33744,Jawa Barat,Kabupaten Karawang,25.0,1
+450,SPKLU Sakura Garden,-6.323542,106.888771,DKI Jakarta,Kota Administrasi Jakarta Timur,50.0,1
+451,SPKLU LRT CITY CIRACAS,-6.3238821,106.8861868,DKI Jakarta,Kota Administrasi Jakarta Timur,100.0,1
+452,SPKLU PLN KCP Mall Karawang FC,-6.327342,107.291973,Jawa Barat,Kabupaten Karawang,25.0,1
+453,SPKLU PLN MALL LIPPO CIKARANG,-6.33345,107.136706,Jawa Barat,Kabupaten Bekasi,25.0,1
+454,SPKLU HVT Rest Area KM 10.6 Tol Jagorawi,-6.340455,106.890173,DKI Jakarta,Kota Administrasi Jakarta Timur,200.0,1
+455,SPKLU EVCITY PLN UP3 CIPUTAT,-6.342218,106.749556,Banten,Kota Tangerang Selatan,120.0,1
+456,SPKLU PLN UIP JBB,-6.343772,106.788417,Jawa Barat,Kota Depok,30.0,1
+457,SPKLU REST AREA KM 39 A RUAS JAKARTA - CIKAMPEK,-6.347979,107.204346,Jawa Barat,Kabupaten Bekasi,50.0,1
+458,SPKLU Utomo Charge+ Aeon Deltamas,-6.351938,107.195422,Jawa Barat,Kabupaten Bekasi,120.0,2
+459,SPKLU PLN UP3 BANTEN SELATAN,-6.354946,106.249116,Banten,Kabupaten Lebak,25.0,1
+460,SPKLU REST AREA KM 42 B RUAS JAKARTA - CIKAMPEK,-6.354965,107.230412,Jawa Barat,Kabupaten Karawang,60.0,1
+461,SPKLU REST AREA KM 57 A RUAS JAKARTA - CIKAMPEK,-6.367146,107.360867,Jawa Barat,Kabupaten Karawang,200.0,1
+462,SPKLU UCI BENY MOLINO BUPERTA CIBUBUR,-6.37022,106.896934,Jawa Barat,Kota Depok,60.0,1
+463,SPKLU MAHATA MARGONDA,-6.370291,106.831942,Jawa Barat,Kota Depok,25.0,1
+464,SPKLU PT AMARTA MUSTIKA SAWANGAN,-6.373445,106.745508,Jawa Barat,Kota Depok,120.0,1
+465,SPKLU Utomo Charge+ The Manor Suryacipta,-6.374084,107.327705,Jawa Barat,Kabupaten Karawang,60.0,1
+466,SPKLU TSM CIBUBUR,-6.375463,106.902214,Jawa Barat,Kota Depok,50.0,1
+467,(VOLTRON) BYD Haka Auto Cibubur,-6.375712,106.91307,Jawa Barat,Kota Bekasi,60.0,1
+468,SPKLU UCI BENY GARDENS SWG,-6.3789,106.7457,Jawa Barat,Kota Depok,120.0,1
+469,SPKLU (ARISTA POWER) BYD DEPOK,-6.3813243,106.8300326,Jawa Barat,Kota Depok,60.0,1
+470,SPKLU BTN CABANG CIBUBUR SALES CENTER,-6.385731,106.937607,Jawa Barat,Kabupaten Bogor,60.0,1
+471,SPKLU REST AREA KM 62 B RUAS JAKARTA - CIKAMPEK,-6.3886543,107.3949849,Jawa Barat,Kabupaten Karawang,200.0,1
+472,SPKLU PLN UCI BENY SM GEELY CIBUBUR,-6.3915989,106.9529614,Jawa Barat,Kabupaten Bogor,120.0,1
+473,SPKLU PLN UP3 DEPOK,-6.418477,106.826865,Jawa Barat,Kota Depok,25.0,1
+474,SPKLU BSPACE GRAND DEPOK CITY,-6.432733,106.8261504,Jawa Barat,Kota Depok,200.0,1
+475,SPKLU VOKSEL TAMAN PANAS DINGIN CAFÉ CIBINONG,-6.436056,106.851302,Jawa Barat,Kota Depok,120.0,1
+476,SPKLU REST AREA KM 72 A RUAS CIKAMPEK - PADALARANG,-6.466612,107.444503,Jawa Barat,Kabupaten Purwakarta,50.0,1
+477,SPKLU REST AREA KM 72 B RUAS CIKAMPEK - PADALARANG,-6.467835,107.444582,Jawa Barat,Kabupaten Purwakarta,47.0,1
+478,SPKLU REST AREA KM 86 A RUAS CIKAMPEK - PALIMANAN,-6.471969,107.585774,Jawa Barat,Kabupaten Subang,50.0,1
+479,SPKLU REST AREA KM 102 A Tol Cikampek-Palimanan,-6.508229,107.721088,Jawa Barat,Kabupaten Subang,200.0,1
+480,SPKLU REST AREA KM 101 B RUAS CIPALI (UFC),-6.5091024,107.7186932,Jawa Barat,Kabupaten Subang,200.0,1
+481,SPKLU NISCALA PLN ULP BOGOR BARAT,-6.515967,106.757028,Jawa Barat,Kabupaten Bogor,60.0,1
+482,SPKLU UCI BENY Q SQUARE LIFESTYLE PARK,-6.526736,106.832144,Jawa Barat,Kabupaten Bogor,120.0,1
+483,SPKLU Hexing Teras Teh Popi,-6.54272,106.812433,Jawa Barat,Kota Bogor,30.0,1
+484,SPKLU PLN GEDUNG SERBAGUNA UP3 PURWAKARTA,-6.556471,107.445107,Jawa Barat,Kabupaten Purwakarta,25.0,1
+485,SPKLU HVT Chery Avante Sholeh Iskandar,-6.560036,106.788375,Jawa Barat,Kota Bogor,120.0,1
+486,SPKLU BYD ARISTA SENTUL,-6.567082,106.850909,Jawa Barat,Kabupaten Bogor,120.0,1
+487,SPKLU DAYA+ PLN UP3 BOGOR,-6.5721287,106.808797,Jawa Barat,Kota Bogor,180.0,1
+488,SPKLU CENTER UCI BENY KM38B TOL JAGORAWI,-6.575403,106.838482,Jawa Barat,Kota Bogor,120.0,1
+489,SPKLU REST AREA KM 130 A RUAS CIPALI,-6.57588,107.960335,Jawa Barat,Kabupaten Indramayu,200.0,1
+490,SPKLU (ARISTA POWER) BYD BOGOR,-6.575953,106.807518,Jawa Barat,Kota Bogor,120.0,1
+491,SPKLU REST AREA KM 130 B RUAS CIPALI,-6.5766231,107.9601265,Jawa Barat,Kabupaten Indramayu,60.0,1
+492,SPKLU PLN ULP JEPARA,-6.5940833,110.6662778,Jawa Tengah,Kabupaten Jepara,180.0,1
+493,SPKLU DAYA+ ULP Bogor Kota,-6.596175,106.790009,Jawa Barat,Kota Bogor,120.0,1
+494,(VOLTRON) Botani Square Mall Bogor,-6.6012409,106.807855,Jawa Barat,Kota Bogor,100.0,1
+495,SPKLU REST AREA (TRAVOY) KM 88 A RUAS CIPULARANG,-6.601573,107.4271446,Jawa Barat,Kabupaten Purwakarta,200.0,1
+496,(VOLTRON) Rest Area KM 88 B Ruas Cipularang Bandung,-6.602248,107.424491,Jawa Barat,Kabupaten Purwakarta,100.0,1
+497,(VOLTRON) Rest Area KM 88 A Ruas Cipularang Bandung,-6.602453,107.427437,Jawa Barat,Kabupaten Purwakarta,100.0,1
+498,SPKLU REST AREA (TRAVOY) KM 88 B RUAS CIPULARANG,-6.6042097,107.4235304,Jawa Barat,Kabupaten Purwakarta,200.0,1
+499,SPKLU HVT Rest Area KM 45 Ciawi,-6.63647,106.843786,Jawa Barat,Kabupaten Bogor,60.0,1
+500,SPKLU HVT PLN ULP CIPAYUNG,-6.650524,106.89581,Jawa Barat,Kabupaten Bogor,120.0,1
+501,SPKLU HOEGENG POSPOL GADOG,-6.655357,106.858832,Jawa Barat,Kabupaten Bogor,120.0,1
+502,(STROOM PPI) R Hotel Rancamaya,-6.6586634,106.8230435,Jawa Barat,Kabupaten Cianjur,40.0,1
+503,(STROOM PPI) Rancamaya Marketing Gallery,-6.6625171,106.8447541,Jawa Barat,Kota Bogor,40.0,1
+504,SPKLU HVT REST AREA KM 97 CIPULARANG,-6.6751637,107.4391856,Jawa Barat,Kabupaten Purwakarta,60.0,1
+505,SPKLU REST AREA KM 164 B Tol Cikampek-Palimanan,-6.706957,108.2247718,Jawa Barat,Kabupaten Majalengka,200.0,1
+506,SPKLU Center PLN UP3 Cirebon,-6.71115,108.540256,Jawa Barat,Kota Cirebon,120.0,2
+507,SPKLU UCI BENNY ASTON PUNCAK,-6.712701,107.010887,Jawa Barat,Kabupaten Cianjur,120.0,1
+508,SPKLU REST AREA KM 166 A Tol Cikampek-Palimanan,-6.712876,108.242674,Jawa Barat,Kabupaten Majalengka,200.0,1
+509,SPKLU ULP REMBANG,-6.729199,111.351717,Jawa Tengah,Kabupaten Rembang,25.0,1
+510,SPKLU PLN ULP PATI,-6.755148,111.022141,Jawa Tengah,Kabupaten Pati,25.0,1
+511,(VOLTRON) Rest Area KM 207 A Ruas Palikanc,-6.774913,108.562789,Jawa Barat,Kota Cirebon,100.0,1
+512,SPKLU REST AREA (TRAVOY) KM 207 A Ruas Palikanci,-6.775515,108.562221,Jawa Barat,Kabupaten Cirebon,50.0,1
+513,Rest Area KM 208 B Ruas Palikanci,-6.778025,108.567214,Jawa Barat,Kabupaten Cirebon,200.0,1
+514,SPKLU PLN UP3 CIANJUR,-6.8137203,107.1368289,Jawa Barat,Kabupaten Cianjur,50.0,1
+515,SPKLU PLN UP3 KUDUS,-6.824728,110.833481,Jawa Tengah,Kabupaten Kudus,47.0,1
+516,SPKLU PLN UP3 SUMEDANG,-6.837547,107.916642,Jawa Barat,Kabupaten Sumedang,25.0,1
+517,SPKLU PLN MARKETING GALLERY KBP,-6.856564,107.489628,Jawa Barat,Kabupaten Bandung Barat,25.0,1
+518,SPKLU PLN UP3 TEGAL,-6.857097,109.138442,Jawa Tengah,Kota Tegal,180.0,1
+519,SPKLU PLN BALE PARE KBP,-6.857299,107.490826,Jawa Barat,Kabupaten Bandung Barat,25.0,1
+520,SPKLU Kota Baru Parahyangan,-6.86738,107.464925,Jawa Barat,Kabupaten Bandung Barat,25.0,1
+521,SPKLU PLN ULP BRONDONG,-6.868278,112.332881,Jawa Timur,Kabupaten Lamongan,25.0,1
+522,SPKLU PLN UP3 CIMAHI,-6.870555,107.536452,Jawa Barat,Kota Cimahi,30.0,1
+523,SPKLU PLN ULP BREBES,-6.873293,109.048103,Jawa Tengah,Kabupaten Brebes,25.0,1
+524,SPKLU DAYA+ ULP Bandung Utara,-6.878957,107.597197,Jawa Barat,Kabupaten Bandung,120.0,1
+525,SPKLU PLN ULP BANDUNG UTARA,-6.8790905,107.5972058,Jawa Barat,Kota Bandung,30.0,1
+526,SPKLU Center Rest Area KM 228 A,-6.881331,108.7027781,Jawa Barat,Kabupaten Cirebon,200.0,3
+527,SPKLU REST AREA KM 229 B RUAS KANCI - PEJAGAN,-6.884346,108.707599,Jawa Barat,Kabupaten Cirebon,200.0,4
+528,SPKLU PLN UP3 PEKALONGAN,-6.88452,109.67178,Jawa Tengah,Kota Pekalongan,180.0,1
+529,SPKLU Center Amanah Raharjo Rest Area KM 229 B Ruas Kanci - Pejagan,-6.884592,108.708023,Jawa Barat,Kabupaten Cirebon,180.0,1
+530,SPKLU PLN MALAGA RESTO,-6.885276,107.612741,Jawa Barat,Kota Bandung,25.0,1
+531,SPKLU REST AREA KM 125 B RUAS PADALARANG - CILEUNYI,-6.885976,107.520432,Jawa Barat,Kota Cimahi,120.0,1
+532,SPKLU PLN APARTEMEN GATEWAY PASTEUR,-6.889389,107.566734,Jawa Barat,Kota Bandung,30.0,1
+533,SPKLU ONE STOP CHARGING STATION SURAPATI,-6.898728,107.621305,Jawa Barat,Kota Bandung,120.0,3
+534,SPKLU PLN ULP BANDUNG TIMUR,-6.899297,107.641246,Jawa Barat,Kota Bandung,60.0,1
+535,SPKLU BYD ARISTA BANDUNG SUCI,-6.901224,107.647999,Jawa Barat,Kota Bandung,120.0,1
+536,SPKLU PLN ULP TUBAN,-6.903012,112.062351,Jawa Timur,Kabupaten Tuban,40.0,1
+537,SPKLU Energi Lasumi Alus,-6.904819,107.674011,Jawa Barat,Kota Bandung,60.0,1
+538,Rest Area Resta Pendopo KM 260B,-6.905639,108.983974,Jawa Tengah,Kabupaten Brebes,120.0,1
+539,SPKLU Rest Area KM 252 A Tol Pejagan-Pemalang FC,-6.905958,108.915245,Jawa Tengah,Kabupaten Brebes,50.0,1
+540,SPKLU BALAI KOTA BANDUNG,-6.913789,107.609741,Jawa Barat,Kota Bandung,25.0,1
+541,SPKLU PLN ULP DEMAK KOTA,-6.914005,110.608347,Jawa Tengah,Kabupaten Demak,180.0,1
+542,SPKLU PLN GEOWISATA INN,-6.917518,107.578369,Jawa Barat,Kota Bandung,40.0,1
+543,SPKLU PLN ICON HUB (BRAGA HERITAGE),-6.9200825,107.6093717,Jawa Barat,Kota Bandung,200.0,1
+544,SPKLU Rest Area KM 360 B Tol Batang - Semarang FC,-6.920926,109.862358,Jawa Tengah,Kabupaten Batang,50.0,1
+545,SPKLU PLN UNIVERSITAS PADJADJARAN JATINANGOR,-6.92133,107.77143,Jawa Barat,Kabupaten Sumedang,60.0,1
+546,SPKLU Center Rest Area KM 319 B,-6.9247704,109.4958407,Jawa Tengah,Kabupaten Pemalang,100.0,1
+547,SPKLU PLN TRANS STUDIO MALL BANDUNG,-6.925774,107.636134,Jawa Barat,Kota Bandung,60.0,1
+548,SPKLU Center Rest Area KM 275 A FC,-6.932477,109.10937,Jawa Tengah,Kabupaten Tegal,100.0,1
+549,SPKLU Rest Area KM 287 A Tol Pejagan-Pemalang,-6.933299,109.214498,Jawa Tengah,Kabupaten Tegal,50.0,1
+550,SPKLU REST AREA 294 B Tol Pejagan - Pemalang FC,-6.937291,109.272308,Jawa Tengah,Kabupaten Tegal,50.0,1
+551,SPKLU PLN UIP JBT,-6.938255,107.627926,Jawa Barat,Kota Bandung,25.0,1
+552,SPKLU (ARISTA POWER) BYD BANDUNG,-6.938495,107.675904,Jawa Barat,Kota Bandung,60.0,1
+553,SPKLU BTN Kanwil Jawa Barat,-6.940122,107.625613,Jawa Barat,Kota Bandung,60.0,1
+554,SPKLU PLN ARUNIKA RESTO,-6.9414455,108.4452062,Jawa Barat,Kabupaten Kuningan,120.0,1
+555,SPKLU REST AREA KM 343A,-6.945319,109.714678,Jawa Tengah,Kabupaten Batang,200.0,2
+556,SPKLU Rest Area 338A UFC,-6.948364,109.66969,Jawa Tengah,Kabupaten Pekalongan,100.0,1
+557,SPKLU CSE PLN UP3 BANDUNG,-6.948859,107.611765,Jawa Barat,Kota Bandung,120.0,3
+558,SPKLU REST AREA (TRAVOY) KM 379 A Ruas Batang-Semarang,-6.9575498,110.0149212,Jawa Tengah,Kabupaten Batang,180.0,1
+559,(VOLTRON) Rest Area KM 379 A Ruas Semarang-Batang,-6.957784,110.014608,Jawa Tengah,Kabupaten Batang,100.0,1
+560,SPKLU ESDM Provinsi Jawa Tengah,-6.962467,110.395094,Jawa Tengah,Kota Semarang,30.0,1
+561,SPKLU Utomo Charge+ Juragan Atap Jateng,-6.963481,110.479326,Jawa Tengah,Kota Semarang,74.0,1
+562,SPKLU Utomo Charge+ Juragan Atap Semarang,-6.96397,110.478798,Jawa Tengah,Kota Semarang,30.0,1
+563,SPKLU REST AREA KM 147 A RUAS PADALARANG - CILEUNYI,-6.96689,107.681659,Jawa Barat,Kota Bandung,50.0,1
+564,SPKLU REST AREA KM 149 B RUAS PADALARANG - CILEUNYI,-6.968575,107.703976,Jawa Barat,Kota Bandung,50.0,1
+565,SPKLU PLN Kajene Food Park,-6.972809,108.4854,Jawa Barat,Kabupaten Kuningan,40.0,1
+566,SPKLU PADMA PIAZZA SEMARANG,-6.974705,110.366396,Jawa Tengah,Kota Semarang,60.0,1
+567,SPKLU PLN UP3 Semarang,-6.977349,110.416142,Jawa Tengah,Kota Semarang,180.0,2
+568,SPKLU PLN ULP SLAWI,-6.98043,109.13984,Jawa Tengah,Kota Tegal,25.0,1
+569,SPKLU (ARISTA POWER) BYD ARISTA SEMARANG,-6.983468,110.387918,Jawa Tengah,Kota Semarang,60.0,1
+570,(VOLTRON) Rest Area KM 389 B Ruas Semarang-Batang,-6.984628,110.10398,Jawa Tengah,Kabupaten Kendal,100.0,1
+571,SPKLU REST AREA (TRAVOY) KM 389 B Ruas Batang-Semarang,-6.984773,110.103906,Jawa Tengah,Kabupaten Kendal,50.0,1
+572,SPKLU REST AREA (TRAVOY) KM 391 A Tol Batang - Semarang,-6.986289,110.123144,Jawa Tengah,Kabupaten Kendal,120.0,1
+573,SPKLU CENTER KRAPYAK,-6.986839,110.363754,Jawa Tengah,Kota Semarang,180.0,1
+574,SPKLU KANTOR PEMPROV JAWA TENGAH,-6.993025,110.420707,Jawa Tengah,Kota Semarang,50.0,1
+575,SPKLU BTN SEMARANG,-7.00151,110.432922,Jawa Tengah,Kota Semarang,60.0,1
+576,SPKLU PLN ULP SUMENEP,-7.013528,113.869479,Jawa Timur,Kabupaten Sumenep,40.0,1
+577,Nasmoco Majapahit (UFC),-7.0136,110.481634,Jawa Tengah,Kota Semarang,120.0,1
+578,SPKLU REST AREA 424B Tol Semarang,-7.017656,110.396167,Jawa Tengah,Kota Semarang,50.0,1
+579,SPKLU Dormitory IP Pelabuhan Ratu,-7.020494,106.543365,Jawa Barat,Kabupaten Sukabumi,50.0,1
+580,SPKLU PLN UID Jawa Tengah & DIY,-7.030307,110.417839,Jawa Tengah,Kota Semarang,60.0,1
+581,SPKLU HVT PLN UID JAWA TENGAH DAN DI YOGYAKARTA,-7.030534,110.417418,Jawa Tengah,Kota Semarang,100.0,1
+582,SPKLU KP LIMBANGAN,-7.0345837,107.9853226,Jawa Barat,Kabupaten Garut,25.0,1
+583,SPKLU CIARO NAGREG,-7.035922,107.92704,Jawa Barat,Kabupaten Bandung,120.0,1
+584,SPKLU KP MALANGBONG,-7.06085,108.0858,Jawa Barat,Kabupaten Garut,100.0,1
+585,SPKLU PLN UP3 GROBOGAN,-7.090346,110.901848,Jawa Tengah,Kabupaten Grobogan,100.0,1
+586,SPKLU PLN ULP Babat,-7.100071,112.192678,Jawa Timur,Kabupaten Lamongan,25.0,1
+587,SPKLU RUMAH SAKIT MUHAMMADIYAH LAMONGAN,-7.108929,112.404236,Jawa Timur,Kabupaten Lamongan,50.0,1
+588,SPKLU PLN ULP LAMONGAN,-7.118032,112.422604,Jawa Timur,Kabupaten Lamongan,50.0,1
+589,SPKLU PLN ULP BLEGA,-7.120931,113.068223,Jawa Timur,Kabupaten Bangkalan,50.0,1
+590,SPKLU PLN ULP UNGARAN,-7.12587,110.40626,Jawa Tengah,Kabupaten Semarang,25.0,1
+591,SPKLU REST AREA KM 429 A Tol Semarang-Solo,-7.129556,110.424361,Jawa Tengah,Kabupaten Semarang,50.0,1
+592,SPKLU PLN UP3 BOJONEGORO,-7.15281,111.890879,Jawa Timur,Kabupaten Bojonegoro,47.0,1
+593,SPKLU PLN UP3 PAMEKASAN,-7.161813,113.492249,Jawa Timur,Kabupaten Pamekasan,40.0,1
+594,SPKLU PLN UP3 GRESIK,-7.1629838,112.6324388,Jawa Timur,Kabupaten Gresik,40.0,1
+595,SPKLU ULP ULP PADANGAN,-7.166178,111.611079,Jawa Timur,Kabupaten Bojonegoro,25.0,1
+596,SPKLU Icon Mall Gresik,-7.166869,112.601028,Jawa Timur,Kabupaten Gresik,25.0,1
+597,SPKLU PLN Nusantara Power UP Gresik,-7.169196,112.662271,Jawa Timur,Kabupaten Gresik,50.0,1
+598,SPKLU PLN ULP GARUT KOTA,-7.194623,107.886342,Jawa Barat,Kabupaten Garut,50.0,1
+599,SPKLU REST AREA KM 439 A Tol Semarang-Solo ,-7.212491,110.449866,Jawa Tengah,Kabupaten Semarang,180.0,1
+600,SPKLU (ARISTA POWER) BYD ARISTA KENJERAN SURABAYA,-7.250277,112.787187,Jawa Timur,Kota Surabaya,60.0,1
+601,SPKLU Rest Area KM 445 B Tol Semarang-Solo,-7.257873,110.461788,Jawa Tengah,Kabupaten Semarang,120.0,1
+602,SPKLU PLN WTC Surabaya Mall,-7.262561,112.748145,Jawa Timur,Kota Surabaya,60.0,1
+603,(VOLTRON) McDonald's Basuki Rahmat,-7.2640632,112.7420074,Jawa Timur,Kota Surabaya,60.0,1
+604,SPKLU PLN UID JAWA TIMUR,-7.265702,112.743163,Jawa Timur,Kota Surabaya,180.0,1
+605,SPKLU Utomo Charge+ PT. Utomodeck Metal Works (Head Office),-7.272513,112.742227,Jawa Timur,Kota Surabaya,30.0,1
+606,SPKLU Utomo Charge+ Belleview Apartment,-7.281117,112.771065,Jawa Timur,Kota Surabaya,74.0,1
+607,SPKLU PLN ULP Embong Wungu,-7.28132,112.739942,Jawa Timur,Kota Surabaya,25.0,1
+608,SPKLU Utomo Charge+ Cornell Apartment & SOHO,-7.285281,112.63247,Jawa Timur,Kota Surabaya,120.0,1
+609,Resto Ayam Goreng Gringging Lombok,-7.28541,112.647684,Jawa Timur,Kota Surabaya,60.0,3
+610,SPKLU Center Surabaya,-7.288724,112.750199,Jawa Timur,Kota Surabaya,200.0,1
+611,SPKLU Utomo Charge+ Spazio,-7.289374,112.677284,Jawa Timur,Kota Surabaya,180.0,1
+612,SPKLU Utomo Charge+ Waterplace Residence,-7.292391,112.672696,Jawa Timur,Kota Surabaya,60.0,1
+613,SPKLU Utomo Charge+ Loop Graha Family,-7.294079,112.676155,Jawa Timur,Kota Surabaya,180.0,2
+614,SPKLU Utomo Charge+ National Hospital Surabaya,-7.299439,112.676358,Jawa Timur,Kota Surabaya,120.0,1
+615,SPKLU Center The Avenue MERR,-7.303056,112.78125,Jawa Timur,Kota Surabaya,720.0,1
+616,SPKLU Utomo Charge+ The Samator,-7.310561,112.772624,Jawa Timur,Kota Surabaya,74.0,1
+617,SPKLU PLN ULP TEMANGGUNG,-7.317954,110.18347,Jawa Tengah,Kabupaten Temanggung,25.0,1
+618,SPKLU PT PJB,-7.318496,112.727343,Jawa Timur,Kota Surabaya,60.0,1
+619,SPKLU PLN UP3 SALATIGA,-7.323786,110.502578,Jawa Tengah,Kota Salatiga,180.0,1
+620,Rest Area Resta Pendopo KM 456B,-7.326522,110.531013,Jawa Tengah,Kabupaten Semarang,150.0,1
+621,SPKLU REST AREA KM 456 A Tol Semarang - Solo,-7.327178,110.532297,Jawa Tengah,Kabupaten Semarang,120.0,1
+622,SPKLU PLN ULP TASIKMALAYA KOTA,-7.327411,108.222606,Jawa Barat,Kota Tasikmalaya,25.0,1
+623,SPKLU Utomo Charge+ Wisma SIER Surabaya,-7.330636,112.75844,Jawa Timur,Kota Surabaya,120.0,1
+624,SPKLU PLN ULP RUNGKUT 1,-7.335656,112.750296,Jawa Timur,Kota Surabaya,50.0,1
+625,SPKLU CV Multi Arta Kencana,-7.338483,112.632632,Jawa Timur,Kabupaten Gresik,60.0,1
+626,SPKLU PLN UP3 SURABAYA BARAT,-7.354489,112.695175,Jawa Timur,Kabupaten Sidoarjo,60.0,1
+627,SPKLU PLN ULP Taman,-7.355494,112.690882,Jawa Timur,Kabupaten Sidoarjo,50.0,1
+628,SPKLU PLN ULP WONOSOBO,-7.36891,109.89999,Jawa Tengah,Kabupaten Wonosobo,25.0,1
+629,SPKLU PLN ULP BANJAR,-7.3715348,108.5357498,Jawa Barat,Kota Banjar,50.0,1
+630,SPKLU REST AREA KM 726 B Ruas Tol Surabaya - Mojokerto,-7.375769,112.553009,Jawa Timur,Kabupaten Gresik,100.0,1
+631,SPKLU REST AREA (TRAVOY) KM 725 A Tol Mojokerto-Surabaya,-7.378199,112.544686,Jawa Timur,Kabupaten Gresik,100.0,1
+632,(VOLTRON) Rest Area KM 725 A Ruas Surabaya-Mojokerto,-7.378869,112.544664,Jawa Timur,Kabupaten Gresik,100.0,1
+633,SPKLU PLN ULP PURBALINGGA,-7.3896,109.36529,Jawa Tengah,Kabupaten Purbalingga,25.0,1
+634,SPKLU REST AREA (TRAVOY) KM 538 A Tol Solo-Ngawi,-7.392428,111.052531,Jawa Tengah,Kabupaten Sragen,50.0,1
+635,SPKLU REST AREA (TRAVOY) KM 538 B Tol Solo-Ngawi,-7.3931663,111.0528091,Jawa Tengah,Kabupaten Sragen,50.0,1
+636,SPKLU REST AREA (TRAVOY) KM 575 A Tol Solo-Ngawi,-7.40844,111.38171,Jawa Timur,Kabupaten Ngawi,180.0,1
+637,(VOLTRON) Rest Area KM 575 A Ruas Solo-Ngawi,-7.4084629,111.3823597,Jawa Timur,Kabupaten Ngawi,100.0,1
+638,SPKLU REST AREA (TRAVOY) KM 575 B Tol Solo-Ngawi,-7.40982,111.38113,Jawa Timur,Kabupaten Ngawi,180.0,1
+639,(VOLTRON) Rest Area KM 575 B Ruas Solo-Ngawi,-7.410467,111.382121,Jawa Timur,Kabupaten Ngawi,100.0,1
+640,SPKLU PLN ULP KRIAN,-7.412928,112.577877,Jawa Timur,Kabupaten Sidoarjo,25.0,1
+641,SPKLU Rest Area KM 753 B Tol Surabaya-Gempol,-7.41897,112.69371,Jawa Timur,Kabupaten Sidoarjo,47.0,1
+642,SPKLU EVCITY UP3 Purwokerto,-7.425216,109.231556,Jawa Tengah,Kabupaten Banyumas,120.0,1
+643,SPKLU Rest Area 754 A Surabaya - Gempol,-7.425395,112.693355,Jawa Timur,Kabupaten Sidoarjo,60.0,1
+644,SPKLU PLN ULP PURWOKERTO KOTA,-7.43208,109.258,Jawa Tengah,Kabupaten Banyumas,50.0,1
+645,SPKLU NISCALA PLN UP3 SIDOARJO,-7.449884,112.718429,Jawa Timur,Kabupaten Sidoarjo,120.0,1
+646,SPKLU PLN ULP MAGELANG KOTA,-7.46471,110.22398,Jawa Tengah,Kota Magelang,30.0,1
+647,SPKLU REST AREA (TRAVOY) KM 519 A Ruas Solo-Ngawi,-7.480695,110.919125,Jawa Tengah,Kabupaten Sragen,50.0,1
+648,SPKLU REST AREA (TRAVOY) KM 519 B Ruas Solo-Ngawi,-7.4808897,110.9208293,Jawa Tengah,Kabupaten Sragen,50.0,1
+649,Rest Area Resta Pendopo KM 695A,-7.48528,112.311365,Jawa Timur,Kabupaten Jombang,120.0,1
+650,SPKLU Akademi Militer Magelang,-7.490748,110.214113,Jawa Tengah,Kota Magelang,60.0,1
+651,SPKLU PLN UP3 MOJOKERTO,-7.49419,112.425088,Jawa Timur,Kabupaten Mojokerto,40.0,1
+652,SPKLU Rest Area KM 487 A Tol Semarang-Solo,-7.522708,110.667076,Jawa Tengah,Kabupaten Boyolali,180.0,1
+653,SPKLU Rest Area KM 487 B Tol Semarang-Solo,-7.523428,110.668415,Jawa Tengah,Kabupaten Boyolali,180.0,1
+654,(VOLTRON) Rest Area KM 597 A Ruas Ngawi-Kertosono Madiun,-7.5437936,111.5067648,Jawa Timur,Kabupaten Magetan,100.0,1
+655,SPKLU REST AREA (TRAVOY) KM 597 A Tol Ngawi-Kertosono,-7.54385,111.50714,Jawa Timur,Kabupaten Magetan,180.0,1
+656,SPKLU PLN ULP JOMBANG,-7.54458,112.23724,Jawa Timur,Kabupaten Jombang,25.0,1
+657,SPKLU REST AREA (TRAVOY) KM 597 B Tol Ngawi-Kertosono,-7.54535,111.50773,Jawa Timur,Kabupaten Magetan,180.0,1
+658,SPKLU Mobile Unit 1,-7.546968,111.757467,Jawa Timur,Kabupaten Madiun,100.0,1
+659,SPKLU PLN Rest Area 626A,-7.5472428,111.7573278,Jawa Timur,Kabupaten Madiun,180.0,1
+660,SPKLU PLN Rest Area 626B,-7.5479973,111.7568511,Jawa Timur,Kabupaten Madiun,180.0,1
+661,SPKLU RS EMIRATES,-7.553453,110.852616,Jawa Tengah,Kota Surakarta,25.0,1
+662,SPKLU HVT Masjid Raya Sheikh Zayed Surakarta,-7.555794,110.827168,Jawa Tengah,Kota Surakarta,100.0,1
+663,SPKLU HVT PLN UP3 Surakarta,-7.56227,110.79791,Jawa Tengah,Kota Surakarta,200.0,2
+664,SPKLU ISTANA MANGKUNEGARAN SURAKARTA,-7.567246,110.821392,Jawa Tengah,Kota Surakarta,50.0,1
+665,SPKLU HVT PLN ULP Surakarta Kota,-7.567704,110.829904,Jawa Tengah,Kota Surakarta,100.0,1
+666,SPKLU PLN ULP KERTOSONO,-7.600658,112.100492,Jawa Timur,Kabupaten Nganjuk,47.0,1
+667,SPKLU Taman Wisata Candi Borobudur,-7.60332,110.196564,Jawa Tengah,Kabupaten Magelang,60.0,1
+668,(INDOMOBIL) Nissan Solo Baru,-7.609994,110.810341,Jawa Tengah,Kabupaten Sukoharjo,74.0,1
+669,SPKLU PLN ULP GROGOL,-7.612854,110.81346,Jawa Tengah,Kabupaten Sukoharjo,50.0,1
+670,SPKLU Anaya Azana Boutique Hotel Tawangmangu,-7.625593,111.086749,Jawa Tengah,Kabupaten Karanganyar,120.0,1
+671,SPKLU PLN UP3 MADIUN,-7.63451,111.532761,Jawa Timur,Kota Madiun,180.0,1
+672,SPKLU PLN ULP PANDAAN,-7.650157,112.688172,Jawa Timur,Kota Pasuruan,25.0,1
+673,SPKLU PLN UP3 PASURUAN,-7.652414,112.900252,Jawa Timur,Kota Pasuruan,180.0,1
+674,SPKLU REST AREA (TRAVOY) KM 792 A TOL GEMPOL - PASURUAN,-7.65332,112.854645,Jawa Timur,Kota Pasuruan,50.0,1
+675,SPKLU HVT Rumah Atsiri Indonesia,-7.654963,111.10191,Jawa Tengah,Kabupaten Karanganyar,120.0,1
+676,SPKLU REST AREA (TRAVOY) KM 792 B TOL GEMPOL - PASURUAN,-7.655369,112.85508,Jawa Timur,Kota Pasuruan,50.0,1
+677,SPKLU REST AREA KM 19A,-7.662059,110.613568,Jawa Tengah,Kabupaten Klaten,60.0,1
+678,SPKLU PLN ULP KEBUMEN,-7.67509,109.67049,Jawa Tengah,Kabupaten Kebumen,25.0,1
+679,SPKLU PLN ULP PANGANDARAN,-7.684045,108.657817,Jawa Barat,Kabupaten Pangandaran,25.0,1
+680,SPKLU PLN UP3 KLATEN,-7.68916,110.622723,Jawa Tengah,Kabupaten Klaten,180.0,1
+681,SPKLU PLN UP3 Situbondo,-7.712735,113.997232,Jawa Timur,Kabupaten Situbondo,180.0,1
+682,SPKLU PLN ULP PURWOREJO,-7.713171,110.011649,Jawa Tengah,Kabupaten Purworejo,25.0,1
+683,SPKLU PLN UP3 CILACAP,-7.723035,109.01148,Jawa Tengah,Kabupaten Cilacap,100.0,1
+684,SPKLU Rest Area Utama Raya Situbondo,-7.723868,113.620711,Jawa Timur,Kabupaten Situbondo,50.0,1
+685,SPKLU REST AREA (TRAVOY) KM 66 A Ruas Tol Pandaan-Malang,-7.743331,112.718473,Jawa Timur,Kota Pasuruan,60.0,1
+686,SPKLU REST AREA (TRAVOY) KM 66 B Ruas Tol Pandaan-Malang,-7.743352,112.716965,Jawa Timur,Kota Pasuruan,60.0,1
+687,SPKLU REST AREA  KM 819A RUAS TOL PASURUAN - PROBOLINGGO,-7.747753,113.070093,Jawa Timur,Kabupaten Probolinggo,50.0,1
+688,SPKLU REST AREA  KM 819 B RUAS TOL PASURUAN - PROBOLINGGO,-7.749177,113.070608,Jawa Timur,Kabupaten Probolinggo,50.0,1
+689,SPKLU PLN ULP PROBOLINGGO,-7.749775,113.217224,Jawa Timur,Kota Probolinggo,180.0,1
+690,SPKLU Kawasan Candi Prambanan,-7.754389,110.493472,Jawa Tengah,Kabupaten Klaten,60.0,1
+691,SPKLU (ARISTA POWER) BYD JOGJA,-7.755617,110.362198,DI Yogyakarta,Kota Yogyakarta,60.0,1
+692,HOTEL TENTREM YOGYAKARTA,-7.773805,110.368328,DI Yogyakarta,Kota Yogyakarta,50.0,1
+693,SPKLU Hotel Royal Ambarrukmo Yogyakarta,-7.782375,110.403051,DI Yogyakarta,Kabupaten Sleman,100.0,1
+694,SPKLU PT BAGAS SETTO ANGGORO,-7.802614,110.39848,DI Yogyakarta,Kota Yogyakarta,25.0,1
+695,SPKLU REST AREA  KM 833 A RUAS TOL PASURUAN - PROBOLINGGO,-7.807636,113.170893,Jawa Timur,Kabupaten Probolinggo,50.0,1
+696,SPKLU REST AREA  KM 833 B RUAS TOL PASURUAN - PROBOLINGGO,-7.809649,113.172313,Jawa Timur,Kabupaten Probolinggo,50.0,1
+697,SPKLU PLN UP3 Yogyakarta,-7.809977,110.402461,DI Yogyakarta,Kabupaten Bantul,100.0,1
+698,SPKLU CENTER UP3 YOGYAKARTA,-7.810381,110.403557,DI Yogyakarta,Kabupaten Bantul,200.0,3
+699,SPKLU PLN UP3 KEDIRI,-7.813539,112.014154,Jawa Timur,Kota Kediri,47.0,1
+700,Nasmoco Bantul (UFC),-7.8200974,110.324146,DI Yogyakarta,Kabupaten Bantul,120.0,1
+701,(iGreen+) 107 Yogyakarta,-7.824175,110.3698,DI Yogyakarta,Kota Yogyakarta,120.0,1
+702,SPKLU PLN UP3 PONOROGO,-7.845136,111.477127,Jawa Timur,Kabupaten Ponorogo,40.0,1
+703,SPKLU PLN ULP BATU,-7.865926,112.509339,Jawa Timur,Kota Batu,50.0,1
+704,SPKLU PLN ULP WATES,-7.86604,110.15073,DI Yogyakarta,Kabupaten Kulon Progo,100.0,1
+705,SPKLU PLN ULP SINGOSARI,-7.88961,112.66677,Jawa Timur,Kabupaten Malang,25.0,1
+706,SPKLU PLN ULP BANTUL,-7.892746,110.336282,DI Yogyakarta,Kabupaten Bantul,60.0,1
+707,SPKLU REST AREA (TRAVOY) KM 84 B Surabaya - Malang,-7.895896,112.697453,Jawa Timur,Kabupaten Malang,50.0,1
+708,SPKLU REST AREA (TRAVOY) KM 84 A Surabaya - Malang,-7.897599,112.697657,Jawa Timur,Kabupaten Malang,60.0,1
+709,SPKLU PLN ULP BONDOWOSO,-7.917631,113.829462,Jawa Timur,Kabupaten Bondowoso,40.0,1
+710,SPKLU Ombe Kofie Araya,-7.937822,112.682022,Jawa Timur,Kabupaten Malang,30.0,1
+711,SPKLU PT Setrum Mobil Listrik,-7.953649,112.657905,Jawa Timur,Kota Malang,160.0,1
+712,(VOLTRON) BYD Haka Auto Malang,-7.965128,112.634289,Jawa Timur,Kota Malang,60.0,1
+713,SPKLU CENTER MALANG,-7.974131,112.630317,Jawa Timur,Kota Malang,180.0,1
+714,SPKLU GRAND CITYHUB HOTEL,-7.97709,112.6296,Jawa Timur,Kota Malang,50.0,1
+715,SPKLU ITSK RS dr Soepraoen,-7.978669,112.632867,Jawa Timur,Kota Malang,240.0,1
+716,SPKLU PLN ULP TULUNGAGUNG,-8.055965,111.900055,Jawa Timur,Kabupaten Tulungagung,40.0,1
+717,SPKLU Rest Area Grand New Watudodol,-8.08836,114.415584,Jawa Timur,Kabupaten Banyuwangi,30.0,1
+718,SPKLU PLN ULP BLITAR,-8.099397,112.171736,Jawa Timur,Kota Blitar,50.0,1
+719,SPKLU PLN ULP LUMAJANG,-8.106727,113.231694,Jawa Timur,Kabupaten Lumajang,47.0,1
+720,SPKLU PLN ULP SINGARAJA,-8.114361,115.091736,Bali,Kabupaten Buleleng,60.0,1
+721,SPKLU ANJUNGAN BETUTU GILIMANUK,-8.16845,114.435156,Bali,Kabupaten Jembrana,50.0,1
+722,SPKLU PLN UP3 JEMBER,-8.178881,113.67763,Jawa Timur,Kabupaten Jember,50.0,1
+723,SPKLU PLN ULP SERIRIT,-8.1926245,114.9410737,Bali,Kabupaten Buleleng,25.0,1
+724,SPKLU PLN UP3 BANYUWANGI,-8.210267,114.377784,Jawa Timur,Kabupaten Banyuwangi,50.0,1
+725,SPKLU WISMA PLN BEDUGUL,-8.2680846,115.1637101,Bali,Kabupaten Tabanan,30.0,1
+726,SPKLU KINTAMANI,-8.273101,115.345738,Bali,Kabupaten Bangli,30.0,1
+727,SPKLU EVCITY BOBOCABIN SEMBALUN,-8.356329,116.513787,Nusa Tenggara Barat,Kabupaten Lombok Timur,30.0,1
+728,SPKLU PLN ULP TANJUNG NTB,-8.358153,116.149927,Nusa Tenggara Barat,Kabupaten Lombok Utara,25.0,1
+729,SPKLU PLN ULP NEGARA,-8.360389,114.625194,Bali,Kabupaten Jembrana,30.0,1
+730,SPKLU PLN ULP KARANGASEM,-8.45237,115.616649,Bali,Kabupaten Karangasem,50.0,1
+731,SPKLU PLN UP3 BIMA,-8.459336,118.741104,Nusa Tenggara Barat,Kabupaten Bima,25.0,1
+732,"SPKLU PLN Kampung Ujung, Labuan Bajo",-8.490193,119.876513,Nusa Tenggara Timur,Kabupaten Manggarai Barat,50.0,1
+733,SPKLU PLN UP3 SUMBAWA,-8.499201,117.426695,Nusa Tenggara Barat,Kabupaten Lombok Timur,25.0,1
+734,SPKLU PLN ALUN ALUN PELIATAN,-8.517795,115.26889,Bali,Kabupaten Gianyar,100.0,1
+735,SPKLU REST AREA SOKA,-8.529159,114.996767,Bali,Kabupaten Tabanan,100.0,1
+736,SPKLU PLN ULP KLUNGKUNG,-8.530981,115.397887,Bali,Kabupaten Klungkung,50.0,1
+737,SPKLU PLN ULP TABANAN,-8.539487,115.127327,Bali,Kabupaten Tabanan,60.0,1
+738,SPKLU PLN ULP GIANYAR,-8.543857,115.322668,Bali,Kabupaten Gianyar,60.0,1
+739,SPKLU PLN UP3 MATARAM,-8.576585,116.081172,Nusa Tenggara Barat,Kota Mataram,50.0,1
+740,SPKLU PLN UIW NTB,-8.57734,116.08156,Nusa Tenggara Barat,Kota Mataram,30.0,1
+741,SPKLU DINAS PERHUBUNGAN PROVINSI NTB,-8.5799215,116.0934758,Nusa Tenggara Barat,Kota Mataram,60.0,1
+742,SPKLU SANTIKA MATARAM,-8.582614,116.1069994,Nusa Tenggara Barat,Kota Mataram,50.0,1
+743,SPKLU EVCITY TAMAN SANGKAREANG,-8.582968,116.107531,Nusa Tenggara Barat,Kota Mataram,30.0,1
+744,SPKLU PLN ULP MENGWI,-8.5837241,115.1805496,Bali,Kabupaten Badung,25.0,1
+745,SPKLU LOMBOK EPICENTRUM MALL,-8.5945591,116.1051464,Nusa Tenggara Barat,Kota Mataram,25.0,1
+746,SPKLU PUSPEM KAB. BADUNG,-8.602467,115.180388,Bali,Kabupaten Badung,200.0,1
+747,SPKLU MUNGGU,-8.624453,115.123511,Bali,Kabupaten Badung,60.0,1
+748,(VOLTRON) McD Kebo Iwa,-8.636879,115.1862542,Bali,Kota Denpasar,60.0,1
+749,SPKLU TOHPATI,-8.63721,115.256691,Bali,Kota Denpasar,100.0,1
+750,SPKLU EVCITY TOHPATI,-8.63742,115.256023,Bali,Kota Denpasar,120.0,1
+751,SPKLU PLN ULP SELONG,-8.647892,116.532399,Nusa Tenggara Barat,Kabupaten Lombok Timur,25.0,1
+752,SPKLU PLN ULP DENPASAR,-8.662908,115.217891,Bali,Kota Denpasar,30.0,1
+753,SPKLU HVT HAYAM WURUK,-8.668544,115.243085,Bali,Kota Denpasar,200.0,3
+754,SPKLU EVCITY HAYAM WURUK,-8.668658,115.243058,Bali,Kota Denpasar,120.0,1
+755,SPKLU BANK BTN KC DENPASAR,-8.669536,115.217388,Bali,Kota Denpasar,60.0,1
+756,SPKLU BRI RENON,-8.672194,115.232157,Bali,Kota Denpasar,30.0,1
+757,SPKLU Utomo Charge+ BIPO Denpasar Bali,-8.673027,115.190063,Bali,Kota Denpasar,120.0,1
+758,(VOLTRON) McDonald's Teuku Umar Bali,-8.682047,115.191633,Bali,Kota Denpasar,60.0,1
+759,SPKLU RUMAH BUMN DENPASAR,-8.692813,115.218099,Bali,Kota Denpasar,60.0,1
+760,SPKLU EVCITY SEMAWANG SANUR,-8.705046,115.259995,Bali,Kota Denpasar,120.0,1
+761,SPKLU SEMAWANG - SANUR,-8.705063,115.260063,Bali,Kota Denpasar,60.0,1
+762,SPKLU Utomo Charge+ Jimbaran Bluebird Pool,-8.782147,115.17995,Bali,Kabupaten Badung,120.0,2
+763,SPKLU PLN ULP BAJAWA,-8.787946,120.971446,Nusa Tenggara Timur,Kabupaten Ngada,74.0,1
+764,SPKLU Bank Mandiri Nusadua,-8.7900829,115.2116959,Bali,Kabupaten Badung,30.0,1
+765,SPKLU Utomo Charge+ Jimbaran Hub,-8.792599,115.151299,Bali,Kabupaten Badung,74.0,1
+766,SPKLU BNI CREA NUSA DUA,-8.800985,115.230294,Bali,Kabupaten Badung,30.0,1
+767,SPKLU ITDC,-8.802123,115.228439,Bali,Kabupaten Badung,200.0,1
+768,SPKLU KEMPINSKI,-8.8280288,115.215578,Bali,Kabupaten Badung,200.0,1
+769,SPKLU MANDALIKA,-8.890885,116.283352,Nusa Tenggara Barat,Kabupaten Lombok Tengah,25.0,1
+770,SPKLU AMIBELE ATAMBUA,-9.102968,124.89191,Nusa Tenggara Timur,Kabupaten Belu,50.0,1
+771,SPKLU MAMULI SUMBA,-9.655017,120.260077,Nusa Tenggara Timur,Kabupaten Sumba Timur,60.0,1
+772,SPKLU PLN ULP SOE,-9.859909,124.281677,Nusa Tenggara Timur,Kabupaten Timor Tengah Selatan,74.0,1
+773,SPKLU PLN ULP SINTANG,0.075727,111.497474,Kalimantan Barat,Kabupaten Sintang,50.0,1
+774,SPKLU PLN KELURAHAN GN ELAI,0.132604,117.475173,Kalimantan Timur,Kota Bontang,25.0,1
+775,SPKLU PLN UP3 SANGGAU,0.134662,110.560513,Kalimantan Barat,Kabupaten Sanggau,60.0,1
+776,SPKLU PLN UP3 Bontang,0.136532,117.482063,Kalimantan Timur,Kota Bontang,60.0,1
+777,SPKLU PLN UP3 BANGKINANG,0.30125,100.915924,Riau,Kabupaten Kampar,50.0,1
+778,SPKLU PLN ULP BANGKINANG,0.334683,101.020828,Riau,Kabupaten Kampar,30.0,1
+779,SPKLU ULP KAMPAR,0.353897,101.177664,Riau,Kabupaten Kampar,30.0,1
+780,SPKLU PLN ULP MOLIBAGU,0.378928,123.986802,Sulawesi Utara,Kabupaten Bolaang Mongondow,74.0,1
+781,SPKLU Rest Area KM 36 A Pekanbaru - Bangkinang,0.410988,101.049714,Riau,Kabupaten Kampar,50.0,1
+782,SPKLU Rest Area KM 36 B Bangkinang - Pekanbaru,0.411074,101.046886,Riau,Kabupaten Kampar,50.0,1
+783,SPKLU PLN ICON + SBU SBT,0.453236,101.418549,Riau,Kota Pekanbaru,30.0,1
+784,SPKLU PLN ULP MOUTONG,0.465141,121.226138,Sulawesi Tengah,Kabupaten Parigi Moutong,60.0,1
+785,SPKLU ULP MARISA,0.476608,121.931562,Gorontalo,Kota Gorontalo,50.0,1
+786,SPKLU BYD ARISTA PEKANBARU,0.492333,101.454352,Riau,Kota Pekanbaru,120.0,1
+787,SPKLU Kantor Gubernur Provinsi Riau,0.516662,101.446163,Riau,Kota Pekanbaru,100.0,1
+788,SPKLU PLN UP3 PEKANBARU,0.536062,101.45094,Riau,Kota Pekanbaru,50.0,1
+789,SPKLU ULP LIMBOTO,0.552943,123.060665,Gorontalo,Kota Gorontalo,25.0,1
+790,SPKLU PLN UP3 GORONTALO,0.553066,123.054108,Gorontalo,Kota Gorontalo,60.0,1
+791,SPKLU PLN ULP IMANDI,0.59769,124.08061,Sulawesi Utara,Kabupaten Bolaang Mongondow,74.0,1
+792,SPKLU PLN ULP PERAWANG,0.668542,101.588872,Riau,Kabupaten Siak,30.0,1
+793,SPKLU PLN UP3 KOTAMOBAGU,0.733198,124.321498,Sulawesi Utara,Kabupaten Kotamobagu,74.0,1
+794,SPKLU PLN ULP SOFIFI,0.74713,127.577817,Maluku Utara,Kota Tidore Kepulauan,74.0,1
+795,SPKLU PLN UP3 TERNATE,0.7819044,127.3857383,Maluku Utara,Kota Ternate,60.0,1
+796,SPKLU PLN ULP SIAK SRI INDRAPURA,0.800077,102.043767,Riau,Kabupaten Siak,30.0,1
+797,SPKLU PLN ULP PASIR PANGARAIAN,0.863049,100.296932,Riau,Kabupaten Indragiri Hulu,30.0,1
+798,SPKLU PLN KJ BINTAUNA,0.88033,123.549945,Sulawesi Utara,Kabupaten Bolaang Mongondow Utara,50.0,1
+799,SPKLU PLN UP3 SINGKAWANG,0.911775,108.980314,Kalimantan Barat,Kota Singkawang,60.0,1
+800,SPKLU WULING TANJUNG PINANG,0.917697,104.492996,Kepulauan Riau,Kota Tanjung Pinang,25.0,1
+801,SPKLU PLN ULP INOBONTO,0.919776,124.094987,Sulawesi Utara,Kabupaten Bolaang Mongondow,30.0,1
+802,SPKLU Rest Area KM 45 A Pekanbaru - Dumai,0.936552,101.230508,Riau,Kabupaten Siak,50.0,1
+803,SPKLU PLN UP3 TOLITOLI,1.050111,120.81675,Sulawesi Tengah,Kabupaten Toli Toli,74.0,1
+804,SPKLU JAGONYA SOP,1.05807,104.476426,Kepulauan Riau,Kota Tanjung Pinang,25.0,1
+805,SPKLU Rest Area KM 65 B Pekanbaru - Dumai,1.111747,101.25879,Riau,Kabupaten Bengkalis,50.0,1
+806,SPKLU PLN ULP DURI,1.278672,101.182016,Riau,Kabupaten Bengkalis,30.0,1
+807,SPKLU PLN KP SEI PAKNING,1.360073,102.156845,Riau,Kabupaten Bengkalis,30.0,1
+808,SPKLU PLN UP3 PADANGSIDIMPUAN,1.403939,99.279483,Sumatera Utara,Kota Padangsidimpuan,30.0,1
+809,SPKLU PLN ULP BITUNG,1.443852,125.171161,Sulawesi Utara,Kabupaten Bitung,74.0,1
+810,SPKLU PLN UID SULUTTENGGO 2,1.463385,124.832902,Sulawesi Utara,Kabupaten Manado,100.0,1
+811,SPKLU MANTOS 3,1.470073,124.831188,Sulawesi Utara,Kabupaten Manado,100.0,1
+812,SPKLU KANTOR PLN UP3 MANADO,1.471815,124.834914,Sulawesi Utara,Kabupaten Manado,25.0,1
+813,SPKLU PLN ULP BENGKALIS,1.47549,102.121195,Riau,Kabupaten Bengkalis,30.0,1
+814,SPKLU PLN Kawasan Megamas Manado,1.486344,124.833872,Sulawesi Utara,Kabupaten Manado,25.0,1
+815,SPKLU PLN UP3 DUMAI,1.6697639,101.4474867,Riau,Kota Dumai,50.0,1
+816,SPKLU PLN ULP BAGAN BATU,1.696456,100.405912,Riau,Kota Dumai,30.0,1
+817,SPKLU PLN ULP TOBELO,1.710765,128.011587,Maluku Utara,Kabupaten Halmahera Utara,74.0,1
+818,SPKLU PLN UP3 TOBELO,1.71347,128.00781,Maluku Utara,Kabupaten Halmahera Utara,50.0,1
+819,SPKLU PLN UP3 SIBOLGA,1.744238,98.779572,Sumatera Utara,Kota Sibolga,30.0,1
+820,SPKLU PLN ULP RANTAUPRAPAT KOTA,2.1060261,99.8249439,Sumatera Utara,Kabupaten Labuhanbatu,60.0,1
+821,SPKLU PLN ULP BALIGE,2.335598,99.062545,Sumatera Utara,Kabupaten Toba Samosir,60.0,1
+822,SPKLU PLN ULP PANGURURAN,2.607739,98.695634,Sumatera Utara,Kabupaten Samosir,60.0,1
+823,SPKLU PLN UP3 SUBULUSSALAM,2.630613,98.018692,Aceh,Kota Subulussalam,25.0,1
+824,SPKLU PLN ULP PARAPAT,2.667909,98.943222,Sumatera Utara,Kabupaten Simalungun,50.0,1
+825,SPKLU HVT Hotel Berristera Dairi,2.720831,98.358584,Sumatera Utara,Kabupaten Dairi,60.0,1
+826,SPKLU PLN UP3 KALTARA,2.839462,117.38879,Kalimantan Utara,Kabupaten Bulungan,25.0,1
+827,SPKLU PLN UP3 PEMATANGSIANTAR,2.957682,99.058394,Sumatera Utara,Kota Pematangsiantar,100.0,1
+828,SPKLU PLN ULP KISARAN,2.982251,99.624776,Sumatera Utara,Kabupaten Asahan,25.0,1
+829,SPKLU PLN ULP BRASTAGI,3.188122,98.508156,Sumatera Utara,Kabupaten Karo,180.0,1
+830,SPKLU HVT Hotel Mikie Holiday Berastagi,3.20099,98.52538,Sumatera Utara,Kabupaten Karo,60.0,1
+831,SPKLU PLN RA KM 119  B Indrapura - Kisaran,3.204232,99.385846,Sumatera Utara,Kabupaten Simalungun,180.0,1
+832,SPKLU PLN RA KM 118  A Indrapura - Kisaran,3.208577,99.382786,Sumatera Utara,Kabupaten Batu Bara,180.0,1
+833,SPKLU PLN HILLPARK SIBOLANGIT,3.281156,98.555117,Sumatera Utara,Kabupaten Deli Serdang,25.0,1
+834,SPKLU PLN ULP Tebing Tinggi,3.3349959,99.1629821,Sumatera Utara,Kota Pematangsiantar,50.0,1
+835,SPKLU PLN REST AREA KM 65B,3.524026,99.05696,Sumatera Utara,Kabupaten Serdang Bedagai,100.0,1
+836,SPKLU PLN REST AREA KM 65A,3.525649,99.057396,Sumatera Utara,Kabupaten Serdang Bedagai,100.0,1
+837,SPKLU PLN UP3 LUBUK PAKAM,3.54696,98.864681,Sumatera Utara,Kabupaten Deli Serdang,25.0,1
+838,SPKLU CityView Medan,3.560838,98.683911,Sumatera Utara,Kota Medan,50.0,1
+839,SPKLU PLN CAMBRIDGE CITY SQUARE MEDAN,3.584358,98.667046,Sumatera Utara,Kota Medan,100.0,1
+840,SPKLU PLN ULP Medan Kota,3.5857222,98.6761407,Sumatera Utara,Kota Medan,30.0,1
+841,SPKLU PLN HOME SMART MEDAN,3.590435,98.652217,Sumatera Utara,Kota Medan,25.0,1
+842,(HVT) PODOMORO CITY DELI MEDAN,3.594073,98.6759,Sumatera Utara,Kota Medan,60.0,1
+843,SPKLU WING HUB KUALANAMU,3.598551,98.829864,Sumatera Utara,Kabupaten Deli Serdang,60.0,1
+844,SPKLU (ARISTA POWER) MERCEDES BENZ ARISTA MEDAN,3.607045,98.661194,Sumatera Utara,Kota Medan,60.0,1
+845,SPKLU PLN HVT Amir Hamzah,3.608077,98.649114,Sumatera Utara,Kota Medan,60.0,1
+846,SPKLU SUMUT SPORT CENTRE ASTAKA,3.608378,98.707116,Sumatera Utara,Kabupaten Deli Serdang,25.0,1
+847,SPKLU PLN UP3 BINJAI,3.614462,98.495651,Sumatera Utara,Kota Binjai,30.0,1
+848,SPKLU PLN UID SUMATERA UTARA,3.615293,98.672372,Sumatera Utara,Kota Medan,180.0,1
+849,SPKLU (ARISTA POWER) BYD ARISTA CEMARA,3.628934,98.689044,Sumatera Utara,Kota Medan,120.0,2
+850,SPKLU PLN RA 41 A BINJAI-LANGSA,3.753044,98.397943,Sumatera Utara,Kabupaten Langkat,180.0,1
+851,SPKLU PLN RA 41 B LANGSA-BINJAI,3.754508,98.400352,Sumatera Utara,Kabupaten Langkat,180.0,1
+852,SPKLU UP3 Meulaboh,4.15217,96.129866,Aceh,Kabupaten Aceh Barat,50.0,1
+853,SPKLU PLN UP3 LANGSA,4.470928,97.968514,Aceh,Kota Langsa,100.0,1
+854,SPKLU PLN ULP TAKENGON,4.632876,96.842692,Aceh,Kabupaten Aceh Tengah,25.0,1
+855,SPKLU PLN UP3 LHOKSEUMAWE,5.169533,97.13463,Aceh,Kota Lhokseumawe,100.0,1
+856,SPKLU PLN ULP BIREUEN,5.204269,96.718157,Aceh,Kabupaten Bireuen,50.0,1
+857,SPKLU PLN UP3 SIGLI,5.380019,95.955605,Aceh,Kabupaten Pidie,25.0,1
+858,Dunia Barusa Banda Aceh (UFC),5.5419614,95.330302,Aceh,Kota Banda Aceh,150.0,1
+859,SPKLU PLN UP3 BANDA ACEH,5.557443,95.315846,Aceh,Kota Banda Aceh,50.0,1
+860,SPKLU PLN UIW ACEH,5.562284,95.334528,Aceh,Kota Banda Aceh,100.0,1

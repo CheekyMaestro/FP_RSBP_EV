@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets / lokal
+.env
+
+# File lokal yang tidak di-commit
+/A Geocoded Dataset of Public EV Charging Stations/
+/Report_FP_RSBP_Neo4j_SPKLU.*
+/spklu_dc_sites.csv

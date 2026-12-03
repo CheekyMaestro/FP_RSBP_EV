@@ -1,0 +1,31 @@
+"""Konfigurasi aplikasi, dibaca dari environment / file backend/.env."""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = BACKEND_DIR.parent
+load_dotenv(BACKEND_DIR / ".env")
+
+
+class Settings:
+    neo4j_uri: str = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+    neo4j_user: str = os.getenv("NEO4J_USER", "neo4j")
+    neo4j_password: str = os.getenv("NEO4J_PASSWORD", "spklu12345")
+    neo4j_database: str = os.getenv("NEO4J_DATABASE", "neo4j")
+
+    # CSV hasil pembersihan (861 lokasi SPKLU DC publik)
+    data_csv: Path = Path(os.getenv("DATA_CSV", str(PROJECT_DIR / "data" / "spklu_dc_sites.csv")))
+
+    # "*" atau daftar origin dipisah koma, mis. "http://localhost:5173,http://localhost:3000"
+    cors_origins: list[str] = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
+
+    # "auto" = pakai GDS kalau plugin terpasang, kalau tidak pakai NetworkX.
+    # "gds" / "networkx" untuk memaksa salah satu.
+    analytics_engine: str = os.getenv("ANALYTICS_ENGINE", "auto").lower()
+
+    frontend_dir: Path = PROJECT_DIR / "frontend-dummy"
+
+
+settings = Settings()
