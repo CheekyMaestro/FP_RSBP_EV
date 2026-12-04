@@ -18,6 +18,13 @@ class Settings:
     # CSV hasil pembersihan (861 lokasi SPKLU DC publik)
     data_csv: Path = Path(os.getenv("DATA_CSV", str(PROJECT_DIR / "data" / "spklu_dc_sites.csv")))
 
+    # Dataset mobil listrik Indonesia (:Car, :Brand)
+    cars_csv: Path = Path(os.getenv("CARS_CSV", str(PROJECT_DIR / "data" / "ev_cars_indonesia.csv")))
+
+    # Cypher console read-only (seperti Neo4j Browser). Jangan aktifkan di server publik.
+    cypher_console: bool = os.getenv("CYPHER_CONSOLE", "false").lower() in ("1", "true", "yes")
+    cypher_timeout_s: float = float(os.getenv("CYPHER_TIMEOUT_S", "10"))
+
     # "*" atau daftar origin dipisah koma, mis. "http://localhost:5173,http://localhost:3000"
     cors_origins: list[str] = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
 

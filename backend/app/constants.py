@@ -23,5 +23,25 @@ CITY_PRESETS = {
 }
 
 
+# Range mobil dari klaim pabrikan -> estimasi range realistis.
+# Siklus NEDC/CLTC jauh lebih ringan daripada WLTP, jadi klaimnya lebih optimis.
+# Faktor di bawah adalah ASUMSI (pendekatan umum: NEDC/CLTC ~15% di atas WLTP).
+# Lompatan aman 80% (SAFE_HOP_RATIO) tetap diterapkan setelahnya.
+RANGE_STANDARD_FACTOR = {
+    "WLTP": 1.00,
+    "NEDC": 0.85,
+    "CLTC": 0.85,
+    "MIDC": 0.80,    # siklus uji India (klaim e-C3)
+    "CLAIM": 0.85,   # klaim pabrikan tanpa standar yang disebut
+}
+RANGE_STANDARD_LABEL = {
+    "WLTP": "WLTP (siklus Eropa, paling mendekati pemakaian nyata)",
+    "NEDC": "NEDC (siklus lama, optimis)",
+    "CLTC": "CLTC (siklus China, optimis)",
+    "MIDC": "MIDC (siklus India)",
+    "CLAIM": "Klaim pabrikan (standar tidak disebut)",
+}
+
+
 def hop_limit(range_km: float) -> float:
     return round(SAFE_HOP_RATIO * range_km, 1)

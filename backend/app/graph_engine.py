@@ -19,6 +19,7 @@ import networkx as nx
 from neo4j.exceptions import ClientError, CypherSyntaxError
 
 from . import db
+from .islands import crossing
 from .config import settings
 from .constants import HOP_WEIGHT, MAX_PATH_HOPS, hop_limit
 
@@ -104,6 +105,10 @@ class GraphEngine:
             cum += leg or 0.0
             st["role"] = "origin" if i == 0 else ("destination" if i == len(ids) - 1 else "stop")
             st["leg_km"] = leg
+            prev = stations[ids[i - 1]] if i > 0 else None
+            if prev and prev.get("island") and st.get("island") and prev["island"] != st["island"]:
+                c = crossing(prev["island"], (prev["lat"], prev["lon"]), st["island"], (st["lat"], st["lon"]))
+                st["ferry"] = {"via": c["via"], "ferry_km": c["ferry_km"], "road_km": c["road_km"]} if c else None
             st["cumulative_km"] = round(cum, 1)
             path.append(st)
         return path

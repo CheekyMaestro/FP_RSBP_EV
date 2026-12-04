@@ -40,6 +40,6 @@ def close() -> None:
 def station_map(var: str = "s") -> str:
     """Map projection Cypher untuk node :Station -> dict yang dikirim ke frontend."""
     return (
-        f"{var} {{.site_id, .name, .kw, .province, .regency, .n_stations, "
+        f"{var} {{.site_id, .name, .kw, .province, .regency, .n_stations, .island, "
         f"lat: {var}.loc.latitude, lon: {var}.loc.longitude}}"
     )

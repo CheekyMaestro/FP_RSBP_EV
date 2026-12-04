@@ -7,6 +7,7 @@ from ..constants import (
     ROAD_FACTOR, SAFE_HOP_RATIO,
 )
 from ..graph_engine import engine
+from ..cars import import_cars
 from ..importer import import_sites
 
 router = APIRouter(tags=["Meta"])
@@ -91,5 +92,6 @@ def provinces():
 @router.post("/admin/import", summary="Import ulang CSV ke Neo4j (hapus data lama)")
 def admin_import(reset: bool = Query(True)):
     result = import_sites(settings.data_csv, reset=reset)
+    result.update(import_cars(settings.cars_csv, reset=reset))
     engine.reset_cache()
     return result

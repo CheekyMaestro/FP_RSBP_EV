@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPKLU Router — App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/app.css?v=7">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script src="assets/cars.js?v=3"></script>
+<script src="assets/combo.js?v=6"></script>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side">
+    <div class="brand">
+      <a href="./">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2l.7-8Z"/></svg></div>
+        <h1>SPKLU Router</h1>
+      </a>
+      <div class="conn" id="conn"><b>Menghubungkan…</b>Neo4j</div>
+    </div>
+    <div class="kpis">
+      <div><b id="kSites">-</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>SPKLU</span></div>
+      <div><b id="kCars">-</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 17v2M17 17v2"/></svg>mobil</span></div>
+      <div><b id="kProv">-</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>provinsi</span></div>
+    </div>
+    <ul class="menu" id="menu">
+      <li><button data-sec="route" class="active"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg></span><span class="txt">Rencana Rute</span><span class="chev">›</span></button></li>
+      <li><button data-sec="cars"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h18v-3l-2-5H5l-2 5v3Z"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span><span class="txt">Garasi Mobil</span><span class="tag" id="mCars">42</span></button></li>
+      <li><button data-sec="critical"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="txt">Titik Rawan</span><span class="chev">›</span></button></li>
+      <li><button data-sec="components"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span class="txt">Komponen</span><span class="chev">›</span></button></li>
+      <li><button data-sec="graph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7 10.5 16M16.7 7 13.5 16M7.5 6h9"/></svg></span><span class="txt">Graf Explorer</span><span class="chev">›</span></button></li>
+      <li><button data-sec="data"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="txt">Data &amp; API</span><span class="chev">›</span></button></li>
+    </ul>
+    <div class="foot">Final Project RSBP · Neo4j + GDS</div>
+  </aside>
+
+  <!-- ================= CENTER ================= -->
+  <main class="center">
+    <div class="topbar">
+      <div class="title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1Z"/></svg><span id="topTitle">Kota favorit</span></div>
+      <div class="chips" id="cityChips"></div>
+      <div class="viewtoggle">
+        <button data-mode="map" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>Peta</button>
+        <button data-mode="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7 10.5 16M16.7 7 13.5 16M7.5 6h9"/></svg>Graf</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div id="map"></div>
+      <button class="mapbtn" id="fitBtn" title="Tampilkan seluruh Indonesia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+      <div class="tray" id="tray"></div>
+      <div id="graph"></div>
+      <div id="graphInfo"></div>
+      <div id="graphLegend"></div>
+      <div id="inspector"></div>
+    </div>
+  </main>
+
+  <!-- ================= RIGHT PANEL ================= -->
+  <aside class="panel">
+
+    <!-- RUTE -->
+    <section id="sec-route" class="active">
+      <div class="ph"><h2>Rencana perjalanan</h2><span class="sub" id="routeEngine"></span></div>
+
+      <div class="carhero">
+        <div class="carstage idle" id="carStage"><div class="road"></div></div>
+        <div class="carname"><b id="carTitle">Range manual</b><span id="carSub"></span></div>
+        <div class="carpick">
+          <select class="field" id="brandSel"><option value="">Merek</option></select>
+          <select class="field" id="carSel"><option value="">Pilih mobil…</option></select>
+        </div>
+        <label class="manual"><input type="checkbox" id="manualChk"> Range manual <input class="field" type="number" id="rangeIn" value="300" min="50" max="480" step="10"> km</label>
+        <div class="seg" style="margin-top:10px" id="basisSeg">
+          <button data-v="estimated" class="active">Estimasi realistis</button>
+          <button data-v="claimed">Klaim pabrikan</button>
+        </div>
+        <div id="carWarn"></div>
+      </div>
+
+      <div class="trio" id="algoTrio">
+        <div class="opt active" data-algo="auto">
+          <svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <div class="on">Hemat berhenti</div><div class="os">GDS · BFS</div><div class="ov" id="ovAuto">–</div>
+        </div>
+        <div class="opt" data-algo="dijkstra">
+          <svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M4 19V5M8 15l4-4 3 3 5-6"/></svg>
+          <div class="on">Jarak terpendek</div><div class="os">Dijkstra</div><div class="ov" id="ovDijkstra">–</div>
+        </div>
+        <div class="opt" data-algo="cypher">
+          <svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+          <div class="on">Cypher Q3</div><div class="os">shortestPath</div><div class="ov" id="ovCypher">–</div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/></svg><span id="fKm">– km</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><span id="fStops">– berhenti</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span id="fHop">hop – km</span></div>
+      </div>
+
+      <div class="trip">
+        <div class="stop from">
+          <span class="bullet"></span>
+          <label class="lbl">Titik asal</label>
+          <div class="inwrap"><input class="field" id="fromIn" placeholder="Cari SPKLU / kota asal…">
+            <button id="locateBtn" title="SPKLU terdekat dari lokasimu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button></div>
+        </div>
+        <div class="stop to">
+          <span class="bullet"></span>
+          <label class="lbl">Tujuan</label>
+          <div class="inwrap"><input class="field" id="toIn" placeholder="Mau ke mana?">
+            <button id="swapBtn" title="Tukar asal & tujuan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button></div>
+        </div>
+      </div>
+
+      <button class="btn" id="goBtn">Cari rute</button>
+      <div class="actions4">
+        <button class="act" id="cmpBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg></span>Bandingkan</button>
+        <button class="act" id="rgraphBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7 10.5 16M16.7 7 13.5 16"/></svg></span>Graf rute</button>
+        <button class="act" id="sweepBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span>Sweep range</button>
+        <button class="act orange" id="feasBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h18v-3l-2-5H5l-2 5v3Z"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span>Mobil apa?</button>
+      </div>
+      <div id="routeOut"></div>
+
+      <div class="sec-h"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1Z"/></svg>Kota favorit<span class="more">set asal / tujuan</span></div>
+      <div class="list" id="savedList"></div>
+    </section>
+
+    <!-- GARASI MOBIL -->
+    <section id="sec-cars">
+      <div class="ph"><h2>Garasi mobil</h2><span class="sub" id="carCount"></span></div>
+      <div class="row2">
+        <select class="field" id="gBrand"><option value="">Semua merek</option></select>
+        <input class="field" id="gSearch" placeholder="Cari model…">
+      </div>
+      <div class="segwrap" id="gBody" style="margin-top:10px"></div>
+      <div class="cargrid" id="garage"></div>
+    </section>
+
+    <!-- TITIK RAWAN -->
+    <section id="sec-critical">
+      <div class="ph"><h2>Titik rawan jaringan</h2><span class="sub">RQ3</span></div>
+      <div class="row2">
+        <div><label class="lbl">Range (km)</label><input class="field" id="critRange" type="number" value="250" min="50" max="480" step="10"></div>
+        <div><label class="lbl">atau mobil</label><select class="field" id="critCar"><option value="">—</option></select></div>
+      </div>
+      <label class="lbl">Cakupan</label>
+      <div class="seg" id="scopeSeg"><button data-v="main" class="active">Jaringan utama</button><button data-v="all">Semua komponen</button></div>
+      <button class="btn" id="critBtn">Cari titik rawan</button>
+      <div class="row2">
+        <button class="btn ghost" id="betwBtn">Top betweenness</button>
+        <button class="btn ghost" id="critSweepBtn">Tabel per range</button>
+      </div>
+      <p class="muted">Klik baris untuk uji hapus. Di mode Graf, uji hapus ditampilkan sebagai graf.</p>
+      <div id="critOut"></div>
+    </section>
+
+    <!-- KOMPONEN -->
+    <section id="sec-components">
+      <div class="ph"><h2>Komponen terhubung</h2><span class="sub">WCC</span></div>
+      <label class="lbl">Range (km)</label>
+      <input class="field" id="compRange" type="number" value="250" min="50" max="480" step="10">
+      <button class="btn" id="compBtn">Warnai komponen</button>
+      <div id="compOut"></div>
+    </section>
+
+    <!-- GRAF -->
+    <section id="sec-graph">
+      <div class="ph"><h2>Graf explorer</h2><span class="sub">ala Neo4j Browser</span></div>
+      <div class="segwrap" id="gModes">
+        <button data-sub="g-ego" class="active">Tetangga</button>
+        <button data-sub="g-region">Wilayah</button>
+        <button data-sub="g-removal">Uji hapus</button>
+        <button data-sub="g-cars">Mobil</button>
+        <button data-sub="g-schema">Skema</button>
+        <button data-sub="g-cypher">Cypher</button>
+      </div>
+      <div class="gsub" id="g-ego">
+        <label class="lbl">SPKLU</label><input class="field" id="egoIn" placeholder="Cari SPKLU…">
+        <div class="row2">
+          <div><label class="lbl">Range (km)</label><input class="field" id="egoRange" type="number" value="250" min="50" max="480" step="10"></div>
+          <div><label class="lbl">Maks tetangga</label><input class="field" id="egoLimit" type="number" value="25" min="1" max="200"></div>
+        </div>
+        <label class="manual"><input type="checkbox" id="egoMesh"> tampilkan relasi antar tetangga</label>
+        <button class="btn" id="egoBtn">Tampilkan</button>
+      </div>
+      <div class="gsub" id="g-region" hidden>
+        <label class="lbl">Provinsi (ctrl/shift untuk pilih banyak)</label>
+        <select class="field" id="regionProv" multiple style="height:130px"></select>
+        <div class="row2">
+          <div><label class="lbl">Range (km)</label><input class="field" id="regionRange" type="number" value="250" min="50" max="480" step="10"></div>
+          <div><label class="lbl">Posisi node</label><select class="field" id="regionLayout"><option value="force">force (Neo4j)</option><option value="geo">geografis</option></select></div>
+        </div>
+        <button class="btn" id="regionBtn">Tampilkan subgraf</button>
+        <button class="btn ghost" id="sumatraBtn">Contoh: koridor Sumatra (RQ3)</button>
+      </div>
+      <div class="gsub" id="g-removal" hidden>
+        <label class="lbl">SPKLU yang ditutup</label><input class="field" id="remIn" placeholder="Cari SPKLU…">
+        <label class="lbl">Range (km)</label><input class="field" id="remRange" type="number" value="250" min="50" max="480" step="10">
+        <button class="btn" id="remBtn">Tampilkan dampak</button>
+      </div>
+      <div class="gsub" id="g-cars" hidden>
+        <label class="lbl">Merek</label><select class="field" id="gcBrand"><option value="">Semua merek</option></select>
+        <button class="btn" id="gcBtn">(:Car)-[:MADE_BY]->(:Brand)</button>
+      </div>
+      <div class="gsub" id="g-schema" hidden>
+        <button class="btn" id="schemaBtn">Tampilkan skema graf</button>
+      </div>
+      <div class="gsub" id="g-cypher" hidden>
+        <label class="lbl">Contoh query</label><select class="field" id="cySamples"></select>
+        <label class="lbl">Cypher (read-only) · Ctrl+Enter</label>
+        <textarea class="field" id="cyText">MATCH (c:Car)-[m:MADE_BY]->(b:Brand) RETURN c, m, b LIMIT 25</textarea>
+        <button class="btn" id="cyBtn">Jalankan ▶</button>
+        <div id="cyOut"></div>
+      </div>
+      <div id="graphOut"></div>
+    </section>
+
+    <!-- DATA -->
+    <section id="sec-data">
+      <div class="ph"><h2>Data &amp; API</h2></div>
+      <div class="box soft">
+        <div class="muted">Request terakhir</div>
+        <div id="lastUrl" style="font-size:12px;word-break:break-all;font-weight:600">-</div>
+      </div>
+      <pre id="lastJson">-</pre>
+      <div class="list">
+        <a class="li" href="/docs" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">📘</span><div><div class="t">Swagger / OpenAPI</div><div class="s">dokumentasi semua endpoint</div></div><span class="r">›</span></a>
+        <a class="li" href="tester.html" style="text-decoration:none;color:inherit"><span class="ic">🧪</span><div><div class="t">API tester lama</div><div class="s">tampilan debug sederhana</div></div><span class="r">›</span></a>
+        <a class="li" href="http://localhost:7474" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">🟢</span><div><div class="t">Neo4j Browser</div><div class="s">localhost:7474</div></div><span class="r">›</span></a>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<script src="assets/app.js?v=8"></script>
+</body>
+</html>

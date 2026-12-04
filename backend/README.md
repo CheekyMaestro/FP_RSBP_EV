@@ -9,7 +9,8 @@ FP_RSBP_EV/
 ├── docker-compose.yml        # Neo4j 5.26 + GDS + APOC
 ├── data/
 │   ├── spklu_stations.csv    # dataset mentah (3.029 SPKLU)
-│   └── spklu_dc_sites.csv    # 861 lokasi SPKLU DC publik (input graf)
+│   ├── spklu_dc_sites.csv    # 861 lokasi SPKLU DC publik (input graf)
+│   └── ev_cars_indonesia.csv # 42 varian mobil listrik di Indonesia + sumber
 ├── backend/
 │   ├── app/
 │   │   ├── main.py           # FastAPI app, CORS, error handler
@@ -18,12 +19,14 @@ FP_RSBP_EV/
 │   │   ├── db.py             # driver Neo4j
 │   │   ├── importer.py       # Q1 + Q2: import node & relasi REACHABLE
 │   │   ├── graph_engine.py   # rute, Dijkstra, betweenness, WCC, uji hapus, titik rawan
-│   │   └── routers/          # endpoint: meta, stations, routes, analysis
+│   │   ├── cars.py           # import :Car/:Brand, konversi mobil -> range graf
+│   │   ├── graph_view.py     # data {nodes, edges} ala Neo4j Browser + Cypher console
+│   │   └── routers/          # endpoint: meta, stations, cars, routes, analysis, graph
 │   ├── scripts/import_data.py
 │   ├── requirements.txt
 │   ├── .env.example
 │   └── README.md             # file ini
-└── frontend-dummy/index.html # UI tester (peta Leaflet), disajikan di http://localhost:8000/
+└── frontend-dummy/index.html # UI tester (mode Peta + mode Graf), disajikan di http://localhost:8000/
 ```
 
 ## Cara menjalankan
@@ -51,7 +54,7 @@ copy .env.example .env            # Mac/Linux: cp .env.example .env
 
 ```bash
 python -m scripts.import_data
-# -> 861 node :Station, 115.650 relasi :REACHABLE
+# -> 861 :Station, 115.480 :REACHABLE, 42 :Car, 14 :Brand
 ```
 
 **4. Jalankan API**
@@ -67,11 +70,34 @@ uvicorn app.main:app --reload --port 8000
 
 | Elemen | Properti | Keterangan |
 |---|---|---|
-| `(:Station)` | `site_id, name, kw, province, regency, n_stations, loc (point)` | 1 lokasi SPKLU DC publik |
-| `-[:REACHABLE]->` | `km`, `hop_cost` | jarak jalan (garis lurus × 1,3) ≤ 384 km; `hop_cost = 100000 + km` |
+| `(:Station)` | `site_id, name, kw, province, regency, island, n_stations, loc (point)` | 1 lokasi SPKLU DC publik |
+| `-[:REACHABLE]->` | `km`, `hop_cost`, (`ferry`, `via`, `ferry_km`) | jarak jalan (garis lurus × 1,3) ≤ 384 km; `hop_cost = 100000 + km`. Relasi lintas pulau: lihat bagian *Lintas pulau & ferry* |
+| `(:Car)` | `car_id, brand, model, variant, battery_kwh, range_claimed_km, range_standard, range_estimated_km, dc_fast_charging, dc_connector, source_url` | 1 varian mobil listrik |
+| `(:Brand)` | `name` | merek |
+| `(:Car)-[:MADE_BY]->(:Brand)` | | |
 
 Untuk range mobil `R`, hanya relasi dengan `km ≤ 0,8 × R` yang dipakai (lompatan aman 80%).
 Proyeksi GDS: `spklu_full` dan `spklu_r{R}` (hasil `gds.graph.filter`). Keduanya dibuat otomatis lalu di-cache.
+
+## Lintas pulau & ferry (mobil tidak bisa lewat laut)
+
+Garis lurus × 1,3 antar dua SPKLU di pulau berbeda melintasi laut. Karena itu (`app/islands.py`):
+
+* Setiap `:Station` punya `island` (Jawa, Sumatra, Bali, Lombok, Sumbawa, Flores, Sumba, Timor, Bangka, Belitung,
+  Bintan, Kalimantan, Sulawesi, Ternate, Halmahera, Ambon, Papua). Madura dihitung Jawa (Jembatan Suramadu).
+* Relasi lintas pulau **hanya dipertahankan bila ada penyeberangan ferry mobil (ro-ro)**:
+  Merak–Bakauheni, Ketapang–Gilimanuk, Padangbai–Lembar, Kayangan–Pototano, Sape–Labuan Bajo, Sape–Waikelo,
+  Tanjung Api-Api–Tanjung Kalian, Sadai–Tanjung Ru, Bastiong–Sidangoli (semua ada sebagai `route=ferry` di OpenStreetMap;
+  koordinat dermaga diambil dari sana). Rantai beberapa ferry dicari dengan Dijkstra antar pelabuhan.
+* `km` relasi lintas pulau = max(garis lurus × 1,3, jarak jalan lewat pelabuhan). Ruas ferry tidak memakai baterai.
+  Relasi diberi `ferry=true`, `via`, `ferry_km`. Lewat 384 km atau tanpa ferry → relasi dihapus.
+* Hasil impor: 8.999 relasi lintas pulau → 8.829 lewat ferry, 170 dihapus (mis. Kalimantan–Sulawesi,
+  Bintan–Sumatra, Sumenep–Lombok langsung, Bitung–Ternate).
+
+Peta frontend tidak menggambar garis lurus. `GET /api/routes/geometry?ids=607,709,752` mengembalikan geometri per leg:
+ruas darat dari OSRM (`router.project-osrm.org`, data OSM, di-cache di `backend/.cache/`) dan ruas ferry antar dermaga.
+Jika OSRM tidak terjangkau, dipakai garis perkiraan yang tetap lewat pelabuhan. Frontend juga memperingatkan
+bila jarak jalan nyata sebuah leg melebihi lompatan aman (model memakai estimasi garis lurus × 1,3).
 
 ## Daftar endpoint (untuk tim frontend)
 
@@ -99,6 +125,39 @@ Semua di bawah prefix `/api`. Parameter `range_km` = range mobil (50–480).
 | GET | `/analysis/critical-points?range_km=&scope=main` | **RQ3** titik rawan satu range |
 | GET | `/analysis/critical-points/sweep` | **RQ3** titik rawan semua range (Tabel 2) |
 | POST | `/admin/import` | import ulang CSV dari API |
+| GET | `/cars?brand=&dc_only=` | daftar mobil untuk dropdown (sudah berisi `range_used_km` + `warnings`) |
+| GET | `/cars/brands` | daftar merek |
+| GET | `/cars/{car_id}` | detail mobil + range yang dipakai graf |
+| GET | `/cars/range-standards` | faktor koreksi NEDC/CLTC/WLTP |
+| GET | `/routes/geometry?ids=607,709,752` | geometri jalan nyata per leg (darat via OSRM, antar pulau hanya via ferry) |
+| GET | `/routes/feasible-cars?from=&to=` | mobil apa saja yang bisa menempuh rute ini + jumlah berhenti |
+| GET | `/graph/schema` | meta-graf (label, relasi, jumlah) |
+| GET | `/graph/route?from=&to=&car_id=&context=3` | graf rute + SPKLU alternatif |
+| GET | `/graph/neighborhood/{site_id}?range_km=&mesh=` | ego network satu SPKLU |
+| GET | `/graph/region?provinces=&range_km=` | subgraf provinsi + tanda titik rawan & betweenness |
+| GET | `/graph/removal/{site_id}?range_km=` | graf uji hapus (ditutup / terputus / tetangga) |
+| GET | `/graph/cars?brand=` | graf (:Car)-[:MADE_BY]->(:Brand) |
+| GET | `/graph/cypher/samples` | contoh query console |
+| POST | `/graph/cypher` | Cypher console read-only, body `{"query": "..."}` → tabel + graf |
+
+**Pakai mobil, bukan range manual.** Semua endpoint yang punya `range_km` juga menerima `car_id` (dan `range_basis=estimated|claimed`).
+Respons lalu berisi `car` (info range) dan `warnings` (mis. mobil tanpa DC fast charging, soket GB/T).
+
+**Format graf** (semua `/graph/*`), siap dipakai vis-network / Cytoscape / react-force-graph:
+
+```json
+{
+  "nodes": [{"id": "s:80", "labels": ["Station"], "caption": "SPKLU PLN ULP LUBUK LINGGAU",
+             "properties": {"site_id": 80, "kw": 60.0, "lat": -3.277164, "lon": 102.897732},
+             "flags": {"critical": 78, "betweenness_rank": 1, "component": 6}}],
+  "edges": [{"id": "r:56-80", "from": "s:56", "to": "s:80", "type": "REACHABLE",
+             "properties": {"km": 194.9}, "flags": {}}],
+  "meta":  {"view": "region", "range_km": 250, "node_count": 76, "edge_count": 633}
+}
+```
+
+`flags` dipakai untuk pewarnaan: `role` (origin/stop/destination/alternative/center/neighbor), `in_path`,
+`status` (removed/disconnected/neighbor), `critical` (jumlah SPKLU terputus), `betweenness_rank`, `component`, `dc_fast_charging`.
 
 `method` di `fewest-stops`:
 - `auto` (default): GDS Dijkstra memakai `hop_cost`. Hasilnya jumlah berhenti minimum, lalu km terpendek di antara rute dengan jumlah berhenti yang sama (deterministik).
@@ -124,6 +183,31 @@ Contoh respons rute (dipersingkat):
 
 Jika tidak ada rute: `found: false`, `path: []`, ada field `message`. Jika `site_id` tidak ada: HTTP 404. Jika Neo4j mati: HTTP 503.
 
+## Dataset mobil listrik (`data/ev_cars_indonesia.csv`)
+
+42 varian dari 14 merek yang dijual di Indonesia. Setiap baris punya kolom `source_url` (berita otomotif atau situs resmi).
+
+Range dari mobil ke graf:
+
+1. `range_claimed_km` = klaim pabrikan, sesuai standar ujinya (`range_standard`).
+2. `range_estimated_km` = klaim × faktor standar uji: WLTP 1,00 · NEDC 0,85 · CLTC 0,85 · MIDC 0,80 · klaim tanpa standar 0,85.
+   Ini **asumsi**: NEDC/CLTC adalah siklus ringan yang umumnya ±15% lebih optimis dari WLTP.
+3. Dibulatkan ke bawah per 10 km, lalu dibatasi 50–480 km (`range_used_km`).
+4. Lompatan aman 80% tetap diterapkan seperti di report.
+
+Peringatan otomatis:
+- `dc_fast_charging = no` (mis. Wuling Air ev): graf hanya berisi SPKLU DC.
+- `dc_connector = GB/T` (BinguoEV): mayoritas SPKLU memakai CCS2.
+- range di atas 480 km dipotong ke 480 km.
+
+Angka antar sumber kadang berbeda (kolom `notes`); konfirmasi ke situs resmi sebelum dipakai untuk klaim kuat.
+
+## Cypher console
+
+`POST /api/graph/cypher` menjalankan Cypher di transaksi **read-only** (penulisan ditolak Neo4j), dengan timeout
+`CYPHER_TIMEOUT_S`, dan memblokir `dbms.*`, `LOAD CSV`, `apoc.load/export/cypher/periodic`, serta `gds.graph.project/drop`.
+Aktifkan dengan `CYPHER_CONSOLE=true` di `.env`. Jangan aktifkan jika backend dibuka ke publik.
+
 ## Verifikasi terhadap report
 
 | Uji | Report | API |
@@ -134,9 +218,14 @@ Jika tidak ada rute: `found: false`, `path: []`, ada field `message`. Jika `site
 | Rute contoh 6.1 (range 300) | KM 575 A → KM 360 B → KM 164 B | sama (195,8 / 229,3 / 237,3 / 214,1 km) |
 | Dijkstra Surabaya–Jakarta range 300 | 865 km, 5 berhenti | 866,1 km, 5 berhenti |
 | Betweenness range 250 (top 3) | 0,185 / 0,184 / 0,177 | 0,185 / 0,184 / 0,178 |
-| Komponen terbesar per range | 670, 676, 759, 759, 759, 761 | sama |
+| Komponen terbesar per range | 670, 676, 759, 759, 759, 761 | 670, 676, 759, 759, 759, **759** (lihat catatan) |
 | Hapus Lubuk Linggau (range 250) | 78 terputus | 78 terputus |
 | Titik rawan range 250 | LL (78), Langsa (8), Mentok (5) | LL (78), **Posko Bangko (77)**, Langsa (8), Mentok (5) |
 | Titik rawan range 300 | Langsa (8) | Langsa (8) |
 
-Catatan: jumlah relasi 115.650 (report: 115.703). Selisihnya berasal dari pembulatan jari-jari bumi pada `point.distance` dibanding perhitungan Python sebelumnya.
+Catatan:
+* Jumlah relasi 115.480 (report: 115.703). Sebagian karena pembulatan jari-jari bumi pada `point.distance`
+  (tanpa aturan ferry: 115.650), sisanya karena 170 relasi yang menyeberang laut tanpa ferry dihapus.
+* Komponen terbesar pada range 480 menjadi 759 (report: 761) karena 2 SPKLU Bintan (Tanjung Pinang) tidak
+  punya ferry mobil ke Sumatra. Kalimantan dan Sulawesi juga kini menjadi komponen terpisah (42 dan 38).
+  Semua hasil lain di tabel tidak berubah.

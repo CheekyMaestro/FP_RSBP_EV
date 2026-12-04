@@ -1,0 +1,43 @@
+car_id,brand,model,variant,body_type,battery_kwh,range_claimed_km,range_standard,dc_fast_charging,dc_connector,source_url,notes
+byd-atto1-dynamic,BYD,Atto 1,Dynamic,Hatchback,30.08,300,NEDC,yes,CCS2,https://otosia.liputan6.com/otosia/read/6319726/harga-mobil-byd,
+byd-atto1-premium,BYD,Atto 1,Premium,Hatchback,38.88,380,NEDC,yes,CCS2,https://tirto.id/harga-mobil-listrik-termurah-2026-di-indonesia-spesifikasinya-hw1A,
+byd-dolphin-dynamic,BYD,Dolphin,Dynamic,Hatchback,44.9,410,NEDC,yes,CCS2,https://moas.muf.co.id/news/byd-dolphin-hatchback-listrik-dengan-daya-jelajah-tinggi,
+byd-dolphin-premium,BYD,Dolphin,Premium,Hatchback,60.48,427,WLTP,yes,CCS2,https://moas.muf.co.id/news/byd-dolphin-hatchback-listrik-dengan-daya-jelajah-tinggi,NEDC 490 km
+byd-atto3-standard,BYD,Atto 3,Standard,SUV,,410,NEDC,yes,CCS2,https://oto.detik.com/mobil-listrik/d-7781595/tambah-sealion-7-ini-daftar-mobil-byd-yang-dijual-di-indonesia,
+byd-atto3-extended,BYD,Atto 3,Extended Range,SUV,,480,NEDC,yes,CCS2,https://oto.detik.com/mobil-listrik/d-7781595/tambah-sealion-7-ini-daftar-mobil-byd-yang-dijual-di-indonesia,
+byd-seal-dynamic,BYD,Seal,Dynamic,Sedan,,510,NEDC,yes,CCS2,https://otomotif.sindonews.com/read/1286307/120/ini-beda-byd-seal-byd-dolphin-dan-byd-atto-3-yang-bakal-masuk-indonesia-1703671924/7,Angka antar sumber berbeda
+byd-seal-premium,BYD,Seal,Premium,Sedan,,650,NEDC,yes,CCS2,https://otomotif.sindonews.com/read/1286307/120/ini-beda-byd-seal-byd-dolphin-dan-byd-atto-3-yang-bakal-masuk-indonesia-1703671924/7,Angka antar sumber berbeda
+byd-seal-performance,BYD,Seal,Performance AWD,Sedan,82.56,580,NEDC,yes,CCS2,https://otomotif.sindonews.com/read/1286307/120/ini-beda-byd-seal-byd-dolphin-dan-byd-atto-3-yang-bakal-masuk-indonesia-1703671924/7,Angka antar sumber berbeda
+byd-sealion7-premium,BYD,Sealion 7,Premium,SUV,82.56,567,NEDC,yes,CCS2,https://oto.detik.com/mobil-listrik/d-7781595/tambah-sealion-7-ini-daftar-mobil-byd-yang-dijual-di-indonesia,
+byd-sealion7-performance,BYD,Sealion 7,Performance,SUV,82.56,542,NEDC,yes,CCS2,https://oto.detik.com/mobil-listrik/d-7781595/tambah-sealion-7-ini-daftar-mobil-byd-yang-dijual-di-indonesia,
+byd-m6-standard,BYD,M6,Standard,MPV,55.4,420,NEDC,yes,CCS2,https://otosia.liputan6.com/otosia/read/8329804/pilihan-mobil-byd-dari-termurah-hingga-termahal,
+byd-m6-extended,BYD,M6,Extended,MPV,71.8,530,NEDC,yes,CCS2,https://otosia.liputan6.com/otosia/read/8329804/pilihan-mobil-byd-dari-termurah-hingga-termahal,
+denza-d9-advanced,Denza,D9,Advanced FWD,MPV,103,600,NEDC,yes,CCS2,https://otosia.liputan6.com/otosia/read/6266008/harga-denza-d9,Pemilik melaporkan jarak riil jauh lebih rendah
+wuling-airev-standard,Wuling,Air ev,Standard Range,City car,17.3,200,CLAIM,no,,https://wuling.id/id/faq/air-ev,Hanya pengisian AC (GB/T AC)
+wuling-airev-long,Wuling,Air ev,Long Range,City car,26.7,300,CLAIM,no,,https://wuling.id/id/faq/air-ev,Hanya pengisian AC (GB/T AC)
+wuling-aira-ev,Wuling,Aira ev,Long Range,City car,25.1,300,CLTC,yes,CCS2,https://otomotif.kompas.com/read/2026/07/12/082100815/spesifikasi-wuling-aira-ev-jarak-tempuh-tembus-300-km,DC 30-80% sekitar 35 menit
+wuling-binguoev,Wuling,BinguoEV,Long Range,Hatchback,31.9,333,CLTC,yes,GB/T,https://oto.detik.com/mobil-listrik/d-7047893/wuling-binguoev-bisa-fast-charging-tapi-colokannya,Soket DC GB/T (bukan CCS2)
+wuling-cloud-ev,Wuling,Cloud EV,Standard,Hatchback,50.6,460,CLAIM,yes,CCS2,https://otomotif.antaranews.com/berita/4327407/spesifikasi-3-mobil-listrik-wuling-bingo-ev-air-ev-dan-cloud-ev,CCS2 sejak model 2025
+wuling-darion-ev,Wuling,Darion EV,Standard,SUV,69.2,540,CLTC,yes,CCS2,https://otomotif.kompas.com/read/2026/09/04/164100015/update-daftar-harga-mobil-listrik-september-2026?page=all,
+hyundai-ioniq5-prime-sr,Hyundai,IONIQ 5,Prime Standard Range,SUV,58,384,WLTP,yes,CCS2,https://www.hyundai.com/id/id/hyundai-story/articles/jarak-tempuh-mobil-listrik-hyundai-solusi-perjalanan-jarak-jauh-yang-efisien?articleId=0000000567,Angka e-brochure resmi Hyundai Indonesia
+hyundai-ioniq5-prime-lr,Hyundai,IONIQ 5,Prime Long Range,SUV,72.6,481,WLTP,yes,CCS2,https://www.hyundai.com/id/id/hyundai-story/articles/jarak-tempuh-mobil-listrik-hyundai-solusi-perjalanan-jarak-jauh-yang-efisien?articleId=0000000567,Angka e-brochure resmi Hyundai Indonesia
+hyundai-ioniq5-signature-lr,Hyundai,IONIQ 5,Signature Long Range,SUV,72.6,451,WLTP,yes,CCS2,https://www.hyundai.com/id/id/hyundai-story/articles/jarak-tempuh-mobil-listrik-hyundai-solusi-perjalanan-jarak-jauh-yang-efisien?articleId=0000000567,Angka e-brochure resmi Hyundai Indonesia
+hyundai-kona-style-sr,Hyundai,KONA Electric,Style Standard Range,SUV,48.9,448,NEDC,yes,CCS2,https://www.hyundai.com/id/id/find-a-car/all-new-kona-electric/specification,
+hyundai-kona-lr,Hyundai,KONA Electric,Long Range,SUV,,600,NEDC,yes,CCS2,https://www.hyundai.com/id/id/find-a-car/all-new-kona-electric/highlights,Kapasitas baterai tidak konsisten antar sumber
+chery-omoda-e5,Chery,Omoda E5,Standard,SUV,,430,WLTP,yes,CCS2,https://otomotif.okezone.com/read/2024/02/06/52/2966486/spesifikasi-chery-omoda-e5-jarak-tempuhnya-hingga-505-km,NEDC 505 km
+chery-j6-rwd,Chery,J6,RWD,SUV,65.69,426,CLAIM,yes,CCS2,https://moladin.com/news/modal-chery-omoda-e5-lawan-geely-ex5/,
+geely-ex5-standard,Geely,EX5,Standard,SUV,49.52,345,WLTP,yes,CCS2,https://moladin.com/news/modal-chery-omoda-e5-lawan-geely-ex5/,
+geely-ex5-long,Geely,EX5,Long Range,SUV,60.22,410,WLTP,yes,CCS2,https://moladin.com/news/modal-chery-omoda-e5-lawan-geely-ex5/,
+aion-yplus-exclusive,Aion,Y Plus,Exclusive,MPV,50.66,410,NEDC,yes,CCS2,https://aionindonesia.com/car/aion-y-plus/,
+aion-yplus-premium,Aion,Y Plus,Premium,MPV,63.2,490,NEDC,yes,CCS2,https://aionindonesia.com/car/aion-y-plus/,
+mg-4-ev,MG,4 EV,Standard,Hatchback,64,435,CLAIM,yes,CCS2,https://mobillistrikindonesia.com/mobil/mg-4-ev,
+citroen-ec3,Citroen,e-C3,Shine,Hatchback,29.2,320,MIDC,yes,CCS2,https://otodriver.com/test-drive/2024/test-drive-citroen-e-c3-acung-jempol-untuk-kenyamanannya-tesdehjhnya,Klaim berdasarkan uji di India
+vinfast-vf3,VinFast,VF 3,Standard,City car,18.6,215,NEDC,yes,CCS2,https://moladin.com/mobil-baru/vinfast/vinfast-vf3,
+vinfast-vf5,VinFast,VF 5,Plus,Hatchback,,300,NEDC,yes,CCS2,https://mediaindonesia.com/otomotif/878598/update-harga-dan-model-vinfast-indonesia-april-2026-vf-e34-dan-vf-5,Sumber lain 260 km
+vinfast-vfe34,VinFast,VF e34,Standard,SUV,,318,NEDC,yes,CCS2,https://moladin.com/mobil-baru/vinfast/vinfast-vf-e34,
+vinfast-vf7-eco,VinFast,VF 7,Eco,SUV,,430,NEDC,yes,CCS2,https://www.oto.com/berita-mobil/vinfast-v7-resmi-rilis-dengan-harga-spesial-ini-spesifikasi-dan-fiturnya,
+vinfast-vf7-plus,VinFast,VF 7,Plus,SUV,,471,NEDC,yes,CCS2,https://www.oto.com/berita-mobil/vinfast-v7-resmi-rilis-dengan-harga-spesial-ini-spesifikasi-dan-fiturnya,
+toyota-bz4x,Toyota,bZ4X,CKD,SUV,73.11,525,CLAIM,yes,CCS2,https://www.idntimes.com/automotive/car/7-mobil-listrik-untuk-perjalanan-jauh-terbaik-2026-00-j5rjd-79vdrh,
+polytron-g3plus,Polytron,G3+,Standard,SUV,51.91,402,CLTC,yes,CCS2,https://carvaganza.com/kaleidoskop-2025-deretan-mobil-listrik-baru-ramaikan-pasar-indonesia/,
+changan-lumin,Changan,Lumin,Standard,City car,28.08,301,NEDC,unknown,,https://tirto.id/harga-mobil-listrik-termurah-2026-di-indonesia-spesifikasinya-hw1A,
+seres-e1-btype,Seres,E1,B-Type,City car,13.8,180,CLAIM,unknown,,https://otosia.liputan6.com/otosia/read/6290687/daftar-7-mobil-listrik-murah-2026-di-indonesia-lengkap-dengan-spesifikasi-dan-harga-terbaru,

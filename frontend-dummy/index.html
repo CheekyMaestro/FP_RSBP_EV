@@ -3,338 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPKLU Graph API — Demo Tester</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<title>SPKLU Router — Rute mobil listrik di Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="assets/cars.js?v=3"></script>
 <style>
+  :root { --ink: #111318; --muted: #6b7280; --line: #e7e9ee; --primary: #5b4cf0; --green: #16a34a; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: 380px 1fr; height: 100vh; color: #1f2933; }
-  aside { overflow-y: auto; border-right: 1px solid #d9dee5; background: #f7f8fa; }
-  header { padding: 12px 14px; background: #1f4e79; color: #fff; }
-  header h1 { margin: 0; font-size: 16px; }
-  #status { font-size: 12px; opacity: .9; margin-top: 4px; }
-  .tabs { display: flex; border-bottom: 1px solid #d9dee5; background: #fff; }
-  .tabs button { flex: 1; border: 0; background: none; padding: 10px 4px; cursor: pointer; font-weight: 600; color: #52606d; }
-  .tabs button.active { color: #1f4e79; box-shadow: inset 0 -3px #1f4e79; }
-  section { padding: 12px 14px; display: none; }
-  section.active { display: block; }
-  label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #52606d; }
-  input, select { width: 100%; padding: 7px 8px; border: 1px solid #c3cad3; border-radius: 6px; font: inherit; }
-  .row { display: flex; gap: 6px; }
-  .row > * { flex: 1; }
-  .btn { margin-top: 10px; padding: 8px 10px; border: 0; border-radius: 6px; background: #1f4e79; color: #fff; font-weight: 600; cursor: pointer; width: 100%; }
-  .btn.secondary { background: #e4e7eb; color: #1f2933; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .chip { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #e4e7eb; cursor: pointer; border: 0; }
-  .card { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 10px; margin-top: 10px; }
-  .big { font-size: 20px; font-weight: 700; }
-  ol.path { padding-left: 20px; margin: 6px 0 0; }
-  ol.path li { margin: 3px 0; }
-  .muted { color: #7b8794; font-size: 12px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
-  th, td { text-align: left; padding: 4px; border-bottom: 1px solid #e4e7eb; }
-  td.num, th.num { text-align: right; }
-  tr.click { cursor: pointer; }
-  tr.click:hover { background: #f0f4f8; }
-  pre { background: #1f2933; color: #e4e7eb; padding: 8px; border-radius: 6px; font-size: 11px; max-height: 260px; overflow: auto; white-space: pre-wrap; }
-  .err { color: #b42318; font-weight: 600; }
-  #map { height: 100vh; }
-  .legend { background: #fff; padding: 6px 8px; border-radius: 6px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: #f4f5f7; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 46% 54%; overflow: hidden;
+          background: linear-gradient(90deg, #f6f7f9 0%, #eef0f3 100%); }
+  nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 26px 48px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+  .logo svg { width: 26px; height: 26px; }
+  nav .links { display: flex; gap: 22px; font-size: 14px; color: #3b3f48; }
+  nav .links a:hover { color: var(--ink); }
+  nav .spacer { flex: 1; }
+  .pill-btn { background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 600;
+              backdrop-filter: blur(6px); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .pill-btn:hover { background: #fff; }
+
+  .copy { padding: 0 48px; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
+  h1 { font-size: clamp(40px, 4.6vw, 66px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin: 0 0 22px; }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 430px; margin: 0 0 28px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 14px 26px; border-radius: 999px;
+         font-weight: 600; font-size: 15px; width: max-content; transition: transform .15s, box-shadow .15s; }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(17,19,24,.25); }
+  .checks { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 11px; color: #3b3f48; font-size: 15px; }
+  .checks li { display: flex; align-items: center; gap: 10px; }
+  .checks svg { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- scene (jalan + mobil) ---------- */
+  .scene { position: relative; }
+  .road { position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, #e4e6ea 0, #f9fafb 7%, #fbfbfc 93%, #e1e4e8 100%);
+          box-shadow: inset 10px 0 18px -14px rgba(0,0,0,.25), inset -10px 0 18px -14px rgba(0,0,0,.25); }
+  .lane { position: absolute; top: 0; bottom: 0; left: 50%; width: 9px; transform: translateX(-50%); border-radius: 6px; overflow: hidden;
+          background: linear-gradient(180deg, #9fb7ff 0%, #6f8bff 45%, #9a7bff 100%); opacity: .9; }
+  .lane::after { content: ''; position: absolute; inset: -100% 0 0 0; height: 200%;
+                 background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.75) 8%, transparent 16%, transparent 50%, rgba(255,255,255,.75) 58%, transparent 66%);
+                 animation: flow 3.2s linear infinite; }
+  @keyframes flow { to { transform: translateY(50%); } }
+  .navdot { position: absolute; left: 50%; top: 12%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+            background: var(--primary); border: 4px solid #fff; box-shadow: 0 4px 14px rgba(91,76,240,.45); display: grid; place-items: center; z-index: 3; }
+  .navdot::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; background: rgba(91,76,240,.18); animation: ping 2s ease-out infinite; }
+  @keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  .navdot svg { width: 16px; height: 16px; }
+  .car { position: absolute; left: 50%; top: 52%; width: 150px; transform: translate(-50%, -50%); z-index: 2; animation: cruise 6s ease-in-out infinite; }
+  .car .car-top { width: 100%; height: auto; display: block; }
+  @keyframes cruise { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -54%); } }
+
+  /* pepohonan bersalju (blob lembut) */
+  .trees { position: absolute; top: 0; bottom: 0; right: 0; left: 34%; overflow: hidden;
+           background: linear-gradient(90deg, #eceef1, #f6f7f8); }
+  .tree { position: absolute; border-radius: 50%;
+          background: radial-gradient(circle at 42% 38%, #ffffff 0 34%, #f1f3f5 58%, #dfe3e8 82%, #cdd2d9 100%);
+          box-shadow: inset -6px -8px 14px rgba(120,128,140,.18), 2px 6px 14px rgba(110,118,130,.16); }
+  .tree.dark { background: radial-gradient(circle at 42% 38%, #f4f5f7 0 20%, #d7dbe1 60%, #b9c0c9 100%); }
+
+  /* kartu SPKLU melayang */
+  .card { position: absolute; left: calc(34% * .5 + 95px); top: 31%; width: 290px; background: #fff; border-radius: 16px; z-index: 6;
+          box-shadow: 0 18px 45px rgba(20,24,35,.16), 0 2px 6px rgba(20,24,35,.06); border: 1px solid #eef0f3; transition: opacity .35s, transform .35s; }
+  .card.fade { opacity: 0; transform: translateY(8px); }
+  .card .inner { padding: 16px 18px 6px; }
+  .badge { display: inline-block; background: #22c55e; color: #fff; font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+  .card h3 { margin: 10px 0 2px; font-size: 18px; letter-spacing: -.01em; }
+  .card .addr { color: var(--muted); font-size: 12.5px; }
+  .card .usage { font-size: 13px; color: #3b3f48; margin: 12px 0 4px; }
+  .card .usage b { color: var(--ink); }
+  .metric { border-top: 1px solid #f0f1f4; padding: 11px 0 9px; }
+  .metric .row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .metric .row svg { width: 16px; height: 16px; color: #3b3f48; }
+  .metric .lvl { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+  .metric .lvl i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .metric .lvl i.off { opacity: .22; }
+  .metric .sub { color: var(--muted); font-size: 12.5px; margin: 3px 0 0 24px; }
+  .card .more { border-top: 1px solid #f0f1f4; padding: 11px 18px; display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+  .card .more:hover { color: var(--ink); }
+
+  /* ---------- section mobil ---------- */
+  .fleet { padding: 90px 48px 70px; background: #fff; }
+  .fleet h2 { font-size: 36px; letter-spacing: -.03em; margin: 0 0 8px; }
+  .fleet p { color: var(--muted); margin: 0 0 44px; max-width: 560px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+  .fleet-item { text-align: center; cursor: pointer; border-radius: 18px; padding: 18px 10px 14px; transition: background .2s; }
+  .fleet-item:hover { background: #f6f7fb; }
+  .fleet-item .car-side { width: 82%; height: auto; }
+  .fleet-item .name { font-weight: 700; margin-top: 8px; }
+  .fleet-item .meta { color: var(--muted); font-size: 13px; }
+  .car-side .wheel { transform-box: fill-box; transform-origin: center; }
+  .car-side.drive .wheel, .fleet-item:hover .wheel { animation: spin 1s linear infinite; }
+  .car-side.drive .car-body, .fleet-item:hover .car-body { animation: bob .28s ease-in-out infinite alternate; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes bob { to { transform: translateY(-1.2px); } }
+  .stats { display: flex; gap: 48px; margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .stats div b { display: block; font-size: 30px; letter-spacing: -.02em; }
+  .stats div span { color: var(--muted); font-size: 13px; }
+  footer { padding: 26px 48px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; background: #fff; border-top: 1px solid var(--line); }
+
+  @media (max-width: 1180px) { nav .links { display: none; } }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .copy { padding-top: 120px; padding-bottom: 40px; }
+    .scene { height: 620px; }
+    nav .links { display: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
-<aside>
-  <header>
-    <h1>SPKLU Graph API — Demo Tester</h1>
-    <div id="status">Menghubungi backend…</div>
-  </header>
-  <div class="tabs">
-    <button data-tab="route" class="active">Rute</button>
-    <button data-tab="critical">Titik Rawan</button>
-    <button data-tab="comp">Komponen</button>
-    <button data-tab="raw">JSON</button>
+
+<section class="hero">
+  <nav>
+    <a class="logo" href="./">
+      <svg viewBox="0 0 24 24" fill="#111318"><path d="M12 2c4.4 0 8 3.4 8 7.7 0 5.6-6.4 11.4-7.4 12.2a1 1 0 0 1-1.2 0C10.4 21.1 4 15.3 4 9.7 4 5.4 7.6 2 12 2Zm1.2 3.5-4.4 6.1h2.9l-1 4.9 4.5-6.2h-3l1-4.8Z"/></svg>
+      SPKLU Router
+    </a>
+    <div class="links">
+      <a href="./">Beranda</a>
+      <a href="app.html#route">Rute</a>
+      <a href="app.html#critical">Titik Rawan</a>
+      <a href="app.html#graph">Graf</a>
+      <a href="/docs" target="_blank">API</a>
+    </div>
+    <div class="spacer"></div>
+    <a class="pill-btn" href="app.html">Buka app</a>
+  </nav>
+
+  <div class="copy">
+    <h1>Temukan rute &amp; titik ngecas dalam hitungan detik</h1>
+    <p class="lede">Pilih mobil listrikmu, tentukan asal dan tujuan. SPKLU Router menghitung rute dengan berhenti paling sedikit di <span id="nSites">861</span> SPKLU DC se-Indonesia.</p>
+    <a class="cta" href="app.html#route">Mulai rencanakan rute</a>
+    <ul class="checks">
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="#111318" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Rute dengan berhenti paling sedikit</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="#111318" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Range otomatis dari <span id="nCars">42</span> mobil listrik</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="#111318" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Deteksi SPKLU titik rawan jaringan</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="#111318" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Ditenagai Neo4j + Graph Data Science</li>
+    </ul>
   </div>
 
-  <!-- RUTE -->
-  <section id="tab-route" class="active">
-    <label>Asal</label>
-    <input id="fromSearch" list="stationList" placeholder="ketik nama SPKLU / kota…">
-    <label>Tujuan</label>
-    <input id="toSearch" list="stationList" placeholder="ketik nama SPKLU / kota…">
-    <datalist id="stationList"></datalist>
-    <div class="chips" id="presets"></div>
-    <div class="row">
-      <div><label>Range mobil (km)</label><input id="range" type="number" value="300" min="50" max="480" step="10"></div>
-      <div><label>Metode</label>
-        <select id="method"><option value="auto">auto (GDS)</option><option value="cypher">cypher (Q3)</option></select></div>
+  <div class="scene">
+    <div class="road"><div class="lane"></div>
+      <div class="navdot"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 1.5 13.5 14 8 11 2.5 14Z"/></svg></div>
+      <div class="car" id="heroCar"></div>
     </div>
-    <button class="btn" id="btnFewest">Rute paling sedikit berhenti</button>
-    <div class="row">
-      <button class="btn secondary" id="btnCompare">Bandingkan vs Dijkstra</button>
-      <button class="btn secondary" id="btnSweep">Sweep range (RQ2)</button>
-    </div>
-    <div id="routeOut"></div>
-  </section>
+    <div class="trees" id="trees"></div>
 
-  <!-- TITIK RAWAN -->
-  <section id="tab-critical">
-    <div class="row">
-      <div><label>Range mobil (km)</label><input id="critRange" type="number" value="250" min="50" max="480" step="10"></div>
-      <div><label>Scope</label><select id="critScope"><option value="main">jaringan utama</option><option value="all">semua komponen</option></select></div>
-    </div>
-    <button class="btn" id="btnCritical">Cari titik rawan</button>
-    <div class="row">
-      <button class="btn secondary" id="btnBetween">Top betweenness</button>
-      <button class="btn secondary" id="btnCritSweep">Tabel 2 (sweep)</button>
-    </div>
-    <p class="muted">Klik baris / marker di peta → "Tutup SPKLU ini" untuk uji hapus.</p>
-    <div id="critOut"></div>
-  </section>
+    <a class="card" id="siteCard" href="app.html#route">
+      <div class="inner">
+        <span class="badge" id="cKw">60 kW</span>
+        <h3 id="cName">PLN ULP Lubuk Linggau</h3>
+        <div class="addr" id="cAddr">Kota Lubuk Linggau, Sumatera Selatan</div>
+        <div class="usage" id="cUsage"><b>4 SPKLU</b> terjangkau dari sini dengan sekali ngecas.</div>
+        <div class="metric">
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            Daya pengisian <span class="lvl" id="cPowLvl" style="color:#16a34a"><i></i><i></i><i></i> TINGGI</span>
+          </div>
+          <div class="sub" id="cPowSub">60 kW · DC rapid</div>
+        </div>
+        <div class="metric">
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 7.5 15.5 16.5M9 6h6"/></svg>
+            Peran di jaringan <span class="lvl" id="cRoleLvl" style="color:#dc2626"><i></i><i></i><i></i> KRITIS</span>
+          </div>
+          <div class="sub" id="cRoleSub">78 SPKLU terputus jika lokasi ini tutup</div>
+        </div>
+      </div>
+      <div class="more"><span>Lihat rute</span><span>›</span></div>
+    </a>
+  </div>
+</section>
 
-  <!-- KOMPONEN -->
-  <section id="tab-comp">
-    <label>Range mobil (km)</label>
-    <input id="compRange" type="number" value="250" min="50" max="480" step="10">
-    <button class="btn" id="btnComp">Warnai komponen terhubung</button>
-    <div id="compOut"></div>
-  </section>
+<section class="fleet">
+  <h2>Mobilmu, range-nya kami yang hitung</h2>
+  <p>Pilih dari mobil listrik yang dijual di Indonesia. Klaim range pabrikan (NEDC, CLTC, WLTP) dikonversi ke estimasi realistis, lalu dipakai untuk mencari rute.</p>
+  <div class="grid" id="fleet"></div>
+  <div class="stats">
+    <div><b id="sSites">861</b><span>lokasi SPKLU DC</span></div>
+    <div><b id="sRel">115.650</b><span>relasi REACHABLE di Neo4j</span></div>
+    <div><b id="sCars">42</b><span>varian mobil listrik</span></div>
+    <div><b id="sProv">34</b><span>provinsi</span></div>
+  </div>
+</section>
 
-  <!-- RAW -->
-  <section id="tab-raw">
-    <p class="muted">Request & respons terakhir dari backend:</p>
-    <div id="lastUrl" class="muted"></div>
-    <pre id="lastJson">-</pre>
-    <p class="muted">Dokumentasi lengkap: <a href="/docs" target="_blank">/docs (Swagger)</a></p>
-  </section>
-</aside>
-<div id="map"></div>
+<footer><span>SPKLU Router · Final Project RSBP · Neo4j</span><a href="tester.html">API tester</a></footer>
 
 <script>
-const API = (new URLSearchParams(location.search).get('api')) || (location.origin + '/api');
-const $ = (id) => document.getElementById(id);
-const fmt = (n) => n == null ? '-' : Number(n).toLocaleString('id-ID');
+const API = location.origin + '/api';
+const get = (p) => fetch(API + p).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const fmt = (n) => Number(n).toLocaleString('id-ID');
 
-async function api(path, params = {}) {
-  const qs = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) (Array.isArray(v) ? v : [v]).forEach(x => qs.append(k, x));
-  const url = `${API}${path}${qs.toString() ? '?' + qs : ''}`;
-  $('lastUrl').textContent = 'GET ' + url;
-  const res = await fetch(url);
-  const body = await res.json();
-  $('lastJson').textContent = JSON.stringify(body, null, 2).slice(0, 20000);
-  if (!res.ok) throw new Error(body.detail ? JSON.stringify(body.detail) : res.statusText);
-  return body;
+document.getElementById('heroCar').innerHTML = CarArt.top('white');
+
+// pepohonan: posisi acak tapi deterministik
+(function trees() {
+  const el = document.getElementById('trees');
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  // tiap kanopi = kumpulan gumpalan kecil (salju di atas daun), bukan satu bola besar
+  for (let c = 0; c < 16; c++) {
+    const cx = -8 + rnd() * 100, cy = -6 + rnd() * 106, spread = 5 + rnd() * 7;
+    for (let i = 0; i < 9; i++) {
+      const s = 34 + rnd() * 70, t = document.createElement('div');
+      t.className = 'tree' + (rnd() < .22 ? ' dark' : '');
+      t.style.cssText = `width:${s}px;height:${s * (0.85 + rnd() * .25)}px;left:${cx + (rnd() - .5) * spread * 2}%;top:${cy + (rnd() - .5) * spread * 1.6}%;`;
+      el.appendChild(t);
+    }
+  }
+})();
+
+// kartu SPKLU dari data asli
+const SHOWCASE = [80, 607, 233, 752, 56];
+const dots = (n) => [0, 1, 2].map(i => `<i class="${i < n ? '' : 'off'}"></i>`).join('');
+async function loadCard(siteId) {
+  const [s, reach, imp] = await Promise.all([
+    get(`/stations/${siteId}`),
+    get(`/stations/${siteId}/reachable?range_km=250`),
+    get(`/analysis/removal-impact?site_id=${siteId}&range_km=250`),
+  ]);
+  const tier = s.kw >= 100 ? ['DC ultra-rapid', 3] : s.kw >= 50 ? ['DC rapid', 2] : ['DC fast', 1];
+  const powColor = tier[1] === 3 ? '#16a34a' : tier[1] === 2 ? '#16a34a' : '#d97706';
+  const cut = imp.disconnected_count;
+  const role = cut >= 20 ? ['KRITIS', 3, '#dc2626'] : cut > 0 ? ['PENTING', 2, '#d97706'] : ['AMAN', 1, '#16a34a'];
+  return {
+    kw: `${s.kw} kW`, name: s.name.replace(/^SPKLU\s+/i, ''), addr: `${s.regency}, ${s.province}`,
+    usage: `<b>${reach.count} SPKLU</b> terjangkau dari sini dengan sekali ngecas (range 250 km).`,
+    pow: `<span style="color:${powColor}">${dots(tier[1])} ${tier[1] === 1 ? 'SEDANG' : 'TINGGI'}</span>`, powSub: `${s.kw} kW · ${tier[0]}`,
+    role: `<span style="color:${role[2]}">${dots(role[1])} ${role[0]}</span>`,
+    roleSub: cut ? `${cut} SPKLU terputus jika lokasi ini tutup` : 'Ada jalur pengganti jika lokasi ini tutup',
+    id: siteId,
+  };
 }
-function showErr(el, e) { $(el).innerHTML = `<div class="card err">${e.message}</div>`; }
-
-// ---------- peta ----------
-const map = L.map('map', { preferCanvas: true }).setView([-2.5, 117], 5);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
-const baseLayer = L.layerGroup().addTo(map);
-const overlay = L.layerGroup().addTo(map);
-let stations = [], byId = {}, markers = {};
-const kwColor = (kw) => kw >= 100 ? '#7b2cbf' : kw >= 50 ? '#2b8a3e' : '#e8590c';
-
-const legend = L.control({ position: 'bottomright' });
-legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
-legend.addTo(map);
-function setLegend(html) { $('legend').innerHTML = html; }
-const defaultLegend = `<span class="dot" style="background:#e8590c"></span>25–49 kW
-  <span class="dot" style="background:#2b8a3e"></span>50–99 kW <span class="dot" style="background:#7b2cbf"></span>≥100 kW`;
-
-function stationLabel(s) { return `${s.name} — ${s.regency} [#${s.site_id}]`; }
-function popupHtml(s) {
-  return `<b>${s.name}</b><br>${s.regency}, ${s.province}<br>${s.kw} kW · site_id ${s.site_id}<br>
-    <button onclick="setFrom(${s.site_id})">Jadi asal</button>
-    <button onclick="setTo(${s.site_id})">Jadi tujuan</button>
-    <button onclick="removal(${s.site_id})">Tutup SPKLU ini</button>`;
-}
-function resetBase() {
-  overlay.clearLayers();
-  stations.forEach(s => markers[s.site_id].setStyle({ color: kwColor(s.kw), fillColor: kwColor(s.kw), radius: 4, fillOpacity: .7 }));
-  setLegend(defaultLegend);
+async function cycle() {
+  const card = document.getElementById('siteCard');
+  let i = 0;
+  const cache = {};
+  async function show() {
+    const id = SHOWCASE[i % SHOWCASE.length]; i++;
+    try {
+      const d = cache[id] || (cache[id] = await loadCard(id));
+      card.classList.add('fade');
+      await new Promise(r => setTimeout(r, 350));
+      document.getElementById('cKw').textContent = d.kw;
+      document.getElementById('cName').textContent = d.name;
+      document.getElementById('cAddr').textContent = d.addr;
+      document.getElementById('cUsage').innerHTML = d.usage;
+      document.getElementById('cPowLvl').innerHTML = d.pow;
+      document.getElementById('cPowSub').textContent = d.powSub;
+      document.getElementById('cRoleLvl').innerHTML = d.role;
+      document.getElementById('cRoleSub').textContent = d.roleSub;
+      card.href = `app.html?to=${id}#route`;
+      card.classList.remove('fade');
+    } catch (e) { /* backend mati: biarkan kartu contoh */ }
+  }
+  await show();
+  setInterval(show, 5000);
 }
 
-async function init() {
+async function fleet() {
+  const el = document.getElementById('fleet');
   try {
-    const h = await api('/health');
-    $('status').textContent = h.status === 'ok'
-      ? `Neo4j OK · ${fmt(h.nodes)} node · ${fmt(h.relationships)} REACHABLE · engine: ${h.analytics_engine}${h.gds_version ? ' (GDS ' + h.gds_version + ')' : ''}`
-      : `Neo4j error: ${h.detail}`;
-    const data = await api('/stations');
-    stations = data.stations;
-    stations.forEach(s => {
-      byId[s.site_id] = s;
-      markers[s.site_id] = L.circleMarker([s.lat, s.lon], { radius: 4, weight: 1, color: kwColor(s.kw), fillColor: kwColor(s.kw), fillOpacity: .7 })
-        .bindPopup(() => popupHtml(s)).addTo(baseLayer);
-    });
-    $('stationList').innerHTML = stations.map(s => `<option value="${stationLabel(s).replace(/"/g, '&quot;')}">`).join('');
-    const c = await api('/cities');
-    $('presets').innerHTML = c.cities.map(x =>
-      `<button class="chip" data-id="${x.site_id}" title="${x.name}">${x.label}</button>`).join('') +
-      `<span class="muted" style="margin-left:4px">klik = asal, shift+klik = tujuan</span>`;
-    document.querySelectorAll('#presets .chip').forEach(b => b.onclick = (e) => (e.shiftKey ? setTo : setFrom)(+b.dataset.id));
-    setFrom(607); setTo(233);
-    setLegend(defaultLegend);
-  } catch (e) { $('status').innerHTML = `<span style="color:#ffd8d8">Backend tidak bisa dihubungi: ${e.message}</span>`; }
+    const d = await get('/cars');
+    // satu mobil per tipe bodi (urut kecil -> besar), tanpa model dobel
+    const ORDER = ['City car', 'Hatchback', 'Sedan', 'SUV', 'MPV'];
+    const byModel = {};
+    d.cars.forEach(c => { const k = c.brand + c.model; if (!byModel[k] || c.range_claimed_km > byModel[k].range_claimed_km) byModel[k] = c; });
+    const models = Object.values(byModel).sort((a, b) => b.range_claimed_km - a.range_claimed_km);
+    const list = [];
+    ORDER.forEach(b => { const c = models.find(m => m.body_type === b && !list.includes(m)); if (c) list.push(c); });
+    models.forEach(m => { if (list.length < 6 && !list.includes(m) && !list.some(x => x.brand === m.brand)) list.push(m); });
+    el.innerHTML = list.map(c => `<a class="fleet-item" href="app.html?car=${c.car_id}#route">
+        ${CarArt.side(c.body_type, CarArt.paintFor(c.brand))}
+        <div class="name">${c.brand} ${c.model}</div>
+        <div class="meta">${c.body_type} · ${c.range_claimed_km} km ${c.range_standard} → dipakai ${c.range_used_km} km</div></a>`).join('');
+    document.getElementById('nCars').textContent = d.count;
+    document.getElementById('sCars').textContent = d.count;
+  } catch (e) {
+    el.innerHTML = ['City car', 'Hatchback', 'Sedan', 'SUV', 'MPV', 'SUV'].map((b, i) =>
+      `<div class="fleet-item">${CarArt.side(b, ['white', 'white', 'graphite', 'yellow', 'white', 'white'][i])}<div class="name">${b}</div></div>`).join('');
+  }
 }
-
-function parseId(inputId) {
-  const m = $(inputId).value.match(/#(\d+)\]$/);
-  if (!m) throw new Error('Pilih SPKLU dari daftar saran (format "... [#id]")');
-  return +m[1];
+async function stats() {
+  try {
+    const h = await get('/health'); const s = await get('/stats');
+    document.getElementById('nSites').textContent = fmt(h.nodes);
+    document.getElementById('sSites').textContent = fmt(h.nodes);
+    document.getElementById('sRel').textContent = fmt(h.relationships);
+    document.getElementById('sProv').textContent = s.provinces;
+  } catch (e) {}
 }
-window.setFrom = (id) => { $('fromSearch').value = stationLabel(byId[id]); };
-window.setTo = (id) => { $('toSearch').value = stationLabel(byId[id]); };
-
-// ---------- rute ----------
-function drawRoute(route, color = '#1f4e79', dash = null) {
-  if (!route.found) return;
-  const pts = route.path.map(p => [p.lat, p.lon]);
-  L.polyline(pts, { color, weight: 4, dashArray: dash }).addTo(overlay);
-  route.path.forEach(p => L.circleMarker([p.lat, p.lon], {
-    radius: p.role === 'stop' ? 6 : 8, color: '#fff', weight: 2,
-    fillColor: p.role === 'stop' ? '#f59f00' : color, fillOpacity: 1
-  }).bindPopup(() => popupHtml(byId[p.site_id])).addTo(overlay));
-}
-function routeCard(r, title) {
-  if (!r.found) return `<div class="card"><b>${title}</b><div class="err">${r.message}</div></div>`;
-  return `<div class="card"><b>${title}</b> <span class="muted">(${r.engine})</span>
-    <div class="big">${r.stops}× berhenti · ${fmt(r.total_km)} km</div>
-    <div class="muted">range ${r.range_km} km → lompatan maks ${r.max_hop_km} km</div>
-    <ol class="path" start="0">${r.path.map(p =>
-      `<li>${p.name} <span class="muted">${p.leg_km ? '+' + p.leg_km + ' km' : ''}</span></li>`).join('')}</ol></div>`;
-}
-function routeParams() { return { from: parseId('fromSearch'), to: parseId('toSearch'), range_km: +$('range').value }; }
-
-$('btnFewest').onclick = async () => {
-  try {
-    resetBase();
-    const r = await api('/routes/fewest-stops', { ...routeParams(), method: $('method').value });
-    drawRoute(r);
-    if (r.found) map.fitBounds(r.path.map(p => [p.lat, p.lon]), { padding: [40, 40] });
-    $('routeOut').innerHTML = routeCard(r, 'Paling sedikit berhenti');
-  } catch (e) { showErr('routeOut', e); }
-};
-$('btnCompare').onclick = async () => {
-  try {
-    resetBase();
-    const r = await api('/routes/compare', routeParams());
-    drawRoute(r.shortest_distance, '#c2255c', '6 6');
-    drawRoute(r.fewest_stops, '#1f4e79');
-    if (r.fewest_stops.found) map.fitBounds(r.fewest_stops.path.map(p => [p.lat, p.lon]), { padding: [40, 40] });
-    setLegend(`<span class="dot" style="background:#1f4e79"></span>paling sedikit berhenti<br>
-      <span class="dot" style="background:#c2255c"></span>jarak terpendek (Dijkstra)`);
-    const d = r.difference;
-    $('routeOut').innerHTML = (d ? `<div class="card">Rute paling sedikit berhenti <b>+${d.extra_km_for_fewest_stops} km</b>
-      tetapi hemat <b>${d.stops_saved}×</b> berhenti.</div>` : '') +
-      routeCard(r.fewest_stops, 'Paling sedikit berhenti') + routeCard(r.shortest_distance, 'Jarak terpendek (Dijkstra)');
-  } catch (e) { showErr('routeOut', e); }
-};
-$('btnSweep').onclick = async () => {
-  try {
-    const p = routeParams();
-    const r = await api('/routes/range-sweep', { from: p.from, to: p.to });
-    $('routeOut').innerHTML = `<div class="card"><b>Range vs jumlah berhenti</b>
-      <div class="muted">Range minimum yang bisa ditempuh: <b>${r.min_feasible_range_km ?? 'tidak ada'} km</b></div>
-      <table><tr><th>Range</th><th class="num">Berhenti</th><th class="num">Total km</th></tr>
-      ${r.results.map(x => `<tr class="click" onclick="$('range').value=${x.range_km};$('btnFewest').click()">
-        <td>${x.range_km} km</td><td class="num">${x.found ? x.stops + '×' : 'tidak bisa'}</td>
-        <td class="num">${fmt(x.total_km)}</td></tr>`).join('')}</table>
-      <div class="muted">klik baris untuk menggambar rutenya</div></div>`;
-  } catch (e) { showErr('routeOut', e); }
-};
-
-// ---------- titik rawan ----------
-window.removal = async (siteId, range) => {
-  range = range || +$('critRange').value;
-  try {
-    resetBase();
-    document.querySelector('[data-tab=critical]').click();
-    const r = await api('/analysis/removal-impact', { site_id: siteId, range_km: range });
-    const cut = new Set(r.disconnected_stations.map(s => s.site_id));
-    stations.forEach(s => markers[s.site_id].setStyle(cut.has(s.site_id)
-      ? { color: '#e8590c', fillColor: '#e8590c', radius: 5, fillOpacity: .9 }
-      : { color: '#9aa5b1', fillColor: '#9aa5b1', radius: 3, fillOpacity: .4 }));
-    const rm = r.removed;
-    L.marker([rm.lat, rm.lon], { icon: L.divIcon({ html: '<b style="color:#d00;font-size:22px">✕</b>', className: '', iconSize: [20, 20], iconAnchor: [8, 14] }) }).addTo(overlay);
-    setLegend(`<span class="dot" style="background:#e8590c"></span>terputus · <b style="color:#d00">✕</b> SPKLU ditutup`);
-    map.fitBounds([[rm.lat, rm.lon], ...r.disconnected_stations.map(s => [s.lat, s.lon])], { padding: [40, 40], maxZoom: 8 });
-    $('critOut').innerHTML = `<div class="card"><b>Uji hapus: ${rm.name}</b> <span class="muted">(range ${r.range_km} km)</span>
-      <div class="big">${r.disconnected_count} SPKLU terputus</div>
-      <div class="muted">Komponen terbesar: ${r.largest_component_before} → ${r.largest_component_after}</div>
-      <table>${Object.entries(r.affected_provinces).map(([p, n]) => `<tr><td>${p}</td><td class="num">${n}</td></tr>`).join('')}</table></div>`;
-  } catch (e) { showErr('critOut', e); }
-};
-$('btnCritical').onclick = async () => {
-  try {
-    resetBase();
-    $('critOut').innerHTML = '<div class="card muted">Menghitung (uji hapus tiap kandidat)…</div>';
-    const range = +$('critRange').value;
-    const r = await api('/analysis/critical-points', { range_km: range, scope: $('critScope').value });
-    r.critical_points.forEach(c => markers[c.site_id].setStyle({ color: '#d00', fillColor: '#d00', radius: 9, fillOpacity: .9 }));
-    $('critOut').innerHTML = `<div class="card"><b>Titik rawan · range ${range} km</b>
-      <div class="muted">${r.method}; ${r.candidates_tested} kandidat diuji; komponen terbesar ${r.largest_component}</div>
-      ${r.critical_points.length ? `<table><tr><th>SPKLU</th><th class="num">Terputus</th></tr>
-      ${r.critical_points.map(c => `<tr class="click" onclick="removal(${c.site_id}, ${range})"><td>${c.name}<br><span class="muted">${c.province}</span></td>
-      <td class="num">${c.disconnected_count}</td></tr>`).join('')}</table>` : '<div>Tidak ada titik rawan.</div>'}</div>`;
-  } catch (e) { showErr('critOut', e); }
-};
-$('btnBetween').onclick = async () => {
-  try {
-    resetBase();
-    const range = +$('critRange').value;
-    const r = await api('/analysis/betweenness', { range_km: range, limit: 10 });
-    const max = r.top[0]?.score_normalized || 1;
-    r.top.forEach(t => markers[t.site_id].setStyle({ color: '#c92a2a', fillColor: '#c92a2a', radius: 4 + 10 * t.score_normalized / max, fillOpacity: .8 }));
-    $('critOut').innerHTML = `<div class="card"><b>Top betweenness · range ${range} km</b> <span class="muted">(${r.engine})</span>
-      <table><tr><th>#</th><th>SPKLU</th><th class="num">Skor (0–1)</th></tr>
-      ${r.top.map(t => `<tr class="click" onclick="removal(${t.site_id}, ${range})"><td>${t.rank}</td><td>${t.name}</td>
-      <td class="num">${t.score_normalized.toFixed(3)}</td></tr>`).join('')}</table></div>`;
-  } catch (e) { showErr('critOut', e); }
-};
-$('btnCritSweep').onclick = async () => {
-  try {
-    $('critOut').innerHTML = '<div class="card muted">Menghitung semua range… (bisa ±20 detik pertama kali)</div>';
-    const r = await api('/analysis/critical-points/sweep', { scope: $('critScope').value });
-    $('critOut').innerHTML = `<div class="card"><b>Titik rawan per range (Tabel 2)</b>
-      <table><tr><th>Range</th><th class="num">Komp. terbesar</th><th>Titik rawan (terputus)</th></tr>
-      ${r.results.map(x => `<tr><td>${x.range_km}</td><td class="num">${x.largest_component}</td>
-      <td>${x.critical_points.map(c => `<a href="#" onclick="removal(${c.site_id}, ${x.range_km});return false">${c.name.replace('SPKLU PLN ', '')}</a> (${c.disconnected_count})`).join(', ') || 'Tidak ada'}</td></tr>`).join('')}
-      </table></div>`;
-  } catch (e) { showErr('critOut', e); }
-};
-
-// ---------- komponen ----------
-const palette = ['#1f4e79', '#e8590c', '#2b8a3e', '#7b2cbf', '#c2255c', '#0b7285', '#f59f00', '#5c940d', '#862e9c', '#495057'];
-$('btnComp').onclick = async () => {
-  try {
-    resetBase();
-    const range = +$('compRange').value;
-    const r = await api('/analysis/components', { range_km: range, top: 10, include_station_map: true });
-    stations.forEach(s => {
-      const c = r.station_component[s.site_id];
-      const col = c < palette.length ? palette[c] : '#adb5bd';
-      markers[s.site_id].setStyle({ color: col, fillColor: col, radius: c === 0 ? 4 : 5, fillOpacity: .85 });
-    });
-    setLegend(r.components.slice(0, 6).map(c => `<span class="dot" style="background:${palette[c.component]}"></span>${c.size} SPKLU`).join('<br>'));
-    $('compOut').innerHTML = `<div class="card"><b>Range ${range} km</b> <span class="muted">(${r.engine})</span>
-      <div class="big">${r.component_count} komponen</div>
-      <div class="muted">terbesar ${r.largest_component} SPKLU · terisolasi ${r.isolated_stations}</div>
-      <table><tr><th></th><th class="num">Ukuran</th><th>Provinsi utama</th></tr>
-      ${r.components.map(c => `<tr><td><span class="dot" style="background:${palette[c.component] || '#adb5bd'}"></span></td>
-      <td class="num">${c.size}</td><td>${c.provinces.slice(0, 3).join(', ')}</td></tr>`).join('')}</table></div>`;
-  } catch (e) { showErr('compOut', e); }
-};
-
-// ---------- tabs ----------
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
-  document.querySelectorAll('aside section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab));
-});
-
-init();
+cycle(); fleet(); stats();
 </script>
 </body>
 </html>

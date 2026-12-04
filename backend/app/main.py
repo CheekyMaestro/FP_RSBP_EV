@@ -17,7 +17,7 @@ from neo4j.exceptions import AuthError, ServiceUnavailable
 from . import db
 from .config import settings
 from .graph_engine import StationNotFound
-from .routers import analysis, meta, routes, stations
+from .routers import analysis, cars, graph, meta, routes, stations
 
 log = logging.getLogger("spklu")
 
@@ -38,10 +38,12 @@ app = FastAPI(
     description=(
         "Backend Final Project RSBP: analisis jaringan SPKLU DC Indonesia dengan Neo4j.\n\n"
         "- **Routes**: rute paling sedikit berhenti & jarak terpendek per range mobil (RQ1, RQ2)\n"
-        "- **Analysis**: betweenness, komponen terhubung, uji hapus, titik rawan (RQ3)\n\n"
+        "- **Analysis**: betweenness, komponen terhubung, uji hapus, titik rawan (RQ3)\n"
+        "- **Cars**: mobil listrik Indonesia; `car_id` bisa dipakai menggantikan `range_km`\n"
+        "- **Graph view**: data `{nodes, edges}` untuk tampilan graf ala Neo4j Browser + Cypher console\n\n"
         "Semua `range_km` = range mobil; lompatan aman = 80% range."
     ),
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
 )
 
@@ -71,7 +73,7 @@ async def neo4j_auth(_: Request, exc: AuthError):
     return JSONResponse(status_code=503, content={"detail": "Login Neo4j gagal: cek NEO4J_USER / NEO4J_PASSWORD di .env"})
 
 
-for r in (meta.router, stations.router, routes.router, analysis.router):
+for r in (meta.router, stations.router, cars.router, routes.router, analysis.router, graph.router):
     app.include_router(r, prefix="/api")
 
 if settings.frontend_dir.exists():
