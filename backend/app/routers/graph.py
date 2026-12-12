@@ -54,9 +54,11 @@ def region(
     range_km: int | None = RANGE_Q, car_id: str | None = CAR_Q, range_basis: str = BASIS_Q,
     max_edges: int = Query(3000, ge=1, le=20000),
     highlight: bool = Query(True),
+    edges: str = Query("backbone", pattern="^(backbone|all)$",
+                       description="backbone = ringkas (minimum spanning forest + 2 tetangga terdekat), all = semua relasi"),
 ):
     rng, car = resolve_range(range_km, car_id, range_basis, 250)
-    g = gv.region(provinces, rng, max_edges, highlight)
+    g = gv.region(provinces, rng, max_edges, highlight, edges)
     g["meta"]["car"] = car
     return g
 

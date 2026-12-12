@@ -78,7 +78,7 @@ async function autoGraph() {
     $('graphInfo').innerHTML = '<span class="spinner"></span>Memuat skema graf…';
     try {
       renderGraph(await api('/graph/schema'), { schema: true, key: 'schema',
-        title: 'Belum ada rute — cari rute dulu, lalu tombol Graf menampilkan rutenya. Ini skema graf (db.schema.visualization)' });
+        title: 'Belum ada rute — cari rute dulu, lalu tombol Graf menampilkan rutenya. Ini skema knowledge graph' });
     } catch (e) { $('graphInfo').innerHTML = errHtml(e); }
   }
 }
@@ -521,9 +521,17 @@ function renderSaved() {
 // =====================================================================
 // titik rawan & komponen
 // =====================================================================
-let scope = 'main';
+let scope = 'main', lastCrit = null;
+const SCOPE_HINT = {
+  main: 'Hanya SPKLU di jaringan terbesar (Jawa–Bali–Sumatra). Berlaku untuk <b>Cari titik rawan</b> dan <b>Tabel per range</b>.',
+  all: 'Juga SPKLU di jaringan lain yang terpisah (mis. Sulawesi, Sumatra utara pada range kecil). Berlaku untuk <b>Cari titik rawan</b> dan <b>Tabel per range</b>.',
+};
+const scopeName = () => scope === 'main' ? 'jaringan utama' : 'semua komponen';
 document.querySelectorAll('#scopeSeg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#scopeSeg button').forEach(x => x.classList.toggle('active', x === b)); scope = b.dataset.v;
+  $('scopeHint').innerHTML = SCOPE_HINT[scope];
+  if (lastCrit === 'crit') $('critBtn').click();          // hasil langsung ikut cakupan baru
+  else if (lastCrit === 'sweep') $('critSweepBtn').click();
 });
 function critParams(range) {
   if (range) return { range_km: range };
@@ -554,10 +562,11 @@ $('critBtn').onclick = async () => {
   try {
     setMode('map'); resetBase(); renderTray(null);
     $('critOut').innerHTML = loading('Menguji hapus setiap kandidat…');
+    lastCrit = 'crit';
     const r = await api('/analysis/critical-points', { ...critParams(), scope });
     r.critical_points.forEach(c => S.markers[c.site_id].setStyle({ fillColor: '#e5484d', radius: 10, fillOpacity: .95 }));
     $('critOut').innerHTML = warnHtml(r.car?.warnings) + `<div class="box"><div class="muted">${esc(r.method)} · ${r.candidates_tested} kandidat · komponen terbesar ${r.largest_component}</div>
-      <div class="big">${r.critical_points.length} titik rawan</div><div class="muted">range ${r.range_km} km${r.car ? ' · ' + esc(r.car.name) : ''}</div></div>
+      <div class="big">${r.critical_points.length} titik rawan</div><div class="muted">range ${r.range_km} km${r.car ? ' · ' + esc(r.car.name) : ''} · cakupan <b>${scopeName()}</b></div></div>
       <div class="list">${r.critical_points.map(c => `<div class="li" onclick="removal(${c.site_id}, ${r.range_km})">
         <span class="ic" style="background:#fdecec;color:#e5484d">⚠</span>
         <div><div class="t">${esc(c.name)}</div><div class="s">${esc(c.province)}</div></div>
@@ -567,10 +576,11 @@ $('critBtn').onclick = async () => {
 $('betwBtn').onclick = async () => {
   try {
     setMode('map'); resetBase(); renderTray(null);
+    lastCrit = null;
     const r = await api('/analysis/betweenness', { ...critParams(), limit: 10 });
     const max = r.top[0]?.score_normalized || 1;
     r.top.forEach(t => S.markers[t.site_id].setStyle({ fillColor: '#5b4cf0', radius: 4 + 10 * t.score_normalized / max, fillOpacity: .9 }));
-    $('critOut').innerHTML = `<div class="box"><div class="muted">Top betweenness · range ${r.range_km} km · ${r.engine}</div>
+    $('critOut').innerHTML = `<div class="box"><div class="muted">Top betweenness · range ${r.range_km} km · ${r.engine} · seluruh graf (tidak dipengaruhi cakupan)</div>
       <table>${r.top.map(t => `<tr class="click" onclick="removal(${t.site_id}, ${r.range_km})"><td>${t.rank}</td>
         <td>${esc(t.name)}<div class="bar"><i style="width:${t.score_normalized / max * 100}%"></i></div></td>
         <td class="num">${t.score_normalized.toFixed(3)}</td></tr>`).join('')}</table></div>`;
@@ -579,8 +589,9 @@ $('betwBtn').onclick = async () => {
 $('critSweepBtn').onclick = async () => {
   try {
     $('critOut').innerHTML = loading('Menghitung semua range… (±20 detik pertama kali)');
+    lastCrit = 'sweep';
     const r = await api('/analysis/critical-points/sweep', { scope });
-    $('critOut').innerHTML = `<div class="box"><div class="muted">Titik rawan per range (Tabel 2 report)</div>
+    $('critOut').innerHTML = `<div class="box"><div class="muted">Titik rawan per range · cakupan <b>${scopeName()}</b></div>
       <table><tr><th>Range</th><th class="num">Komp.</th><th>Titik rawan</th></tr>
       ${r.results.map(x => `<tr><td>${x.range_km}</td><td class="num">${x.largest_component}</td>
         <td>${x.critical_points.map(c => `<a href="#" onclick="removal(${c.site_id}, ${x.range_km});return false">${esc(c.name.replace(/^SPKLU\s+(PLN\s+)?/i, ''))}</a> (${c.disconnected_count})`).join(', ') || 'Tidak ada'}</td></tr>`).join('')}
@@ -588,19 +599,32 @@ $('critSweepBtn').onclick = async () => {
   } catch (e) { $('critOut').innerHTML = errHtml(e); }
 };
 
+let compMap = {};
+window.focusComp = (id, el) => {
+  const pts = [];
+  S.stations.forEach(s => {
+    const c = compMap[s.site_id], on = c === id, m = S.markers[s.site_id];
+    m.setStyle(on ? { fillColor: PALETTE[c] || '#cfd5df', radius: 7, fillOpacity: 1 }
+                  : { fillColor: c < PALETTE.length ? PALETTE[c] : '#cfd5df', radius: 3, fillOpacity: .3 });
+    if (on) { m.bringToFront(); pts.push(m.getLatLng()); }
+  });
+  document.querySelectorAll('#compOut .li').forEach(x => x.classList.toggle('active', x === el));
+  if (pts.length) map.flyToBounds(L.latLngBounds(pts), { padding: [70, 70], maxZoom: 9, duration: .8 });
+};
 const PALETTE = ['#5b4cf0', '#ff7a1a', '#16a34a', '#e5484d', '#0ea5e9', '#a855f7', '#f59e0b', '#14b8a6', '#ec4899', '#64748b'];
 $('compBtn').onclick = async () => {
   try {
     setMode('map'); resetBase(); renderTray(null);
     const range = +$('compRange').value;
     const r = await api('/analysis/components', { range_km: range, top: 10, include_station_map: true });
+    compMap = r.station_component; $('compHint').style.display = '';
     S.stations.forEach(s => {
       const c = r.station_component[s.site_id];
       S.markers[s.site_id].setStyle({ fillColor: c < PALETTE.length ? PALETTE[c] : '#cfd5df', radius: c === 0 ? 4 : 6, fillOpacity: .95 });
     });
     $('compOut').innerHTML = `<div class="box"><div class="muted">Range ${range} km · ${r.engine}</div>
       <div class="big">${r.component_count} komponen</div><div class="muted">terbesar ${r.largest_component} SPKLU · terisolasi ${r.isolated_stations}</div></div>
-      <div class="list">${r.components.map(c => `<div class="li"><span class="ic" style="background:${PALETTE[c.component] || '#cfd5df'}"></span>
+      <div class="list">${r.components.map(c => `<div class="li" title="Zoom ke komponen ini" onclick="focusComp(${c.component}, this)"><span class="ic" style="background:${PALETTE[c.component] || '#cfd5df'}"></span>
         <div><div class="t">${c.size} SPKLU</div><div class="s">${esc(c.provinces.slice(0, 3).join(', '))}</div></div></div>`).join('')}</div>`;
   } catch (e) { $('compOut').innerHTML = errHtml(e); }
 };
@@ -648,19 +672,20 @@ function edgeStyle(e, n, o) {
     label: o.schema ? `${e.type}\n(${fmt(e.properties.count)})` : (showLabel && e.properties.km != null ? `${e.properties.km} km` : undefined),
     color: { color, highlight: '#1d2230', opacity: f.in_path === false ? .5 : .85 },
     arrows: (e.type === 'MADE_BY' || o.schema || o.cypher) ? { to: { enabled: true, scaleFactor: .5 } } : undefined,
-    font: { size: 9, color: '#52606d', strokeWidth: 3, strokeColor: '#fff', align: 'middle' },
+    font: { size: o.schema ? 13 : 9, color: '#52606d', strokeWidth: 3, strokeColor: '#fff', align: 'middle' },
     smooth: o.schema ? { type: 'curvedCW', roundness: .4 } : false,
   };
 }
 function renderGraph(g, o = {}) {
   setMode('graph');
   S.graphKey = o.key || 'other';
+  S.graphData = g;
   const nodes = new vis.DataSet(g.nodes.map(n => nodeStyle(n, o)));
   const edges = new vis.DataSet(g.edges.map(e => edgeStyle(e, g.edges.length, o)));
   if (network) network.destroy();
   network = new vis.Network($('graph'), { nodes, edges }, {
     physics: o.geo ? false : { solver: 'forceAtlas2Based', stabilization: { iterations: g.nodes.length > 150 ? 250 : 150 },
-      forceAtlas2Based: { gravitationalConstant: -60, springLength: o.schema ? 220 : 110, avoidOverlap: .3 } },
+      forceAtlas2Based: { gravitationalConstant: o.schema ? -60 : -90, springLength: o.schema ? 220 : 130, springConstant: .06, avoidOverlap: .6 } },
     interaction: { hover: true, multiselect: true },
   });
   network.on('click', (p) => {
@@ -675,15 +700,64 @@ function renderGraph(g, o = {}) {
   network.once('stabilizationIterationsDone', () => network.fit({ animation: { duration: 400 } }));
   if (o.geo) setTimeout(() => network.fit(), 50);
   const labels = {}, rels = {};
-  g.nodes.forEach(n => labels[n.labels[0]] = (labels[n.labels[0]] || 0) + 1);
-  g.edges.forEach(e => rels[e.type] = (rels[e.type] || 0) + 1);
+  const cnt = (x) => o.schema ? (x.properties.count || 0) : 1;   // skema: jumlah asli di database
+  g.nodes.forEach(n => labels[n.labels[0]] = (labels[n.labels[0]] || 0) + cnt(n));
+  g.edges.forEach(e => rels[e.type] = (rels[e.type] || 0) + cnt(e));
   $('graphInfo').innerHTML = `${o.title ? `<b>${o.title}</b><br>` : ''}
-    ${Object.entries(labels).map(([l, c]) => `<span class="pill" style="background:${NEO[l] || NEO.other}">${l} (${c})</span>`).join('')}
-    ${Object.entries(rels).map(([t, c]) => `<span class="pill" style="background:#A5ABB6">${t} (${c})</span>`).join('')}
+    ${Object.entries(labels).map(([l, c]) => `<button class="pill click" title="Lihat semua node :${l}" onclick="pillList('node','${l}')" style="background:${NEO[l] || NEO.other}">${l} (${fmt(c)})</button>`).join('')}
+    ${Object.entries(rels).map(([t, c]) => `<button class="pill click" title="Lihat semua relasi :${t}" onclick="pillList('rel','${t}')" style="background:#7d8594">${t} (${fmt(c)})</button>`).join('')}
     ${g.meta.truncated ? '<br><span style="color:#e5484d">relasi dipotong (max_edges)</span>' : ''}`;
   $('graphLegend').innerHTML = o.legend || `<span class="dot" style="background:${NEO.Station}"></span>Station
     <span class="dot" style="background:${NEO.Car}"></span>Car <span class="dot" style="background:${NEO.Brand}"></span>Brand`;
 }
+// klik badge label/relasi -> tabel (ala tab "Table" di Neo4j Browser)
+window.pillList = (kind, name) => {
+  const g = S.graphData; if (!g || !network) return;
+  if (g.meta.view === 'schema') {
+    const item = kind === 'node' ? g.nodes.find(n => n.id === name) : g.edges.find(e => e.id === name);
+    if (!item) return;
+    if (kind === 'node') network.selectNodes([item.id]); else network.setSelection({ nodes: [item.from, item.to], edges: [item.id] });
+    $('inspector').innerHTML = `<div class="head" style="background:${kind === 'node' ? (NEO[name] || NEO.other) : '#7d8594'}"><span>:${name} · ${fmt(item.properties.count)} ${kind === 'node' ? 'node' : 'relasi'}</span>
+      <button onclick="$('inspector').style.display='none'">×</button></div>
+      <div class="muted" style="padding:6px 12px 0">Properti yang disimpan:</div>
+      <table class="plist">${item.properties.keys.map(k => `<tr><td><code>${esc(k)}</code></td></tr>`).join('') || '<tr><td class="muted">tanpa properti</td></tr>'}</table>`;
+    $('inspector').style.display = 'block';
+    return;
+  }
+  const byId = Object.fromEntries(g.nodes.map(n => [n.id, n]));
+  const cap = (n) => esc(n ? shortCap(n) : '?');
+  let rows, head;
+  if (kind === 'node') {
+    const list = g.nodes.filter(n => n.labels[0] === name)
+      .sort((a, b) => String(a.caption).localeCompare(String(b.caption)));
+    head = `:${name} · ${list.length} node`;
+    rows = list.map(n => `<tr class="click" onclick="focusGraph('n','${n.id}')"><td>${cap(n)}</td>
+      <td class="num">${n.properties.kw != null ? n.properties.kw + ' kW' : esc(n.properties.province || n.properties.brand || '')}</td></tr>`).join('');
+  } else {
+    const list = g.edges.filter(e => e.type === name)
+      .sort((a, b) => (b.properties.km ?? 0) - (a.properties.km ?? 0));
+    head = `:${name} · ${list.length} relasi`;
+    rows = list.map(e => `<tr class="click" onclick="focusGraph('e','${e.id}')"><td>${cap(byId[e.from])} — ${cap(byId[e.to])}</td>
+      <td class="num">${e.properties.km != null ? e.properties.km + ' km' : ''}</td></tr>`).join('');
+  }
+  const color = kind === 'node' ? (NEO[name] || NEO.other) : '#7d8594';
+  $('inspector').innerHTML = `<div class="head" style="background:${color}"><span>${head}</span>
+    <button onclick="$('inspector').style.display='none'">×</button></div>
+    <div class="muted" style="padding:6px 12px 0">${kind === 'rel' ? 'Urut dari km terjauh. ' : ''}Klik baris untuk menyorot di graf.</div><table class="plist">${rows}</table>`;
+  $('inspector').style.display = 'block';
+};
+window.focusGraph = (t, id) => {
+  if (!network) return;
+  const g = S.graphData, key = isNaN(id) ? id : (g.nodes.some(n => n.id === id) || g.edges.some(e => e.id === id) ? id : +id);
+  if (t === 'n') {
+    network.selectNodes([key]);
+    network.focus(key, { scale: 1.4, animation: { duration: 500 } });
+  } else {
+    const e = g.edges.find(x => String(x.id) === String(id)); if (!e) return;
+    network.setSelection({ nodes: [e.from, e.to], edges: [e.id] }, { highlightEdges: false });
+    network.fit({ nodes: [e.from, e.to], animation: { duration: 500 }, maxZoomLevel: 1.6 });
+  }
+};
 function inspectNode(n) {
   if (!n) return;
   const color = NEO[n.labels[0]] || NEO.other, p = n.properties;
@@ -711,7 +785,11 @@ function selectSub(id) {
   document.querySelectorAll('#gModes button').forEach(b => b.classList.toggle('active', b.dataset.sub === id));
   document.querySelectorAll('.gsub').forEach(s => s.hidden = s.id !== id);
 }
-document.querySelectorAll('#gModes button').forEach(b => b.onclick = () => selectSub(b.dataset.sub));
+document.querySelectorAll('#gModes button').forEach(b => b.onclick = () => {
+  selectSub(b.dataset.sub);
+  $('graphOut').innerHTML = ''; $('inspector').style.display = 'none';   // jangan tampilkan sisa hasil tab lain
+  if (b.dataset.sub === 'g-schema') $('schemaBtn').click();               // skema cukup satu klik
+});
 
 window.egoGraph = async (siteId, range) => {
   try {
@@ -742,15 +820,25 @@ window.removalGraph = async (siteId, range) => {
 };
 $('egoBtn').onclick = () => { try { egoGraph(parseId('egoIn')); } catch (e) { $('graphOut').innerHTML = errHtml(e); } };
 $('remBtn').onclick = () => { try { removalGraph(parseId('remIn')); } catch (e) { $('graphOut').innerHTML = errHtml(e); } };
+let regionEdges = 'backbone';
+const REGION_HINT = {
+  backbone: 'Hanya relasi terpendek yang menjaga keterhubungan + 2 tetangga terdekat per SPKLU. Komponen dan titik rawan tetap sama dengan graf penuh.',
+  all: 'Semua relasi :REACHABLE (bisa ribuan dan padat untuk range besar; maksimal 3000 ditampilkan).',
+};
+document.querySelectorAll('#regionEdgesSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#regionEdgesSeg button').forEach(x => x.classList.toggle('active', x === b));
+  regionEdges = b.dataset.v; $('regionEdgesHint').textContent = REGION_HINT[regionEdges];
+});
 $('regionBtn').onclick = async () => {
   try {
     const provs = [...$('regionProv').selectedOptions].map(o => o.value);
     if (!provs.length) throw new Error('Pilih minimal satu provinsi');
     $('graphOut').innerHTML = loading('Memuat subgraf & menghitung titik rawan…');
-    const g = await api('/graph/region', { provinces: provs, range_km: +$('regionRange').value });
+    const g = await api('/graph/region', { provinces: provs, range_km: +$('regionRange').value, edges: regionEdges });
     renderGraph(g, {
       geo: $('regionLayout').value === 'geo',
-      title: `${esc(provs.join(', '))} · range ${g.meta.range_km} km · ${g.meta.total_edges} relasi`,
+      title: `${esc(provs.join(', '))} · range ${g.meta.range_km} km · ` + (g.meta.edges_mode === 'backbone'
+        ? `ringkas: ${g.meta.edge_count} dari ${fmt(g.meta.total_edges)} relasi` : `${fmt(g.meta.total_edges)} relasi`),
       legend: `<span class="dot" style="background:${NEO.critical}"></span>titik rawan (besar = banyak terputus) · border merah = betweenness top-15`,
     });
     const crit = g.nodes.filter(n => n.flags.critical).sort((a, b) => b.flags.critical - a.flags.critical);
@@ -774,8 +862,15 @@ $('gcBtn').onclick = async () => {
     $('graphOut').innerHTML = '<div class="box soft muted">Klik node mobil → "Pakai mobil ini".</div>';
   } catch (e) { $('graphOut').innerHTML = errHtml(e); }
 };
+const SCHEMA_INFO = `<div class="box soft"><b>Apa ini?</b> Model representasi pengetahuan sistem: jenis node dan relasi yang disimpan di Neo4j (seperti <code>CALL db.schema.visualization()</code>). Angka = jumlah data asli.</div>
+  <div class="list">
+    <div class="li"><span class="ic" style="background:${NEO.Station}"></span><div><div class="t">:Station</div><div class="s">Satu lokasi SPKLU DC publik (≥ 25 kW).</div></div></div>
+    <div class="li"><span class="ic" style="background:#7d8594"></span><div><div class="t">:REACHABLE</div><div class="s">Fakta "SPKLU B bisa dicapai dari A sekali cas". Dibuat oleh aturan R1/R3 (jarak ×1,3 ≤ 384 km), dihapus oleh R4 jika lintas laut tanpa ferry. Saat query hanya dipakai yang <code>km ≤ 0,8 × range</code> (R2).</div></div></div>
+    <div class="li"><span class="ic" style="background:${NEO.Car}"></span><div><div class="t">:Car</div><div class="s">Satu varian mobil listrik; range realistis dari aturan R5, peringatan soket dari R6.</div></div></div>
+    <div class="li"><span class="ic" style="background:${NEO.Brand}"></span><div><div class="t">:Brand</div><div class="s">Produsen mobil, dihubungkan lewat <code>:MADE_BY</code>.</div></div></div>
+  </div><p class="muted">Klik node, relasi, atau badge di kiri atas untuk melihat properti yang disimpan.</p>`;
 $('schemaBtn').onclick = async () => {
-  try { renderGraph(await api('/graph/schema'), { schema: true, title: 'Skema graf (db.schema.visualization)' }); }
+  try { renderGraph(await api('/graph/schema'), { schema: true, title: 'Skema knowledge graph (model representasi pengetahuan)' }); $('graphOut').innerHTML = SCHEMA_INFO; }
   catch (e) { $('graphOut').innerHTML = errHtml(e); }
 };
 $('cyBtn').onclick = async () => {
