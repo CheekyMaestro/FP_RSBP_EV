@@ -57,17 +57,18 @@ const CarArt = (() => {
     return SHAPES[k] || SHAPES.hatchback;
   }
 
-  // 5 jari-jari radial (bukan simetris 180°) supaya arah putaran jelas terlihat maju
+  // Velg 5 jari-jari tebal & kontras (bukan simetris 180°) supaya arah putaran maju terbaca jelas
   function wheel(cx, cy, r) {
-    const rim = r * 0.6, hub = r * 0.2;
+    const rim = r * 0.66, hub = r * 0.2;
     const spokes = [0, 72, 144, 216, 288].map(a => {
       const rad = (a - 90) * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
-      return `<path d="M${cx + c * hub},${cy + s * hub} L${cx + c * rim * .95},${cy + s * rim * .95}" stroke="#7c8492" stroke-width="2.2" stroke-linecap="round"/>`;
+      return `<path d="M${(cx + c * hub).toFixed(2)},${(cy + s * hub).toFixed(2)} L${(cx + c * rim * .9).toFixed(2)},${(cy + s * rim * .9).toFixed(2)}" stroke="#545c68" stroke-width="${(r * 0.2).toFixed(2)}" stroke-linecap="round"/>`;
     }).join('');
-    return `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2a2e35"/>
-      <circle cx="${cx}" cy="${cy}" r="${rim}" fill="#dfe3e8"/>${spokes}
-      <circle cx="${cx}" cy="${cy}" r="${hub}" fill="#5c636e"/>
-      <circle cx="${cx}" cy="${cy - r * 0.8}" r="${r * 0.09}" fill="#6b7280"/></g>`;
+    return `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#23272e"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.86}" fill="none" stroke="#3a3f48" stroke-width="${(r * 0.08).toFixed(2)}"/>
+      <circle cx="${cx}" cy="${cy}" r="${rim}" fill="#e6e9ee"/>${spokes}
+      <circle cx="${cx}" cy="${cy}" r="${hub}" fill="#9aa2ad" stroke="#545c68" stroke-width=".8"/>
+      <circle cx="${cx}" cy="${(cy - r * 0.93).toFixed(2)}" r="${(r * 0.07).toFixed(2)}" fill="#59606b"/></g>`;
   }
 
   function side(bodyType, paint = 'white', opts = {}) {

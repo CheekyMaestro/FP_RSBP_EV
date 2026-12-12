@@ -293,7 +293,7 @@ async function loadCars() {
   fillCarSel();
   if (S.car) S.car = S.carById[S.car.car_id];
   renderCar(false);
-  renderGarage();
+  renderGarage({ reveal: true });
 }
 function fillCarSel() {
   const b = $('brandSel').value, cur = $('carSel').value;
@@ -307,10 +307,9 @@ function renderCar(animate = true) {
   const manual = !c;
   $('manualChk').checked = manual;
   $('rangeIn').disabled = !manual;
-  stage.querySelector('.car-side')?.remove();
-  stage.insertAdjacentHTML('beforeend', CarArt.side(c ? c.body_type : 'Hatchback', c ? CarArt.paintFor(c.brand) : 'silver', { drive: true }));
-  stage.classList.toggle('idle', manual);
-  if (animate) { stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter'); }
+  // mobil lama melaju keluar, mobil baru masuk lalu mengerem; jalan ikut melambat saat range manual
+  Motion.stage(stage, CarArt.side(c ? c.body_type : 'Hatchback', c ? CarArt.paintFor(c.brand) : 'silver', { drive: true }),
+    { idle: manual, animate });
   if (c) {
     $('rangeIn').value = c.range_used_km;
     $('carTitle').textContent = `${c.brand} ${c.model}`;
@@ -334,6 +333,7 @@ window.useCar = (id) => {
   $('carSel').value = S.car ? S.car.car_id : '';
   renderCar(true);
   renderGarage();
+  Motion.rev(document.querySelector(`.carcard[data-id="${id}"] svg.car-side`), 0.7);   // kartu yang dipilih "ngegas"
   setSection('route');
 };
 $('brandSel').onchange = fillCarSel;
@@ -347,20 +347,21 @@ document.querySelectorAll('#basisSeg button').forEach(b => b.onclick = async () 
 
 // garasi
 let bodyFilter = '';
-function renderGarage() {
+function renderGarage(opts = {}) {
   const bodies = [...new Set(S.cars.map(c => c.body_type))].sort();
   $('gBody').innerHTML = ['', ...bodies].map(b => `<button data-b="${esc(b)}" class="${b === bodyFilter ? 'active' : ''}">${b || 'Semua'}</button>`).join('');
-  document.querySelectorAll('#gBody button').forEach(x => x.onclick = () => { bodyFilter = x.dataset.b; renderGarage(); });
+  document.querySelectorAll('#gBody button').forEach(x => x.onclick = () => { bodyFilter = x.dataset.b; renderGarage({ reveal: true }); });
   const br = $('gBrand').value, q = $('gSearch').value.toLowerCase();
   const list = S.cars.filter(c => (!br || c.brand === br) && (!bodyFilter || c.body_type === bodyFilter) && (!q || c.label.toLowerCase().includes(q)));
-  $('garage').innerHTML = list.map(c => `<div class="carcard${S.car && S.car.car_id === c.car_id ? ' sel' : ''}" onclick="useCar('${c.car_id}')">
+  $('garage').innerHTML = list.map(c => `<div class="carcard${S.car && S.car.car_id === c.car_id ? ' sel' : ''}" data-id="${c.car_id}" onclick="useCar('${c.car_id}')">
       <span class="dc ${c.dc_fast_charging === 'no' ? 'no' : c.dc_fast_charging === 'unknown' ? 'unk' : ''}">${c.dc_fast_charging === 'yes' ? 'DC ' + (c.dc_connector || '') : c.dc_fast_charging === 'no' ? 'AC saja' : 'DC ?'}</span>
       ${CarArt.side(c.body_type, CarArt.paintFor(c.brand))}
       <div class="n">${esc(c.brand)} ${esc(c.model)}</div><div class="v">${esc(c.variant)} · ${esc(c.body_type)}</div>
       <div class="rg"><span class="muted">${c.range_claimed_km} km ${c.range_standard}</span><b>${c.range_used_km} km</b></div></div>`).join('')
     || '<div class="muted">Tidak ada mobil yang cocok.</div>';
+  if (opts.reveal) Motion.reveal($('garage').querySelectorAll('.carcard'), { stagger: 45, y: 10, max: 10, roll: true });
 }
-$('gBrand').onchange = renderGarage;
+$('gBrand').onchange = () => renderGarage({ reveal: true });
 $('gSearch').oninput = renderGarage;
 
 // =====================================================================
