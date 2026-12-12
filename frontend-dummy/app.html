@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=13">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 <script src="assets/cars.js?v=4"></script>
@@ -154,6 +154,7 @@
       </div>
       <label class="lbl">Cakupan</label>
       <div class="seg" id="scopeSeg"><button data-v="main" class="active">Jaringan utama</button><button data-v="all">Semua komponen</button></div>
+      <p class="muted" id="scopeHint" style="margin:-4px 0 10px">Hanya SPKLU di jaringan terbesar (Jawa–Bali–Sumatra). Berlaku untuk <b>Cari titik rawan</b> dan <b>Tabel per range</b>.</p>
       <button class="btn" id="critBtn">Cari titik rawan</button>
       <div class="row2">
         <button class="btn ghost" id="betwBtn">Top betweenness</button>
@@ -168,7 +169,9 @@
       <div class="ph"><h2>Komponen terhubung</h2><span class="sub">WCC</span></div>
       <label class="lbl">Range (km)</label>
       <input class="field" id="compRange" type="number" value="250" min="50" max="480" step="10">
-      <button class="btn" id="compBtn">Warnai komponen</button>
+      <p class="muted" style="margin:-4px 0 10px">Satu komponen = sekelompok SPKLU yang bisa saling dicapai dengan range ini. Mobil tidak bisa pindah antar komponen.</p>
+      <button class="btn" id="compBtn">Tampilkan komponen</button>
+      <p class="muted" id="compHint" style="display:none">Klik salah satu komponen untuk zoom ke pulau/jaringannya.</p>
       <div id="compOut"></div>
     </section>
 
@@ -199,6 +202,9 @@
           <div><label class="lbl">Range (km)</label><input class="field" id="regionRange" type="number" value="250" min="50" max="480" step="10"></div>
           <div><label class="lbl">Posisi node</label><select class="field" id="regionLayout"><option value="force">force (Neo4j)</option><option value="geo">geografis</option></select></div>
         </div>
+        <label class="lbl">Relasi yang ditampilkan</label>
+        <div class="seg" id="regionEdgesSeg"><button data-v="backbone" class="active">Ringkas</button><button data-v="all">Semua relasi</button></div>
+        <p class="muted" id="regionEdgesHint" style="margin:-4px 0 10px">Hanya relasi terpendek yang menjaga keterhubungan + 2 tetangga terdekat per SPKLU. Komponen dan titik rawan tetap sama dengan graf penuh.</p>
         <button class="btn" id="regionBtn">Tampilkan subgraf</button>
         <button class="btn ghost" id="sumatraBtn">Contoh: koridor Sumatra (RQ3)</button>
       </div>
@@ -241,6 +247,6 @@
   </aside>
 </div>
 
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>

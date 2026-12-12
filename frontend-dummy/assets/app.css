@@ -323,3 +323,10 @@ select option { background: #fff; color: var(--ink); }
 .ferrychip { display: inline-block; margin-top: 6px; background: #e6f6fd; color: #0b7fae; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
 .realkm { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
 .ferrynote { border-color: #bfe6f7; background: #f2fafe; color: #0b5f82; margin-bottom: 8px; }
+
+.li.active { background: #efeefe; box-shadow: inset 3px 0 0 var(--primary); }
+button.pill { border: 0; font-family: inherit; line-height: 1.6; }
+.pill.click { cursor: pointer; transition: transform .12s, box-shadow .12s, filter .12s; }
+.pill.click:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+#inspector tr.click { cursor: pointer; } #inspector tr.click:hover td { background: #f3f2fe; }
+#inspector table.plist td:first-child { width: auto; color: var(--text); } #inspector table.plist td.num { white-space: nowrap; color: var(--muted); }

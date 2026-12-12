@@ -58,6 +58,42 @@ def _edges_among(ids: list[int], hop: float, limit: int) -> list[dict]:
     return [reach_edge(r["a"], r["b"], r["km"]) for r in rows]
 
 
+def _backbone(ids: list[int], hop: float, k: int = 2) -> tuple[list[dict], int]:
+    """Versi ringkas subgraf yang padat: minimum spanning forest (Kruskal, bobot km)
+    + k tetangga terdekat per SPKLU. Keterhubungan (komponen, jembatan) sama persis
+    dengan graf penuh, tapi jumlah relasi turun drastis sehingga graf mudah dibaca."""
+    rows = db.query(
+        """
+        MATCH (a:Station)-[r:REACHABLE]->(b:Station)
+        WHERE a.site_id IN $ids AND b.site_id IN $ids AND r.km <= $hop
+        RETURN a.site_id AS a, b.site_id AS b, r.km AS km ORDER BY km
+        """,
+        ids=ids, hop=hop,
+    )
+    parent = {i: i for i in ids}
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    keep, deg = set(), {i: 0 for i in ids}
+    for idx, r in enumerate(rows):                       # Kruskal: urut km naik
+        ra, rb = find(r["a"]), find(r["b"])
+        if ra != rb:
+            parent[ra] = rb
+            keep.add(idx)
+    for idx, r in enumerate(rows):                       # + k tetangga terdekat
+        if deg[r["a"]] < k or deg[r["b"]] < k:
+            keep.add(idx)
+        if idx in keep:
+            deg[r["a"]] += 1
+            deg[r["b"]] += 1
+    edges = [reach_edge(rows[i]["a"], rows[i]["b"], rows[i]["km"]) for i in sorted(keep)]
+    return edges, len(rows)
+
+
 def _graph(nodes: list[dict], edges: list[dict], **meta) -> dict:
     # buang duplikat
     nodes = list({n["id"]: n for n in nodes}.values())
@@ -85,16 +121,17 @@ def schema() -> dict:
     }
     nodes = [
         {"id": "Station", "labels": ["Station"], "caption": "Station", "flags": {},
-         "properties": {"count": c["st"], "keys": ["site_id", "name", "kw", "province", "regency", "loc"]}},
+         "properties": {"count": c["st"], "keys": ["site_id", "name", "kw", "province", "regency", "island", "n_stations", "loc"]}},
         {"id": "Car", "labels": ["Car"], "caption": "Car", "flags": {},
          "properties": {"count": c["car"], "keys": ["car_id", "brand", "model", "variant", "range_claimed_km",
-                                                    "range_standard", "range_estimated_km", "dc_fast_charging"]}},
+                                                    "range_standard", "range_estimated_km", "battery_kwh",
+                                                    "dc_fast_charging", "dc_connector", "source_url"]}},
         {"id": "Brand", "labels": ["Brand"], "caption": "Brand", "flags": {},
          "properties": {"count": c["br"], "keys": ["name"]}},
     ]
     edges = [
         {"id": "REACHABLE", "from": "Station", "to": "Station", "type": "REACHABLE", "flags": {},
-         "properties": {"count": c["reach"], "keys": ["km", "hop_cost"]}},
+         "properties": {"count": c["reach"], "keys": ["km", "hop_cost", "ferry", "via", "ferry_km"]}},
         {"id": "MADE_BY", "from": "Car", "to": "Brand", "type": "MADE_BY", "flags": {},
          "properties": {"count": c["made"], "keys": []}},
     ]
@@ -155,7 +192,8 @@ def neighborhood(site_id: int, range_km: int, limit: int = 25, mesh: bool = Fals
                   max_hop_km=hop, degree=total, shown_neighbors=len(rows))
 
 
-def region(provinces: list[str], range_km: int, max_edges: int = 3000, highlight: bool = True) -> dict:
+def region(provinces: list[str], range_km: int, max_edges: int = 3000, highlight: bool = True,
+           edges_mode: str = "backbone") -> dict:
     """Subgraf beberapa provinsi; titik rawan & betweenness ditandai (RQ3 secara visual)."""
     hop = hop_limit(range_km)
     rows = db.query(
@@ -177,6 +215,10 @@ def region(provinces: list[str], range_km: int, max_edges: int = 3000, highlight
         for sid in ids:
             flags[sid]["component"] = comp.get(sid)
     nodes = [station_node(r["s"], **flags[r["s"]["site_id"]]) for r in rows]
+    if edges_mode == "backbone":
+        edges, total = _backbone(ids, hop)
+        return _graph(nodes, edges, view="region", provinces=provinces, range_km=range_km, max_hop_km=hop,
+                      total_edges=total, truncated=False, edges_mode="backbone")
     edges = _edges_among(ids, hop, max_edges)
     total = db.query_one(
         """
@@ -186,7 +228,7 @@ def region(provinces: list[str], range_km: int, max_edges: int = 3000, highlight
         p=provinces, hop=hop,
     )["n"]
     return _graph(nodes, edges, view="region", provinces=provinces, range_km=range_km, max_hop_km=hop,
-                  total_edges=total, truncated=total > len(edges))
+                  total_edges=total, truncated=total > len(edges), edges_mode="all")
 
 
 def removal(site_id: int, range_km: int, max_edges: int = 3000) -> dict:
