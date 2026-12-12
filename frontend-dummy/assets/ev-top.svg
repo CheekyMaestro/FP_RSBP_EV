@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 250" role="img" aria-label="Mobil listrik tampak atas">
+  <!-- SPKLU Router — aset mobil listrik tampak atas (dibuat khusus untuk landing page, tanpa lisensi pihak ketiga) -->
+  <style>
+    .port { animation: port 1.8s ease-in-out infinite; transform-origin: 19px 200px; }
+    .drl  { animation: drl 4s ease-in-out infinite; }
+    @keyframes port { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    @keyframes drl  { 0%,100% { opacity: .9; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .port, .drl { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9c0ca"/>
+      <stop offset=".1" stop-color="#e3e7ec"/>
+      <stop offset=".32" stop-color="#fbfcfd"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".68" stop-color="#fbfcfd"/>
+      <stop offset=".9" stop-color="#e3e7ec"/>
+      <stop offset="1" stop-color="#b9c0ca"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".5" cy=".18" r=".55">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3340"/>
+      <stop offset=".18" stop-color="#121721"/>
+      <stop offset=".55" stop-color="#0b0f16"/>
+      <stop offset=".85" stop-color="#151b26"/>
+      <stop offset="1" stop-color="#2a3240"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fb4ff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#b9c8ff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#101318"/><stop offset=".5" stop-color="#2c313a"/><stop offset="1" stop-color="#101318"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-15%" width="160%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <clipPath id="body-clip">
+      <path id="b" d="M60,10 C82,10 96,16 100,30 C104,42 104,52 103,62 C102,80 99,92 99,110 L99,170 C99,186 103,196 103,206 C103,224 98,236 84,240 C74,242 46,242 36,240 C22,236 17,224 17,206 C17,196 21,186 21,170 L21,110 C21,92 18,80 17,62 C16,52 16,42 20,30 C24,16 38,10 60,10 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- bayangan -->
+  <rect x="18" y="16" width="84" height="230" rx="34" fill="#1d2230" opacity=".26" filter="url(#soft)"/>
+
+  <!-- ban (sedikit menyembul dari bodi) -->
+  <rect x="13" y="42" width="11" height="32" rx="4.5" fill="url(#tire)"/>
+  <rect x="96" y="42" width="11" height="32" rx="4.5" fill="url(#tire)"/>
+  <rect x="13" y="186" width="11" height="32" rx="4.5" fill="url(#tire)"/>
+  <rect x="96" y="186" width="11" height="32" rx="4.5" fill="url(#tire)"/>
+
+  <!-- bodi -->
+  <use href="#b" fill="url(#paint)" stroke="#aeb6c1" stroke-width=".7"/>
+  <g clip-path="url(#body-clip)">
+    <ellipse cx="60" cy="40" rx="34" ry="34" fill="url(#sheen)"/>
+    <!-- garis kap depan & frunk -->
+    <path d="M38,26 C46,48 46,58 44,66" fill="none" stroke="#c9d0d9" stroke-width=".8"/>
+    <path d="M82,26 C74,48 74,58 76,66" fill="none" stroke="#c9d0d9" stroke-width=".8"/>
+    <!-- garis karakter samping -->
+    <path d="M24,92 C25,130 25,160 24,196" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".9"/>
+    <path d="M96,92 C95,130 95,160 96,196" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".9"/>
+    <path d="M22,94 C23,130 23,160 22,194" fill="none" stroke="#c3cad3" stroke-width=".6"/>
+    <path d="M98,94 C97,130 97,160 98,194" fill="none" stroke="#c3cad3" stroke-width=".6"/>
+    <!-- bagasi belakang -->
+    <path d="M36,214 C48,219 72,219 84,214" fill="none" stroke="#c9d0d9" stroke-width=".8"/>
+  </g>
+
+  <!-- atap kaca panoramik (kaca depan sampai kaca belakang menyatu) -->
+  <path d="M30,76 C38,63 82,63 90,76 C92,80 91,86 89,92 L86,176 C85,192 77,200 60,200 C43,200 35,192 34,176 L31,92 C29,86 28,80 30,76 Z" fill="url(#glass)"/>
+  <path d="M30,76 C38,63 82,63 90,76 C92,80 91,86 89,92 L86,176 C85,192 77,200 60,200 C43,200 35,192 34,176 L31,92 C29,86 28,80 30,76 Z" fill="url(#glare)"/>
+  <!-- pantulan langit di kaca depan -->
+  <path d="M36,75 C44,68 76,68 84,75 C70,72 50,72 36,75 Z" fill="#c7d4ff" opacity=".35"/>
+  <!-- rangka atap tipis -->
+  <path d="M33,96 L36,172" stroke="#3b4453" stroke-width=".8" opacity=".8"/>
+  <path d="M87,96 L84,172" stroke="#3b4453" stroke-width=".8" opacity=".8"/>
+  <path d="M40,100 L52,100 L46,150 L41,150 Z" fill="#fff" opacity=".06"/>
+
+  <!-- spion -->
+  <path d="M21,82 C14,80 9,83 9,87 C9,90 14,91 22,89 Z" fill="url(#paint)" stroke="#aeb6c1" stroke-width=".6"/>
+  <path d="M99,82 C106,80 111,83 111,87 C111,90 106,91 98,89 Z" fill="url(#paint)" stroke="#aeb6c1" stroke-width=".6"/>
+
+  <!-- lampu LED depan full-width -->
+  <path class="drl" d="M27,24 C42,16 78,16 93,24" fill="none" stroke="#bfe9ff" stroke-width="3.2" stroke-linecap="round" filter="url(#glow)"/>
+  <path class="drl" d="M27,24 C42,16 78,16 93,24" fill="none" stroke="#f6fdff" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- lampu belakang full-width -->
+  <path d="M27,233 C44,239.5 76,239.5 93,233" fill="none" stroke="#ff4058" stroke-width="3.6" stroke-linecap="round" filter="url(#glow)" opacity=".85"/>
+  <path d="M27,233 C44,239.5 76,239.5 93,233" fill="none" stroke="#ff8a96" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- port pengisian daya (berkedip pelan seperti sedang siap dicas) -->
+  <circle class="port" cx="19.5" cy="200" r="4.5" fill="#33e6a8" filter="url(#glow)"/>
+  <rect x="17.5" y="197" width="4" height="6" rx="1.4" fill="#e9fff6" stroke="#29b886" stroke-width=".5"/>
+</svg>
