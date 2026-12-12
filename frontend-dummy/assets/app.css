@@ -330,3 +330,10 @@ button.pill { border: 0; font-family: inherit; line-height: 1.6; }
 .pill.click:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
 #inspector tr.click { cursor: pointer; } #inspector tr.click:hover td { background: #f3f2fe; }
 #inspector table.plist td:first-child { width: auto; color: var(--text); } #inspector table.plist td.num { white-space: nowrap; color: var(--muted); }
+@keyframes fieldflash { from { box-shadow: 0 0 0 4px rgba(91,76,240,.35); border-color: var(--primary); } to { box-shadow: 0 0 0 0 rgba(91,76,240,0); } }
+.field.flash { animation: fieldflash 1s ease-out; }
+.info-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 50%; border: 1.5px solid var(--primary); background: #fff; color: var(--primary); font: italic 700 11px/1 Georgia, serif; cursor: pointer; vertical-align: middle; transition: background .15s, color .15s; }
+.info-btn:hover, .info-btn.on { background: var(--primary); color: #fff; }
+.infobox { margin: 8px 0 6px; padding: 10px 12px; background: #f3f2fe; border-left: 3px solid var(--primary); border-radius: 10px; font-size: 12px; line-height: 1.5; }
+.infobox .ex { margin: 6px 0; padding: 6px 8px; background: #fff; border-radius: 8px; }
+.infobox .muted { font-size: 11.5px; }

@@ -348,10 +348,14 @@ document.querySelectorAll('#basisSeg button').forEach(b => b.onclick = async () 
 // garasi
 let bodyFilter = '';
 function renderGarage(opts = {}) {
-  const bodies = [...new Set(S.cars.map(c => c.body_type))].sort();
-  $('gBody').innerHTML = ['', ...bodies].map(b => `<button data-b="${esc(b)}" class="${b === bodyFilter ? 'active' : ''}">${b || 'Semua'}</button>`).join('');
-  document.querySelectorAll('#gBody button').forEach(x => x.onclick = () => { bodyFilter = x.dataset.b; renderGarage({ reveal: true }); });
   const br = $('gBrand').value, q = $('gSearch').value.toLowerCase();
+  // tombol tipe bodi hanya untuk tipe yang dimiliki merek terpilih
+  const bodies = [...new Set(S.cars.filter(c => !br || c.brand === br).map(c => c.body_type))].sort();
+  if (bodyFilter && !bodies.includes(bodyFilter)) bodyFilter = '';      // filter lama tidak berlaku untuk merek ini
+  const chips = bodies.length > 1 ? ['', ...bodies] : bodies;            // satu tipe saja -> tanpa "Semua"
+  const activeB = bodies.length === 1 ? bodies[0] : bodyFilter;
+  $('gBody').innerHTML = chips.map(b => `<button data-b="${esc(b)}" class="${b === activeB ? 'active' : ''}">${b || 'Semua'}</button>`).join('');
+  document.querySelectorAll('#gBody button').forEach(x => x.onclick = () => { bodyFilter = x.dataset.b; renderGarage({ reveal: true }); });
   const list = S.cars.filter(c => (!br || c.brand === br) && (!bodyFilter || c.body_type === bodyFilter) && (!q || c.label.toLowerCase().includes(q)));
   $('garage').innerHTML = list.map(c => `<div class="carcard${S.car && S.car.car_id === c.car_id ? ' sel' : ''}" data-id="${c.car_id}" onclick="useCar('${c.car_id}')">
       <span class="dc ${c.dc_fast_charging === 'no' ? 'no' : c.dc_fast_charging === 'unknown' ? 'unk' : ''}">${c.dc_fast_charging === 'yes' ? 'DC ' + (c.dc_connector || '') : c.dc_fast_charging === 'no' ? 'AC saja' : 'DC ?'}</span>
@@ -533,6 +537,15 @@ document.querySelectorAll('#scopeSeg button').forEach(b => b.onclick = () => {
   if (lastCrit === 'crit') $('critBtn').click();          // hasil langsung ikut cakupan baru
   else if (lastCrit === 'sweep') $('critSweepBtn').click();
 });
+// mobil <-> range saling terhubung: pilih mobil -> range terisi otomatis; ketik range -> mobil dikosongkan
+$('critCar').addEventListener('change', () => {
+  const c = S.carById?.[$('critCar').value];
+  if (!c) return;
+  $('critRange').value = c.range_used_km;
+  $('critRange').classList.remove('flash'); void $('critRange').offsetWidth; $('critRange').classList.add('flash');
+  if (lastCrit === 'crit') $('critBtn').click();               // hasil langsung ikut mobil baru
+});
+$('critRange').addEventListener('input', () => { if ($('critCar').value) $('critCar').value = ''; });
 function critParams(range) {
   if (range) return { range_km: range };
   return $('critCar').value ? { car_id: $('critCar').value } : { range_km: +$('critRange').value };
@@ -580,7 +593,16 @@ $('betwBtn').onclick = async () => {
     const r = await api('/analysis/betweenness', { ...critParams(), limit: 10 });
     const max = r.top[0]?.score_normalized || 1;
     r.top.forEach(t => S.markers[t.site_id].setStyle({ fillColor: '#5b4cf0', radius: 4 + 10 * t.score_normalized / max, fillOpacity: .9 }));
-    $('critOut').innerHTML = `<div class="box"><div class="muted">Top betweenness · range ${r.range_km} km · ${r.engine} · seluruh graf (tidak dipengaruhi cakupan)</div>
+    const t0 = r.top[0];
+    const pairs = t0 ? (t0.component_pairs ?? (t0.score_normalized ? Math.round(t0.score / t0.score_normalized) : null)) : null;
+    const info = t0 ? `<div class="infobox" id="betwInfo" hidden>
+        <b>Apa arti angkanya?</b> Bagian dari semua pasangan SPKLU di jaringan yang rute terpendeknya <b>melewati</b> SPKLU ini (0 = tidak pernah dilewati, 1 = semua rute lewat sini).
+        <div class="ex">Contoh: ${esc(t0.name.replace(/^SPKLU\s+(PLN\s+)?/i, ''))} dilewati ±${fmt(Math.round(t0.score))} dari ${pairs ? fmt(pairs) : '–'} pasangan
+        → ${fmt(Math.round(t0.score))} ÷ ${pairs ? fmt(pairs) : '–'} ≈ <b>${t0.score_normalized.toFixed(3)}</b> (≈ ${(t0.score_normalized * 100).toFixed(1)}%).</div>
+        <div class="muted">Dihitung Neo4j GDS <code>gds.betweenness</code>. Skor tinggi = sering dilewati, <b>belum tentu rawan</b>: klik baris untuk uji hapus.</div>
+      </div>` : '';
+    $('critOut').innerHTML = `<div class="box"><div class="muted">Top betweenness · range ${r.range_km} km · ${r.engine} · seluruh graf (tidak dipengaruhi cakupan)
+        <button class="info-btn" title="Apa arti angka ini?" onclick="const b=$('betwInfo');b.hidden=!b.hidden;this.classList.toggle('on',!b.hidden)">i</button></div>${info}
       <table>${r.top.map(t => `<tr class="click" onclick="removal(${t.site_id}, ${r.range_km})"><td>${t.rank}</td>
         <td>${esc(t.name)}<div class="bar"><i style="width:${t.score_normalized / max * 100}%"></i></div></td>
         <td class="num">${t.score_normalized.toFixed(3)}</td></tr>`).join('')}</table></div>`;

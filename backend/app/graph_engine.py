@@ -307,7 +307,8 @@ class GraphEngine:
             scores = {sid: (v, norm(sid, v)) for sid, v in raw.items()}
             ranked = sorted(scores.items(), key=lambda kv: kv[1][0], reverse=True)
             self._betweenness_cache[key] = [
-                {"site_id": sid, "score": round(raw, 2), "score_normalized": round(norm, 4)}
+                {"site_id": sid, "score": round(raw, 2), "score_normalized": round(norm, 4),
+                 "component_pairs": (size[comp[sid]] - 1) * (size[comp[sid]] - 2) // 2}
                 for sid, (raw, norm) in ranked
             ]
         top = self._betweenness_cache[key][:limit]
