@@ -93,7 +93,9 @@ def car_range(car: dict, basis: str = "estimated") -> dict:
         )
     elif car["dc_fast_charging"] == "unknown":
         warnings.append("Dukungan DC fast charging mobil ini belum terverifikasi.")
-    if car["dc_connector"] and car["dc_connector"] != "CCS2":
+    if car["dc_fast_charging"] == "yes" and car["dc_connector"] == "Unverified":
+        warnings.append("Tipe soket DC mobil ini belum terverifikasi; mayoritas SPKLU memakai CCS2.")
+    elif car["dc_fast_charging"] == "yes" and car["dc_connector"] and car["dc_connector"] != "CCS2":
         warnings.append(
             f"Soket DC mobil ini {car['dc_connector']}, sedangkan mayoritas SPKLU memakai CCS2; "
             "dataset SPKLU tidak mencatat tipe konektor."

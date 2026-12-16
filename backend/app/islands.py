@@ -7,7 +7,7 @@ menyeberang laut kecuali naik kapal ferry (ro-ro).
 Aturan yang dipakai:
   * Setiap SPKLU diberi properti `island`.
   * Relasi lintas pulau hanya dipertahankan bila ada rantai penyeberangan ferry
-    mobil antar pulau tersebut (tabel FERRIES). Perjalanan dimodelkan:
+    mobil antar pulau tersebut (data/ferry_routes.csv). Perjalanan dimodelkan:
         SPKLU A --jalan--> pelabuhan --ferry--> pelabuhan --jalan--> SPKLU B
   * `km` relasi lintas pulau = jarak JALAN saja (ferry tidak memakai baterai),
     dihitung via pelabuhan (garis lurus x 1.3 per ruas darat). Bila > 384 km
@@ -18,9 +18,12 @@ Koordinat pelabuhan adalah perkiraan (cukup untuk estimasi jarak & gambar peta).
 """
 from __future__ import annotations
 
+import csv
 import heapq
 import math
+from pathlib import Path
 
+from .config import settings
 from .constants import ROAD_FACTOR
 
 SUMATRA = {"Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Jambi", "Sumatera Selatan", "Bengkulu", "Lampung"}
@@ -64,18 +67,21 @@ def island_of(province: str, regency: str, lat: float, lon: float, name: str = "
     return p
 
 
-# Penyeberangan ferry mobil (ro-ro) utama: (nama, pulau1, (lat, lon) pelabuhan1, pulau2, (lat, lon) pelabuhan2)
-FERRIES = [   # koordinat dermaga dari jalur ferry OpenStreetMap (route=ferry)
-    ("Merak–Bakauheni", "Jawa", (-5.9269, 105.9940), "Sumatra", (-5.8663, 105.7573)),
-    ("Ketapang–Gilimanuk", "Jawa", (-8.1459, 114.4015), "Bali", (-8.1623, 114.4352)),
-    ("Padangbai–Lembar", "Bali", (-8.5339, 115.5096), "Lombok", (-8.7300, 116.0771)),
-    ("Kayangan–Pototano", "Lombok", (-8.4849, 116.6745), "Sumbawa", (-8.5200, 116.8330)),
-    ("Sape–Labuan Bajo", "Sumbawa", (-8.5726, 119.0218), "Flores", (-8.4921, 119.8751)),
-    ("Sape–Waikelo", "Sumbawa", (-8.5726, 119.0218), "Sumba", (-9.3845, 119.2293)),
-    ("Tanjung Api-Api–Tanjung Kalian", "Sumatra", (-2.3699, 104.8043), "Bangka", (-2.0849, 105.1336)),
-    ("Sadai–Tanjung Ru", "Bangka", (-3.0051, 106.7397), "Belitung", (-2.9367, 107.5297)),
-    ("Bastiong–Sidangoli", "Ternate", (0.7638, 127.3763), "Halmahera", (0.8859, 127.4994)),
-]
+def read_ferries(csv_path: Path) -> list[tuple]:
+    """Baca data/ferry_routes.csv -> [(nama, pulau1, (lat, lon), pulau2, (lat, lon))]."""
+    with open(csv_path, newline="", encoding="utf-8-sig") as f:
+        return [
+            (
+                r["name"],
+                r["island_1"], (float(r["lat_1"]), float(r["lon_1"])),
+                r["island_2"], (float(r["lat_2"]), float(r["lon_2"])),
+            )
+            for r in csv.DictReader(f)
+        ]
+
+
+# Penyeberangan ferry mobil (ro-ro) utama. Setelah CSV diubah: restart backend + import ulang.
+FERRIES = read_ferries(settings.ferries_csv)
 
 
 def _hav(a: tuple[float, float], b: tuple[float, float]) -> float:

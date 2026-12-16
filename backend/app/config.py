@@ -21,6 +21,9 @@ class Settings:
     # Dataset mobil listrik Indonesia (:Car, :Brand)
     cars_csv: Path = Path(os.getenv("CARS_CSV", str(PROJECT_DIR / "data" / "ev_cars_indonesia.csv")))
 
+    # Rute ferry mobil antar pulau + koordinat pelabuhan (dipakai aturan R4)
+    ferries_csv: Path = Path(os.getenv("FERRIES_CSV", str(PROJECT_DIR / "data" / "ferry_routes.csv")))
+
     # Cypher console read-only (seperti Neo4j Browser). Jangan aktifkan di server publik.
     cypher_console: bool = os.getenv("CYPHER_CONSOLE", "false").lower() in ("1", "true", "yes")
     cypher_timeout_s: float = float(os.getenv("CYPHER_TIMEOUT_S", "10"))
