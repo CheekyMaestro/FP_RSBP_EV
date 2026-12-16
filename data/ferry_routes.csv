@@ -1,0 +1,10 @@
+﻿ferry_id,name,island_1,lat_1,lon_1,island_2,lat_2,lon_2,source
+1,Merak–Bakauheni,Jawa,-5.9269,105.9940,Sumatra,-5.8663,105.7573,OpenStreetMap (route=ferry)
+2,Ketapang–Gilimanuk,Jawa,-8.1459,114.4015,Bali,-8.1623,114.4352,OpenStreetMap (route=ferry)
+3,Padangbai–Lembar,Bali,-8.5339,115.5096,Lombok,-8.7300,116.0771,OpenStreetMap (route=ferry)
+4,Kayangan–Pototano,Lombok,-8.4849,116.6745,Sumbawa,-8.5200,116.8330,OpenStreetMap (route=ferry)
+5,Sape–Labuan Bajo,Sumbawa,-8.5726,119.0218,Flores,-8.4921,119.8751,OpenStreetMap (route=ferry)
+6,Sape–Waikelo,Sumbawa,-8.5726,119.0218,Sumba,-9.3845,119.2293,OpenStreetMap (route=ferry)
+7,Tanjung Api-Api–Tanjung Kalian,Sumatra,-2.3699,104.8043,Bangka,-2.0849,105.1336,OpenStreetMap (route=ferry)
+8,Sadai–Tanjung Ru,Bangka,-3.0051,106.7397,Belitung,-2.9367,107.5297,OpenStreetMap (route=ferry)
+9,Bastiong–Sidangoli,Ternate,0.7638,127.3763,Halmahera,0.8859,127.4994,OpenStreetMap (route=ferry)

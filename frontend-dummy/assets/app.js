@@ -42,7 +42,7 @@ window.setTo = (id) => { $('toIn').value = label(S.byId[id]); };
 // =====================================================================
 // navigasi: section & mode peta/graf
 // =====================================================================
-const TITLES = { route: 'Kota favorit', cars: 'Kota favorit', critical: 'Kota favorit', components: 'Kota favorit', graph: 'Graf explorer', data: 'Kota favorit' };
+const TITLES = { route: 'Kota favorit', cars: 'Kota favorit', critical: 'Kota favorit', components: 'Kota favorit', graph: 'Graf explorer', tests: 'Kota favorit', data: 'Kota favorit' };
 function setSection(sec) {
   S.section = sec;
   document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
@@ -477,7 +477,7 @@ $('sweepBtn').onclick = async () => {
       <div class="muted">klik baris untuk menggambar rutenya</div></div>`;
   } catch (e) { $('routeOut').innerHTML = errHtml(e); }
 };
-window.useRange = (km) => { S.car = null; $('carSel').value = ''; $('rangeIn').value = km; renderCar(false); renderGarage(); go(); };
+window.useRange = (km) => { S.car = null; $('carSel').value = ''; $('rangeIn').value = km; renderCar(false); renderGarage(); return go(); };
 
 $('feasBtn').onclick = async () => {
   try {

@@ -10,7 +10,8 @@ FP_RSBP_EV/
 ├── data/
 │   ├── spklu_stations.csv    # dataset mentah (3.029 SPKLU)
 │   ├── spklu_dc_sites.csv    # 861 lokasi SPKLU DC publik (input graf)
-│   └── ev_cars_indonesia.csv # 42 varian mobil listrik di Indonesia + sumber
+│   ├── ev_cars_indonesia.csv # 42 varian mobil listrik di Indonesia + sumber
+│   └── ferry_routes.csv      # 9 rute ferry mobil + koordinat pelabuhan (OpenStreetMap)
 ├── backend/
 │   ├── app/
 │   │   ├── main.py           # FastAPI app, CORS, error handler
@@ -81,7 +82,8 @@ Proyeksi GDS: `spklu_full` dan `spklu_r{R}` (hasil `gds.graph.filter`). Keduanya
 
 ## Lintas pulau & ferry (mobil tidak bisa lewat laut)
 
-Garis lurus × 1,3 antar dua SPKLU di pulau berbeda melintasi laut. Karena itu (`app/islands.py`):
+Garis lurus × 1,3 antar dua SPKLU di pulau berbeda melintasi laut. Karena itu (aturan di `app/islands.py`, daftar rute di
+`data/ferry_routes.csv`; setelah CSV diubah, restart backend lalu import ulang):
 
 * Setiap `:Station` punya `island` (Jawa, Sumatra, Bali, Lombok, Sumbawa, Flores, Sumba, Timor, Bangka, Belitung,
   Bintan, Kalimantan, Sulawesi, Ternate, Halmahera, Ambon, Papua). Madura dihitung Jawa (Jembatan Suramadu).

@@ -337,3 +337,21 @@ button.pill { border: 0; font-family: inherit; line-height: 1.6; }
 .infobox { margin: 8px 0 6px; padding: 10px 12px; background: #f3f2fe; border-left: 3px solid var(--primary); border-radius: 10px; font-size: 12px; line-height: 1.5; }
 .infobox .ex { margin: 6px 0; padding: 6px 8px; background: #fff; border-radius: 8px; }
 .infobox .muted { font-size: 11.5px; }
+
+/* ---------------- test case ---------------- */
+.tid { background: var(--primary-soft); color: var(--primary); border-radius: 8px; padding: 2px 8px; font-size: 12px; }
+.tc { display: flex; gap: 12px; align-items: flex-start; padding: 10px 8px; border-bottom: 1px solid var(--line); border-radius: 10px; }
+.tc.sel { background: #f8f8fc; box-shadow: inset 3px 0 0 var(--primary); }
+.tc-b { flex: 1; min-width: 0; }
+.tc .t { font-weight: 700; font-size: 13px; }
+.tc .s, .tc-out { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.tc .s b, .tc-out b { color: var(--text); }
+.tc.pass .tc-out b { color: var(--green); } .tc.fail .tc-out b { color: var(--red); }
+.tc-run { width: 34px; height: 34px; flex: none; border: 0; border-radius: 10px; background: var(--primary-soft); color: var(--primary); cursor: pointer; font-size: 12px; }
+.tc-run:hover { background: var(--primary); color: #fff; }
+.tc-run:disabled { opacity: .5; cursor: progress; }
+.tc-st { font-size: 11.5px; font-weight: 700; flex: none; border-radius: 999px; padding: 2px 8px; }
+.tc.pass .tc-st { background: var(--green-soft); color: var(--green); }
+.tc.fail .tc-st { background: var(--red-soft); color: var(--red); }
+.tc-more { display: block; border: 0; background: none; padding: 4px 0 0; color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer; }
+.tc-q { margin: 4px 0 2px; }
