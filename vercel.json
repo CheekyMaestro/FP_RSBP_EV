@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend/app/**,frontend-dummy/**,data/spklu_dc_sites.csv,data/ev_cars_indonesia.csv,data/ferry_routes.csv}",
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

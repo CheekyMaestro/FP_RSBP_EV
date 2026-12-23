@@ -1,0 +1,7 @@
+# Dipakai Vercel (root project). Sama dengan backend/requirements.txt.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+neo4j>=5.20
+python-dotenv>=1.0
+networkx>=3.2
+httpx>=0.27

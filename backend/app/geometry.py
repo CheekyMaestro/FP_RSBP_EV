@@ -11,6 +11,7 @@ yang tetap melewati pelabuhan ferry (tidak menyeberang laut sembarangan).
 from __future__ import annotations
 
 import json
+import os
 import threading
 from pathlib import Path
 
@@ -21,7 +22,8 @@ from .constants import ROAD_FACTOR
 from .islands import _hav, crossing
 
 OSRM_URL = "https://router.project-osrm.org/route/v1/driving/"
-CACHE_FILE = BACKEND_DIR / ".cache" / "osrm_legs.json"
+# Di Vercel hanya /tmp yang bisa ditulis
+CACHE_FILE = (Path("/tmp") if os.getenv("VERCEL") else BACKEND_DIR / ".cache") / "osrm_legs.json"
 _lock = threading.Lock()
 _cache: dict[str, dict] | None = None
 

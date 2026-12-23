@@ -37,6 +37,7 @@ class GraphEngine:
         self._gds_checked = False
         self._ap_proc: str | None = None
         self._nx_cache: dict[int, nx.Graph] = {}
+        self._nx_all: tuple[list, list] | None = None
         self._critical_cache: dict[tuple, dict] = {}
         self._betweenness_cache: dict[int, list[dict]] = {}
 
@@ -45,6 +46,7 @@ class GraphEngine:
         """Dipanggil setelah import ulang data."""
         with self._lock:
             self._nx_cache.clear()
+            self._nx_all = None
             self._critical_cache.clear()
             self._betweenness_cache.clear()
             if self.use_gds:
@@ -275,14 +277,20 @@ class GraphEngine:
         key = int(range_km)
         with self._lock:
             if key not in self._nx_cache:
+                # Semua relasi diambil sekali dari Neo4j, graf per range dibuat di memori
+                # (penting untuk database jarak jauh seperti AuraDB).
+                if self._nx_all is None:
+                    nodes = [r["id"] for r in db.query("MATCH (s:Station) RETURN s.site_id AS id")]
+                    edges = db.query(
+                        "MATCH (a:Station)-[r:REACHABLE]->(b:Station) "
+                        "RETURN a.site_id AS a, b.site_id AS b, r.km AS km"
+                    )
+                    self._nx_all = (nodes, [(e["a"], e["b"], e["km"]) for e in edges])
+                nodes, edges = self._nx_all
+                hop = hop_limit(range_km)
                 G = nx.Graph()
-                G.add_nodes_from(r["id"] for r in db.query("MATCH (s:Station) RETURN s.site_id AS id"))
-                edges = db.query(
-                    "MATCH (a:Station)-[r:REACHABLE]->(b:Station) WHERE r.km <= $hop "
-                    "RETURN a.site_id AS a, b.site_id AS b, r.km AS km",
-                    hop=hop_limit(range_km),
-                )
-                G.add_edges_from((e["a"], e["b"], {"km": e["km"]}) for e in edges)
+                G.add_nodes_from(nodes)
+                G.add_edges_from((a, b, {"km": km}) for a, b, km in edges if km <= hop)
                 self._nx_cache[key] = G
             return self._nx_cache[key]
 

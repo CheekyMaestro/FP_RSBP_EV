@@ -1,0 +1,10 @@
+# File besar yang tidak dibutuhkan web app
+*.docx
+*.pptx
+*.pdf
+*.xlsx
+data/spklu_stations.csv
+data/spklu_chargers.csv
+deploy/
+backend/.venv/
+backend/.cache/

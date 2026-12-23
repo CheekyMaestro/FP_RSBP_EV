@@ -10,3 +10,8 @@ __pycache__/
 /A Geocoded Dataset of Public EV Charging Stations/
 /Report_FP_RSBP_Neo4j_SPKLU.*
 /spklu_dc_sites.csv
+
+# Kredensial Neo4j Aura (jangan di-commit)
+.env.*
+!.env.example
+*.txt.aura
