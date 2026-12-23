@@ -447,8 +447,14 @@ class GraphEngine:
             return self._critical_cache[key]
         comp = self.components(range_km)
         main_comp = Counter(comp.values()).most_common(1)[0][0]
-        cand = [b["site_id"] for b in self.betweenness(range_km, limit=candidates)]
-        method = f"top-{candidates} betweenness"
+        if self.use_gds:
+            cand = [b["site_id"] for b in self.betweenness(range_km, limit=candidates)]
+            method = f"top-{candidates} betweenness"
+        else:
+            # NetworkX: setiap SPKLU yang memutus wilayah pasti articulation point,
+            # jadi kandidat AP saja sudah lengkap (betweenness eksak lambat di serverless).
+            cand = []
+            method = "articulation points"
         aps: list[int] = []
         if self.use_gds and self._ap_proc:
             g = self._range_graph(range_km)
@@ -462,7 +468,7 @@ class GraphEngine:
             ]
         elif not self.use_gds:
             aps = list(nx.articulation_points(self._nx_graph(range_km)))
-        if aps:
+        if aps and self.use_gds:
             method += " + articulation points"
         cand = list(dict.fromkeys(cand + aps))
         if scope == "main":
