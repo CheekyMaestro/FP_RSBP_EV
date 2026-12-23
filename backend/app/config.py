@@ -36,6 +36,9 @@ class Settings:
     # "gds" / "networkx" untuk memaksa salah satu.
     analytics_engine: str = os.getenv("ANALYTICS_ENGINE", "auto").lower()
 
+    # Isi database otomatis saat backend menyala bila masih kosong (dipakai di Render + Aura)
+    auto_import: bool = os.getenv("AUTO_IMPORT", "false").lower() in ("1", "true", "yes")
+
     frontend_dir: Path = PROJECT_DIR / "frontend-dummy"
 
 

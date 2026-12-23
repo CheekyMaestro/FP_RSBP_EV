@@ -6,6 +6,7 @@ Swagger UI : http://localhost:8000/docs
 Demo UI    : http://localhost:8000/
 """
 import logging
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -22,11 +23,28 @@ from .routers import analysis, cars, graph, meta, routes, stations
 log = logging.getLogger("spklu")
 
 
+def _auto_import() -> None:
+    """Database kosong (mis. Aura baru) -> import CSV di background; API sudah bisa diakses."""
+    from .cars import import_cars
+    from .graph_engine import engine
+    from .importer import import_sites
+
+    if db.query_one("MATCH (s:Station) RETURN count(s) AS n")["n"] > 0:
+        return
+    log.warning("Database kosong, import CSV dimulai")
+    result = import_sites(settings.data_csv)
+    result.update(import_cars(settings.cars_csv))
+    engine.reset_cache()
+    log.warning("Import selesai: %s", result)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
         db.get_driver().verify_connectivity()
         log.info("Terhubung ke Neo4j %s", settings.neo4j_uri)
+        if settings.auto_import:
+            threading.Thread(target=_auto_import, daemon=True).start()
     except Exception as e:  # noqa: BLE001
         log.warning("Belum bisa konek ke Neo4j (%s): %s", settings.neo4j_uri, e)
     yield

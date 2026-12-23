@@ -23,5 +23,7 @@ services:
         value: neo4j
       - key: ANALYTICS_ENGINE
         value: networkx
+      - key: AUTO_IMPORT
+        value: "true"
       - key: CYPHER_CONSOLE
         value: "true"

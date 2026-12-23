@@ -70,19 +70,24 @@ def import_sites(csv_path: Path, reset: bool = True) -> dict:
 
     # Q2: relasi :REACHABLE (jarak x 1.3, maksimal 384 km)
     db.query("MATCH (:Station)-[r:REACHABLE]->(:Station) DELETE r")
-    db.query(
-        """
-        MATCH (a:Station), (b:Station)
-        WHERE a.site_id < b.site_id
-        WITH a, b, point.distance(a.loc, b.loc) / 1000.0 * $factor AS km
-        WHERE km <= $max_km
-        WITH a, b, round(km, 1) AS km
-        CREATE (a)-[:REACHABLE {km: km, hop_cost: $hop_weight + km}]->(b)
-        """,
-        factor=ROAD_FACTOR,
-        max_km=MAX_EDGE_KM,
-        hop_weight=HOP_WEIGHT,
-    )
+    # Dibuat per 50 SPKLU asal supaya tiap transaksi kecil (batas memori Neo4j AuraDB Free)
+    ids = sorted(r["site_id"] for r in rows)
+    for i in range(0, len(ids), 50):
+        db.query(
+            """
+            UNWIND $ids AS sid
+            MATCH (a:Station {site_id: sid}), (b:Station)
+            WHERE a.site_id < b.site_id
+            WITH a, b, point.distance(a.loc, b.loc) / 1000.0 * $factor AS km
+            WHERE km <= $max_km
+            WITH a, b, round(km, 1) AS km
+            CREATE (a)-[:REACHABLE {km: km, hop_cost: $hop_weight + km}]->(b)
+            """,
+            ids=ids[i:i + 50],
+            factor=ROAD_FACTOR,
+            max_km=MAX_EDGE_KM,
+            hop_weight=HOP_WEIGHT,
+        )
 
     sea = fix_sea_crossings()
 
