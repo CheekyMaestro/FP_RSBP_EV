@@ -11,7 +11,8 @@ load_dotenv(BACKEND_DIR / ".env")
 
 class Settings:
     neo4j_uri: str = os.getenv("NEO4J_URI", "bolt://localhost:7687")
-    neo4j_user: str = os.getenv("NEO4J_USER", "neo4j")
+    # NEO4J_USERNAME = nama variabel di file kredensial Neo4j Aura
+    neo4j_user: str = os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME") or "neo4j"
     neo4j_password: str = os.getenv("NEO4J_PASSWORD", "spklu12345")
     neo4j_database: str = os.getenv("NEO4J_DATABASE", "neo4j")
 

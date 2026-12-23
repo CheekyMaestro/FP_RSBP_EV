@@ -145,7 +145,7 @@ class GraphEngine:
 
         method="auto"  : GDS Dijkstra pada hop_cost (=100000+km) -> berhenti minimum,
                          dan di antara rute dengan jumlah berhenti sama dipilih km terpendek.
-                         Jika GDS tidak ada -> Cypher.
+                         Jika GDS tidak ada -> NetworkX Dijkstra dengan bobot yang sama.
         method="cypher": Cypher shortest path (BFS) persis seperti Q3 report; jika ada
                          beberapa rute dengan jumlah berhenti sama, dipilih salah satunya.
         """
@@ -169,6 +169,15 @@ class GraphEngine:
             c = row["costs"]
             legs = [c[i] - c[i - 1] - HOP_WEIGHT for i in range(1, len(c))]
             return self._route_result("fewest_stops", "gds", range_km, row["ids"], legs)
+        if method != "cypher":
+            # Tanpa GDS (mis. Neo4j AuraDB Free): bobot sama dengan hop_cost, jadi hasilnya identik.
+            G = self._nx_graph(range_km)
+            try:
+                ids = nx.dijkstra_path(G, from_id, to_id, weight=lambda a, b, d: HOP_WEIGHT + d["km"])
+            except nx.NetworkXNoPath:
+                return self._route_result("fewest_stops", "networkx", range_km, [], [])
+            legs = [G[a][b]["km"] for a, b in zip(ids, ids[1:])]
+            return self._route_result("fewest_stops", "networkx", range_km, ids, legs)
         hop = hop_limit(range_km)
         params = dict(f=from_id, t=to_id, hop=hop)
         # Neo4j >= 5.21: SHORTEST dengan predikat inline (tidak jatuh ke exhaustive search)
