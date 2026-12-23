@@ -14,7 +14,8 @@ class Settings:
     # NEO4J_USERNAME = nama variabel di file kredensial Neo4j Aura
     neo4j_user: str = os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME") or "neo4j"
     neo4j_password: str = os.getenv("NEO4J_PASSWORD", "spklu12345")
-    neo4j_database: str = os.getenv("NEO4J_DATABASE", "neo4j")
+    # Kosong = database utama akun (Aura memberi nama database sendiri per instance)
+    neo4j_database: str | None = os.getenv("NEO4J_DATABASE") or None
 
     # CSV hasil pembersihan (861 lokasi SPKLU DC publik)
     data_csv: Path = Path(os.getenv("DATA_CSV", str(PROJECT_DIR / "data" / "spklu_dc_sites.csv")))

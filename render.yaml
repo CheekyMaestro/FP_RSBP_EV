@@ -15,12 +15,10 @@ services:
         value: 3.12.8
       - key: NEO4J_URI
         sync: false          # diisi saat membuat Blueprint (neo4j+s://xxxx.databases.neo4j.io)
-      - key: NEO4J_USER
-        value: neo4j
+      - key: NEO4J_USERNAME
+        sync: false          # username dari file kredensial Aura
       - key: NEO4J_PASSWORD
         sync: false          # diisi sendiri oleh pemilik akun
-      - key: NEO4J_DATABASE
-        value: neo4j
       - key: ANALYTICS_ENGINE
         value: networkx
       - key: AUTO_IMPORT
