@@ -16,7 +16,7 @@ import uuid
 from collections import Counter
 
 import networkx as nx
-from neo4j.exceptions import ClientError, CypherSyntaxError
+from neo4j.exceptions import ClientError, CypherSyntaxError, Neo4jError
 
 from . import db
 from .islands import crossing
@@ -59,6 +59,8 @@ class GraphEngine:
 
     @property
     def gds_version(self) -> str | None:
+        if settings.analytics_engine == "networkx":
+            return None
         if not self._gds_checked:
             try:
                 row = db.query_one("RETURN gds.version() AS v")
@@ -68,8 +70,10 @@ class GraphEngine:
                     "AND toLower(name) CONTAINS 'articulationpoints.stream' RETURN name"
                 )
                 self._ap_proc = ap[0]["name"] if ap else None
-            except (ClientError, CypherSyntaxError):
+            except (ClientError, CypherSyntaxError, Neo4jError):
+                # Aura Free: gds.version() melempar DatabaseError (tanpa GDS)
                 self._gds_version = None
+                self._ap_proc = None
             self._gds_checked = True
         return self._gds_version
 
