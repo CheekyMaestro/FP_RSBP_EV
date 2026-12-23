@@ -912,6 +912,8 @@ $('cyText').addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Ent
 // init
 // =====================================================================
 async function init() {
+  // Neo4j Browser hanya ada saat dijalankan di laptop sendiri
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) $('neo4jLink').style.display = 'none';
   const params = new URLSearchParams(location.search);
   setSection((location.hash || '#route').slice(1) in TITLES ? (location.hash || '#route').slice(1) : 'route');
   renderCar(false);
